@@ -1,7 +1,7 @@
 # Plano de Implementação — SPEC-012 Dispositivos normativos e formato da resposta
 
 **Spec**: [SPEC-20261026-012](SPEC-012-dispositivos-normativos-e-formato-de-resposta.md) (Aprovada em 2026-10-26)
-**Status do plano**: Concluído em 2026-10-27 — P1 a P8 entregues e validados; D11 a D13 ficam para continuação
+**Status do plano**: Concluído em 2026-10-27 — P1 a P8 entregues e validados; D11 a D13 ficam para continuação (decididas e entregues na SPEC-019, 2026-12-11)
 **Data**: 2026-10-26
 **Elaborado com apoio de IA generativa, pendente de revisão do autor**
 

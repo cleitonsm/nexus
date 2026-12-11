@@ -175,12 +175,13 @@ class StructuralRetrievalTestCase(unittest.TestCase):
 class StructuralBudgetTestCase(unittest.TestCase):
     """D8 e RN-36: o que nao cabe e avisado, nunca cortado em silencio."""
 
-    def test_everything_fits_without_notice(self) -> None:
+    def test_everything_fits_without_omission_notice(self) -> None:
         chunks, notice = fit_structural_context(
             ARTICLE_FIVE, LegalReference("5"), WordTokenCounter(), 1000
         )
         self.assertEqual([chunk.number for chunk in chunks], [1, 2, 3, 4])
-        self.assertIsNone(notice)
+        # SPEC-019: o aviso traz os documentos e a redacao em vigor, sem omissao.
+        self.assertNotIn("ficaram de fora", notice)
 
     def test_omitted_items_are_named(self) -> None:
         chunks, notice = fit_structural_context(

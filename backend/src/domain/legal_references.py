@@ -4,11 +4,16 @@ Regras puras, sem dependencia externa. A extracao usa ``structural_heading``,
 ``is_normative`` e ``starts_legal_item`` para montar o caminho de secoes de
 leis e regulamentos (D3, D4); a recuperacao usa ``parse_legal_reference`` e
 ``mentions_part`` para localizar o dispositivo pedido (D6).
+
+SPEC-019: disposicoes transitorias como nivel 1 (D3), rotulo e marca de
+alteracao dos dispositivos repetidos (D2) e nome de documento seguro para o
+aviso ao LLM (D1).
 """
 
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections.abc import Iterable
 from dataclasses import dataclass
 
@@ -16,6 +21,8 @@ from dataclasses import dataclass
 NORMATIVE_MIN_ARTICLES = 5
 
 ARTICLE_LEVEL = 5
+# SPEC-019 (D3): disposicoes transitorias abrem a estrutura, como um TITULO.
+TRANSITIONAL_LEVEL = 1
 _STRUCTURE_LEVELS = {
     "titulo": 1,
     "capitulo": 2,
@@ -65,6 +72,27 @@ _QUESTION_TRAILING_ITEM = re.compile(
 _QUESTION_PARAGRAPH = re.compile(r"(?:§|\bpar[aá]grafo)\s*(\d+)", re.IGNORECASE)
 _QUESTION_SOLE_PARAGRAPH = re.compile(r"\bpar[aá]grafo\s+[uú]nico", re.IGNORECASE)
 
+# SPEC-019 (D3): "ATO DAS DISPOSICOES CONSTITUCIONAIS TRANSITORIAS" ou
+# "DISPOSICOES TRANSITORIAS" (com ou sem "DAS"), a linha inteira, sem acento e
+# em minusculas. O sufixo " - ..." cobre o subtitulo que a extracao acrescenta.
+_TRANSITIONAL_TITLE = re.compile(
+    r"^(?:ato\s+das\s+disposicoes\s+constitucionais\s+transitorias"
+    r"|(?:das\s+)?disposicoes\s+transitorias)(?:\s+-\s+.*)?$"
+)
+_QUESTION_TRANSITIONAL = re.compile(r"\badct\b|\btransitori")
+_SECTION_SEPARATOR = " > "
+
+# SPEC-019 (D2): rotulo do dispositivo que abre a linha.
+_LABEL_ITEM = re.compile(r"^([IVXLCDM]+)\s*[-–—]\s")
+_LABEL_PARAGRAPH = re.compile(r"^§\s*(\d+)")
+_LABEL_SOLE_PARAGRAPH = re.compile(r"^par[áa]grafo\s+[úu]nico", re.IGNORECASE)
+_LABEL_SUBITEM = re.compile(r"^([a-z])\)\s")
+_AMENDMENT_MARK = re.compile(
+    r"\((?:reda[çc][ãa]o\s+dada|inclu[íi]d[oa]|acrescid[oa]|renumerad[oa])",
+    re.IGNORECASE,
+)
+SOURCE_NAME_MAX_CHARS = 120
+
 _ITEM_LABEL = re.compile(
     r"(?<![A-Za-z])([IVXLCDM]+)\s*[-–—]\s|§\s*(\d+)|(?i:(par[áa]grafo\s+[úu]nico))"
 )
@@ -107,6 +135,8 @@ def structural_heading(line: str) -> StructuralHeading | None:
         if suffix:
             title = f"{title}-{suffix}"
         return StructuralHeading(ARTICLE_LEVEL, title, remainder.strip())
+    if _TRANSITIONAL_TITLE.match(_plain(text)) is not None:
+        return StructuralHeading(TRANSITIONAL_LEVEL, text)
     structure = _STRUCTURE_LINE.match(text)
     if structure is None:
         return None
@@ -192,6 +222,66 @@ def _item_labels(text: str) -> list[str]:
         elif sole is not None:
             labels.append("Parágrafo único")
     return labels
+
+
+def is_transitional_title(section_path: str | tuple[str, ...]) -> bool:
+    """SPEC-019 (D3): o caminho esta sob as disposicoes transitorias."""
+    parts = (
+        section_path.split(_SECTION_SEPARATOR)
+        if isinstance(section_path, str)
+        else section_path
+    )
+    return any(_TRANSITIONAL_TITLE.match(_plain(part.strip())) for part in parts)
+
+
+def mentions_transitional(question: str) -> bool:
+    """SPEC-019 (D3): a pergunta cita o ADCT ou as disposicoes transitorias."""
+    return _QUESTION_TRANSITIONAL.search(_plain(question)) is not None
+
+
+def legal_item_label(line: str) -> tuple[str, str] | None:
+    """SPEC-019 (D2): tipo e rotulo do dispositivo que abre a linha.
+
+    ``("inciso", "XI")``, ``("paragrafo", "1")``, ``("paragrafo", "unico")``
+    ou ``("alinea", "a")``; ``None`` quando a linha nao abre dispositivo.
+    """
+    text = line.strip()
+    item = _LABEL_ITEM.match(text)
+    if item is not None and _ROMAN.match(item.group(1)):
+        return "inciso", item.group(1)
+    paragraph = _LABEL_PARAGRAPH.match(text)
+    if paragraph is not None:
+        return "paragrafo", paragraph.group(1)
+    if _LABEL_SOLE_PARAGRAPH.match(text) is not None:
+        return "paragrafo", "unico"
+    subitem = _LABEL_SUBITEM.match(text)
+    if subitem is not None:
+        return "alinea", subitem.group(1)
+    return None
+
+
+def has_amendment_mark(text: str) -> bool:
+    """SPEC-019 (D2): "(Redacao dada", "(Incluido", "(Acrescido", "(Renumerado"."""
+    return _AMENDMENT_MARK.search(text) is not None
+
+
+def sanitize_source_name(name: str) -> str:
+    """SPEC-019 (D1): nome de documento que pode ir na instrucao de sistema.
+
+    So letras, digitos, espaco e ``. _ -``, ate ``SOURCE_NAME_MAX_CHARS``: o
+    nome do arquivo e texto livre e nao pode virar instrucao nem citacao.
+    """
+    kept = "".join(
+        char if char.isalnum() or char in "._-" else " " for char in name
+    )
+    return " ".join(kept.split())[:SOURCE_NAME_MAX_CHARS].strip()
+
+
+def _plain(text: str) -> str:
+    """Sem acento, em minusculas e com espacos simples."""
+    decomposed = unicodedata.normalize("NFKD", text.lower())
+    folded = "".join(char for char in decomposed if not unicodedata.combining(char))
+    return " ".join(folded.split())
 
 
 def _item(question: str, article_end: int) -> str | None:

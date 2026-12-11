@@ -21,7 +21,9 @@ from src.domain import (
 # "3": chunks passam a levar o vetor esparso da busca hibrida (SPEC-003).
 # "4": estrutura de documentos normativos, campo ``legal_article`` e nova
 # tokenizacao do BM25 (SPEC-012).
-PIPELINE_VERSION = "4"
+# "5": disposicoes transitorias como nivel 1 e uma versao por dispositivo
+# repetido no artigo (SPEC-019, D2 e D3).
+PIPELINE_VERSION = "5"
 
 
 def hash_content(raw_content: bytes) -> str:

@@ -228,6 +228,7 @@ def article_hit(
     *,
     article: str = "5",
     source_name: str = "regulamento.txt",
+    section_path: str | None = None,
 ) -> SearchResult:
     """Trecho como a leitura de artigo devolve: nota 1,0 e ``chunk_index``."""
     return hit(
@@ -236,7 +237,7 @@ def article_hit(
         score=1.0,
         index=index,
         source_name=source_name,
-        section_path=f"Art. {article}º",
+        section_path=section_path if section_path is not None else f"Art. {article}º",
         chunk_index=index,
     )
 

@@ -186,6 +186,12 @@ infraestrutura e poucos roteiros ponta a ponta.
 | CT-136 | Vitest | Regras puras (limites, normalização, diferença, nome repetido, quem vê o card, erro por `code`), reducer e effect de `updateAssistant` | RF-110, D1, D8 |
 | CT-137 | E2E (Playwright) | Editar nome e prompt, ver o nome novo na barra lateral sem recarregar, recarregar e conferir; usuário comum não vê o card | RF-108, RF-110 |
 | CT-138 | Manual (visual) | Card "Dados do assistente" a 360 px e 1280 px: contadores, aviso do prompt vazio, aviso de nome repetido e foco por teclado | RF-110 |
+| CT-153 | Unitário | Disposições transitórias como nível 1, caminho e pergunta com ADCT, rótulo do dispositivo, marca de alteração e nome de documento sanitizado | RF-121, RF-123, SPEC-019 D1 |
+| CT-154 | Unitário | Escolha do artigo com e sem menção ao ADCT; a pista da busca híbrida não cruza a parte; filtro vazio volta à regra da SPEC-012 | RF-122 |
+| CT-155 | Unitário | Extração: inciso e caput repetidos, marca de alteração, mesmo rótulo em níveis diferentes, "(Revogado)" mantido, linha continuada sai junto, nome de capítulo continua subtítulo | RF-123, RN-69 |
+| CT-156 | Unitário | Aviso do caminho estrutural: documentos lidos sanitizados, redação em vigor, omissão por último; caminho híbrido sem o aviso | RF-124, RN-68 |
+| CT-157 | Manual | Constituição real, depois de reindexar: "art. 5 do CDC" não responde com a Constituição; "art. 2 do ADCT" lê o ADCT; "Explique o artigo 6" traz um caput só | SPEC-019 |
+| CT-158 | Avaliação | `nexus-docs`, `nexus-docs-ampliado` e `normativo-ficticio` sem regressão acima da tolerância | SPEC-019 |
 | CT-139 a CT-152 | SPEC-018 | Resumidor de documentos: roteamento, lotes e tamanho do resumo, cartão fixo, acesso e RN-55, envio, worker (contagem, escopo, resumo hierárquico), finalidade, API, Qdrant com escopo pessoal, migração `0013`, Vitest, E2E e roteiro manual. A tabela completa está na [SPEC-018](specs/SPEC-018-resumidor-de-documentos.md#estratégia-de-testes) | RF-112 a RF-120 |
 
 ---
