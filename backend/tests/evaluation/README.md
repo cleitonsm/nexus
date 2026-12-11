@@ -69,6 +69,11 @@ sete rodadas do estatuto; foi mantida de propósito, e `nor-fora-04` cobre o mes
 ambiguidade. `scripts\eval.ps1 normativo-ficticio` usa o assistente "Nexus Normativo
 (avaliacao)" e indexa também `fixtures/normativo/` (arquivos `.txt`).
 
+A SPEC-019 (redação antiga, sufixos e ADCT) não entrou neste conjunto, para não mudar a linha de
+base: os casos ficam no PDF fictício `backend/tests/unit/fixtures/carta-ficticia-valteria.pdf`
+(gerado por `scripts/gerar_pdf_normativo_spec019.py`), extraído pelos testes unitários
+(`FictitiousPdfTestCase`) e usado na validação manual do CT-157.
+
 ## Como executar
 
 Com o ambiente no ar (`docker compose up -d --build`):
