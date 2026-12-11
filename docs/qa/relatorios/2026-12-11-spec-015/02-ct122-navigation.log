@@ -1,0 +1,48 @@
+﻿
+Running 7 tests using 1 worker
+
+  ok 1 e2e\navigation.spec.ts:23:7 › CT-81: menu Administracao conforme o papel › admin ve os seis itens, na ordem da SPEC (4.4s)
+  ok 2 e2e\navigation.spec.ts:36:7 › CT-81: menu Administracao conforme o papel › curadora ve Documentos e permissoes e Avaliacoes (1.5s)
+  ok 3 e2e\navigation.spec.ts:41:7 › CT-81: menu Administracao conforme o papel › usuario comum nao ve o botao Administracao, mas ve Sair (1.0s)
+  ok 4 e2e\navigation.spec.ts:48:7 › CT-81: menu Administracao conforme o papel › Chaves de LLM abre a tela de credenciais (SPEC-013) (1.2s)
+  x  5 e2e\navigation.spec.ts:58:5 › CT-82: na Auditoria, selecionar um assistente leva ao chat em branco (1.9s)
+  ok 6 e2e\navigation.spec.ts:96:5 › CT-83: o menu funciona pelo teclado e fecha com clique fora (1.9s)
+  ok 7 e2e\navigation.spec.ts:115:5 › CT-84: a rota /admin foi removida e leva ao chat (1.3s)
+
+
+  1) e2e\navigation.spec.ts:58:5 › CT-82: na Auditoria, selecionar um assistente leva ao chat em branco 
+
+    Error: locator.click: Error: strict mode violation: locator('aside').getByRole('button', { name: 'Assistente E2E' }) resolved to 2 elements:
+        1) <button type="button" class="flex min-w-0 flex-1 items-center gap-4 rounded-full py-2 pl-4 text-left">…</button> aka getByRole('button', { name: 'Assistente E2E', exact: true })
+        2) <button type="button" title="Excluir assistente" data-testid="delete-assistant" aria-label="Excluir o assistente Assistente E2E" class="mr-2 shrink-0 rounded-full p-1 text-nexus-dim opacity-0 transition-all hover:bg-nexus-active hover:text-rose-400 focus-visible:opacity-100 group-hover:opacity-100 disabled:opacity-0">…</button> aka getByTestId('delete-assistant')
+
+    Call log:
+      - waiting for locator('aside').getByRole('button', { name: 'Assistente E2E' })
+
+
+      87 |   // O menu lateral comeca recolhido; a lista de assistentes so aparece expandido.
+      88 |   await sidebar.getByRole("button", { name: "Abrir barra lateral" }).click();
+    > 89 |   await sidebar.getByRole("button", { name: "Assistente E2E" }).click();
+         |                                                                 ^
+      90 |
+      91 |   await expect(page).toHaveURL(/\/chat$/);
+      92 |   await expect(sidebar.getByRole("button", { name: "Conversa ficticia" })).toBeVisible();
+        at D:\Projects\nexus\frontend\e2e\navigation.spec.ts:89:65
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\navigation-CT-82-na-Audito-a1aab-ente-leva-ao-chat-em-branco\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\navigation-CT-82-na-Audito-a1aab-ente-leva-ao-chat-em-branco\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\navigation-CT-82-na-Audito-a1aab-ente-leva-ao-chat-em-branco\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\navigation-CT-82-na-Audito-a1aab-ente-leva-ao-chat-em-branco\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    e2e\navigation.spec.ts:58:5 › CT-82: na Auditoria, selecionar um assistente leva ao chat em branco 
+  6 passed (18.1s)

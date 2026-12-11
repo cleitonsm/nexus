@@ -25,8 +25,8 @@ tela — o plano admite roteiro manual (V-D4b) para o que não foi automatizado.
 | Arquivo | Casos | Situação |
 |---------|-------|----------|
 | `access.spec.ts` | E1, CT-32, CT-86 | Aprovado em 2026-10-26 na pilha local |
-| `login-theme.spec.ts` | CT-87, CT-88, RNF-36 | Aprovado em 2026-10-26 na pilha local |
-| `navigation.spec.ts` | CT-81 a CT-84 (SPEC-010) e o item "Chaves de LLM" (SPEC-013) | Aprovado em 2026-10-28 na pilha local |
+| `login-theme.spec.ts` | CT-87, CT-88, RNF-36 | Aprovado em 2026-10-26 na pilha local; em 2026-12-11 o CT-88 falhou porque o realm em execução não mostra o seletor de idioma (ver `docs/qa/relatorios/2026-12-11-spec-015/LEIAME.md`) |
+| `navigation.spec.ts` | CT-81 a CT-84 (SPEC-010), o item "Chaves de LLM" (SPEC-013) e a barra recolhida (CT-122, SPEC-015) | Aprovado em 2026-12-11 na pilha local (7/7) |
 | `xss.spec.ts` | FE-04 | Aprovado em 2026-10-28 na pilha local |
 | `home-assistants.spec.ts` | CT-129 (SPEC-016) | Aprovado em 2026-10-29 na pilha local (4/4) |
 | `assistant-edit.spec.ts` | CT-137 (SPEC-017) | Aprovado em 2026-10-29 na pilha local (5/5) |
