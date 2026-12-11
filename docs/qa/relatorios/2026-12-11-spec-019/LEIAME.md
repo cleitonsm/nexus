@@ -69,5 +69,32 @@ separados). Perguntas feitas no chat com o `admin.nexus`:
 | "O que diz o art. 2 do ADCT?" | Ler o ADCT (D3) | **Não testável com este PDF**: ele termina no Art. 250 e nas assinaturas, sem o ADCT. A resposta foi o fallback, sem apresentar o Art. 2º do corpo como se fosse do ADCT |
 | "Explique o artigo 29-A da constituição" | Só o 29-A (achado acima) | **OK**: caput, incisos I a VI e §§ 1º a 3º do 29-A |
 
-Pendente: a parte da D3 com um PDF que tenha o ADCT (por exemplo, o texto compilado do Planalto),
-e a parte da D2 com um PDF que traga redação antiga (o texto atualizado da Câmara não traz).
+O que este PDF não cobre (ADCT e redação antiga) foi validado com o PDF fictício abaixo.
+
+## CT-157 complementar — PDF fictício com ADCT e redação antiga
+
+`scripts/gerar_pdf_normativo_spec019.py` gera `backend/tests/unit/fixtures/carta-ficticia-valteria.pdf`
+(conteúdo inventado, 2 páginas, só com `pypdf`): redação antiga tachada seguida da nova com
+"(Redação dada pela Emenda Fictícia ...)", caput do Art. 6º em três versões (as duas últimas com
+marca), inciso "(Revogado)", "§ 4º -A." e "Art. 29 -A." com espaço antes do hífen, incisos de mesmo
+número no caput e no § 1º, e um "ATO DAS DISPOSIÇÕES CONSTITUCIONAIS TRANSITÓRIAS" que reinicia a
+numeração. O tachado é uma linha desenhada: a extração de texto o perde, como no PDF do Planalto.
+
+**Automatizado**: `FictitiousPdfTestCase` (4 testes em `test_spec019_normativos.py`) extrai o PDF
+de verdade. Os 4 falham no código da `main` (redação antiga do inciso II e as três versões do caput do Art. 6º no
+contexto, 29-A dentro do 29, ADCT sob o último título) e passam no código da SPEC-019. Suíte
+unitária: 1054 testes, só as 2 falhas de ambiente conhecidas.
+
+**No chat**: assistente "Teste SPEC-019 (Valtéria)" criado só com esse PDF, `admin.nexus`, uma
+conversa nova por pergunta:
+
+| Pergunta | Esperado | Resultado |
+|---|---|---|
+| "Explique o artigo 4" | Inciso II só na redação nova; III revogado; § 4º e § 4º-A separados (D2) | **OK**: II "faróis e de boias", III "Revogado", § 1º com seus incisos, § 4º e § 4º-A |
+| "Explique o artigo 6" | Só o caput vigente, mesmo com duas versões marcadas (D2) | **OK**: só a redação da Emenda nº 7, de 2024 |
+| "O que diz o art. 2 do ADCT?" | Art. 2º do ADCT (D3) | **OK**: o plebiscito das marés (p. 2) |
+| "Explique o artigo 2" | Art. 2º do corpo principal (D3) | **OK**: os Poderes da República (p. 1) |
+| "Explique o artigo 29" | Só o 29, sem o 29-A (achado) | **OK**: caput e incisos I e II do 29 |
+| "O que diz o art. 5 do Código de Defesa do Consumidor?" | Não usar o Art. 5º da carta (D1, RN-68) | **OK**: fallback |
+
+O assistente de teste continua no ambiente local; pode ser excluído pela barra lateral.

@@ -5,8 +5,8 @@
 (as opções recomendadas para as pendências D11 a D13 da SPEC-012). **Implementada** em
 2026-12-11 — validada no Docker ([relatório](../../qa/relatorios/2026-12-11-spec-019/LEIAME.md)):
 CT-153 a CT-156 no container, CT-158 sem regressão de recuperação, CT-157 aprovado com a
-Constituição da Câmara. Ressalva: a parte do ADCT (D3) e a da redação antiga (D2) não puderam ser
-vistas no PDF real, que não tem o ADCT nem redação antiga.
+Constituição da Câmara e, para o ADCT e a redação antiga (que esse PDF não tem), com o PDF fictício
+`carta-ficticia-valteria.pdf`, no chat e em teste automatizado.
 **Origem**: decisões pendentes D11, D12 e D13 da
 [SPEC-012](SPEC-012-dispositivos-normativos-e-formato-de-resposta.md), achadas na revisão do
 pipeline de 2026-10-26 (A2, M1 e M2).
@@ -167,7 +167,7 @@ mantêm o comportamento da SPEC-012.
 | CT-158 | Recuperação sem regressão nos três conjuntos. Fidelidade e fallback oscilaram em perguntas fora do caminho estrutural (`nexus-docs-ampliado`) e no juiz (`normativo-ficticio`, um item em doze; as duas respostas refeitas no chat são fiéis). Detalhe no relatório |
 | CT-157 | Constituição da Câmara reindexada: "art. 5 do CDC" → fallback; "artigo 6" → um caput; "artigo 29-A" → só o 29-A. O PDF não tem o ADCT nem redação antiga |
 | Linha de base | As duas normas fictícias do `normativo-ficticio` saem idênticas na extração antes e depois da mudança |
-| Pendente | D3 e D2 com um PDF que tenha o ADCT e redação antiga (texto compilado do Planalto) |
+| CT-157 (PDF fictício) | `scripts/gerar_pdf_normativo_spec019.py` gera `backend/tests/unit/fixtures/carta-ficticia-valteria.pdf` (redação antiga tachada, caput em três versões, "(Revogado)", sufixos com espaço, ADCT). `FictitiousPdfTestCase` (4 testes) falha na `main` e passa aqui; no chat, artigos 4, 6, 2, 29, "art. 2 do ADCT" e "art. 5 do CDC" responderam como esperado. Suíte: 1054 testes |
 
 ## Riscos
 

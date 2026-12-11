@@ -6,6 +6,7 @@ Dados ficticios: regulamento e documentos de teste, sem texto de norma real.
 from __future__ import annotations
 
 import unittest
+from pathlib import Path
 
 from chat_doubles import (
     ScriptedVectorStore,
@@ -33,6 +34,7 @@ from src.domain.legal_references import SOURCE_NAME_MAX_CHARS, TRANSITIONAL_LEVE
 from src.infrastructure.documents.structured_extraction import (
     _parse_normative_pages,
     _parse_normative_text,
+    extract_supported_document,
 )
 from test_structural_context import ARTICLE_FIVE, StructuralChatScenario
 
@@ -247,6 +249,59 @@ class CurrentWordingExtractionTestCase(unittest.TestCase):
     def test_chapter_name_stays_a_subtitle(self) -> None:
         paths = _paths(self.HEADER + "CAPÍTULO IX\nDAS DISPOSIÇÕES TRANSITÓRIAS\nArt. 8º Oito.\n")
         self.assertEqual(paths[-1], "TÍTULO I > CAPÍTULO IX - DAS DISPOSIÇÕES TRANSITÓRIAS > Art. 8º")
+
+
+FICTITIOUS_PDF = Path(__file__).parent / "fixtures" / "carta-ficticia-valteria.pdf"
+
+
+class FictitiousPdfTestCase(unittest.TestCase):
+    """CT-155 e CT-157 com um PDF de verdade, gerado por
+    ``scripts/gerar_pdf_normativo_spec019.py`` (conteudo inventado): redacao antiga
+    tachada, caput em tres versoes, "(Revogado)", sufixos e ADCT."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        try:
+            import pypdf  # noqa: F401
+        except ImportError:  # pragma: no cover - o container tem pypdf
+            raise unittest.SkipTest("pypdf indisponivel")
+        document = extract_supported_document(
+            filename=FICTITIOUS_PDF.name,
+            content_type="application/pdf",
+            raw_content=FICTITIOUS_PDF.read_bytes(),
+        )
+        cls.blocks = [(block.section_path[-1] if block.section_path else "", block.text) for block in document.blocks]
+        cls.paths = [" > ".join(block.section_path) for block in document.blocks]
+
+    def _texts(self, article: str) -> list[str]:
+        return [text for title, text in self.blocks if title == article]
+
+    def test_old_wording_of_the_item_is_dropped(self) -> None:
+        texts = self._texts("Art. 4º")
+        items_ii = [text for text in texts if text.startswith("II - fixar")]
+        self.assertEqual(len(items_ii), 1)
+        self.assertIn("boias", items_ii[0])
+        self.assertIn("III - (Revogado).", texts)
+        self.assertIn("I - ouvir as três províncias;", texts)
+        self.assertTrue(any(text.startswith("§ 4º É vedada") for text in texts))
+        self.assertTrue(any(text.startswith("§ 4º -A.") for text in texts))
+
+    def test_caput_keeps_only_the_last_marked_version(self) -> None:
+        (caput,) = self._texts("Art. 6º")
+        self.assertIn("acesso aos faróis", caput)
+        self.assertIn("Emenda Fictícia nº 7", caput)
+
+    def test_spaced_suffix_article_is_separate(self) -> None:
+        self.assertEqual(len(self._texts("Art. 29")), 3)
+        self.assertEqual(len(self._texts("Art. 29-A")), 3)
+
+    def test_transitional_part_restarts_the_numbering(self) -> None:
+        self.assertIn(f"{ADCT} > Art. 2º", self.paths)
+        self.assertIn("TÍTULO I - DOS PRINCÍPIOS FUNDAMENTAIS > Art. 2º", self.paths)
+        transitional = [
+            text for path, (_, text) in zip(self.paths, self.blocks) if path == f"{ADCT} > Art. 2º"
+        ]
+        self.assertTrue(transitional[0].startswith("No primeiro verão"))
 
 
 class TransitionalChoiceTestCase(unittest.TestCase):
