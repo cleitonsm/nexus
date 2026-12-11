@@ -81,6 +81,10 @@ class DomainRulesTestCase(unittest.TestCase):
             "Parágrafo único. O prazo": ("paragrafo", "unico"),
             "a) o plano": ("alinea", "a"),
             "IV - (Revogado).": ("inciso", "IV"),
+            "§ 4º -A. Poderão ser": ("paragrafo", "4-A"),
+            "§ 1º-A O imposto": ("paragrafo", "1-A"),
+            "§ 19-A. A União": ("paragrafo", "19-A"),
+            "IV-A - outro inciso": ("inciso", "IV-A"),
             "Texto comum": None,
             "DI - não é inciso": None,
         }
@@ -179,6 +183,40 @@ class CurrentWordingExtractionTestCase(unittest.TestCase):
         ):
             with self.subTest(expected=expected):
                 self.assertIn(expected, texts)
+
+    def test_suffixed_paragraphs_are_not_repetitions(self) -> None:
+        # Achado na validacao com a Constituicao (PDF da Camara): "§ 4º -A".
+        texts = _texts(
+            self.HEADER
+            + "Art. 5º Compete:\n"
+            "§ 4º É vedada a adoção de requisitos.\n"
+            "§ 4º -A. Poderão ser estabelecidos.\n"
+            "§ 4º -B. Também poderão.\n"
+            "§ 5º-A. O requisito.\n"
+        )
+        for expected in (
+            "§ 4º É vedada a adoção de requisitos.",
+            "§ 4º -A. Poderão ser estabelecidos.",
+            "§ 4º -B. Também poderão.",
+            "§ 5º-A. O requisito.",
+        ):
+            with self.subTest(expected=expected):
+                self.assertIn(expected, texts)
+
+    def test_article_with_spaced_suffix_is_its_own_article(self) -> None:
+        # "Art. 29 -A." no PDF da Camara virava continuacao do Art. 29.
+        parsed = _parse_normative_text(
+            self.HEADER
+            + "Art. 29. O Município reger-se-á por lei orgânica:\n"
+            "I - eleição do Prefeito;\n"
+            "Art. 29 -A. O total da despesa:\n"
+            "I - sete por cento;\n"
+        )
+        by_path = [(block.section_path[-1], block.text) for block in parsed]
+        self.assertIn(("Art. 29", "O Município reger-se-á por lei orgânica:"), by_path)
+        self.assertIn(("Art. 29", "I - eleição do Prefeito;"), by_path)
+        self.assertIn(("Art. 29-A", "O total da despesa:"), by_path)
+        self.assertIn(("Art. 29-A", "I - sete por cento;"), by_path)
 
     def test_revoked_item_stays(self) -> None:
         texts = _texts(self.HEADER + "Art. 5º Compete:\nIII - fiscalizar;\nIV - (Revogado).\n")

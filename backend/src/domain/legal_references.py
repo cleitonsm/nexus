@@ -46,7 +46,9 @@ _ARTICLE_LINE = re.compile(
     # Ordinal: "5º", "5°", "5o" e, em PDFs de lei, "2 o  Esta" (espaco antes do
     # "o", seguido de maiuscula).
     rf"(?:([º°ª])|(o)(?![{_LETTER}])|\s(o)(?=\s[A-ZÀ-ÖØ-Þ]))?"
-    rf"(?:-([A-Z])(?![{_LETTER}]))?"
+    # Sufixo "-A", tambem com espaco antes do hifen ("Art. 29 -A." no PDF da
+    # Camara; SPEC-019, achado na validacao com a Constituicao).
+    rf"(?:\s?-([A-Z])(?![{_LETTER}]))?"
     r"\s*[.:\-–—]?\s*(.*)$"
 )
 _STRUCTURE_LINE = re.compile(
@@ -83,8 +85,9 @@ _QUESTION_TRANSITIONAL = re.compile(r"\badct\b|\btransitori")
 _SECTION_SEPARATOR = " > "
 
 # SPEC-019 (D2): rotulo do dispositivo que abre a linha.
-_LABEL_ITEM = re.compile(r"^([IVXLCDM]+)\s*[-–—]\s")
-_LABEL_PARAGRAPH = re.compile(r"^§\s*(\d+)")
+# Com sufixo: "IV-A -", "§ 4º-A.", "§ 4º -A." (o "-A" faz parte do rotulo).
+_LABEL_ITEM = re.compile(r"^([IVXLCDM]+)(?:\s?-([A-Z])(?![A-Za-z]))?\s*[-–—]\s")
+_LABEL_PARAGRAPH = re.compile(r"^§\s*(\d+)\s*[º°o]?(?:\s?-\s?([A-Z])(?![A-Za-z]))?")
 _LABEL_SOLE_PARAGRAPH = re.compile(r"^par[áa]grafo\s+[úu]nico", re.IGNORECASE)
 _LABEL_SUBITEM = re.compile(r"^([a-z])\)\s")
 _AMENDMENT_MARK = re.compile(
@@ -248,16 +251,20 @@ def legal_item_label(line: str) -> tuple[str, str] | None:
     text = line.strip()
     item = _LABEL_ITEM.match(text)
     if item is not None and _ROMAN.match(item.group(1)):
-        return "inciso", item.group(1)
+        return "inciso", _with_suffix(item.group(1), item.group(2))
     paragraph = _LABEL_PARAGRAPH.match(text)
     if paragraph is not None:
-        return "paragrafo", paragraph.group(1)
+        return "paragrafo", _with_suffix(paragraph.group(1), paragraph.group(2))
     if _LABEL_SOLE_PARAGRAPH.match(text) is not None:
         return "paragrafo", "unico"
     subitem = _LABEL_SUBITEM.match(text)
     if subitem is not None:
         return "alinea", subitem.group(1)
     return None
+
+
+def _with_suffix(label: str, suffix: str | None) -> str:
+    return f"{label}-{suffix}" if suffix else label
 
 
 def has_amendment_mark(text: str) -> bool:

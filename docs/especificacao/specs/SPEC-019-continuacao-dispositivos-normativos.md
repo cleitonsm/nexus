@@ -2,8 +2,11 @@
 
 **ID**: SPEC-20261211-019
 **Status**: **Aprovada** em 2026-12-11 por Cleiton Medeiros — D1 a D3 escolhidas pelo autor
-(as opções recomendadas para as pendências D11 a D13 da SPEC-012). Código entregue em
-2026-12-11; validação no Docker e CT-157 manual pendentes.
+(as opções recomendadas para as pendências D11 a D13 da SPEC-012). **Implementada** em
+2026-12-11 — validada no Docker ([relatório](../../qa/relatorios/2026-12-11-spec-019/LEIAME.md)):
+CT-153 a CT-156 no container, CT-158 sem regressão de recuperação, CT-157 aprovado com a
+Constituição da Câmara. Ressalva: a parte do ADCT (D3) e a da redação antiga (D2) não puderam ser
+vistas no PDF real, que não tem o ADCT nem redação antiga.
 **Origem**: decisões pendentes D11, D12 e D13 da
 [SPEC-012](SPEC-012-dispositivos-normativos-e-formato-de-resposta.md), achadas na revisão do
 pipeline de 2026-10-26 (A2, M1 e M2).
@@ -114,6 +117,11 @@ Cenário: artigo do ADCT (RF-121, RF-122, D3)
 
 **Domínio (`domain/legal_references.py`)**, funções puras, sem dependência nova:
 
+- Achado na validação com a Constituição: o rótulo inclui o sufixo (`§ 4º-A` → `4-A`, `IV-A`), e
+  o título do artigo aceita espaço antes do hífen (`Art. 29 -A.` → `Art. 29-A`, que a SPEC-012
+  lia como `Art. 29`). Sem isso, a D2 descartava o `§ 4º` e o `Art. 29` como se fossem redações
+  antigas do 4º-A e do 29-A.
+
 - `structural_heading` reconhece o título das disposições transitórias como nível 1 (D3);
   `is_transitional_title(section_path)` diz se um caminho está sob ele;
   `mentions_transitional(question)` detecta "ADCT" ou "transitória(s)" na pergunta.
@@ -155,9 +163,11 @@ mantêm o comportamento da SPEC-012.
 | Item | Situação |
 |------|----------|
 | Código | Domínio (`legal_references.py`), extração normativa (`structured_extraction.py`), escolha do artigo (`retrieval.py`), aviso do caminho estrutural (`grounded_answer.py`), `PIPELINE_VERSION` 5 |
-| CT-153 a CT-156 | `tests/unit/test_spec019_normativos.py`, 27 testes verdes. Suíte unitária com 1048 testes, fora do Docker (Python 3.13, LangGraph substituído por dublê): só as 2 falhas conhecidas da cópia (`scripts/validation` e dados de exemplo). Dois testes antigos atualizados por mudança de regra (`PIPELINE_VERSION` e aviso sem omissão). `ruff check --select F,E9` limpo |
-| Linha de base | As duas normas fictícias do `normativo-ficticio` saem idênticas na extração antes e depois da mudança (nenhum dispositivo repetido nelas) |
-| Pendente (autor) | Testes unitários no container; reindexar os assistentes; CT-158 (`scripts/eval.ps1` nos três conjuntos); CT-157 com a Constituição |
+| CT-153 a CT-156 | `tests/unit/test_spec019_normativos.py`, 29 testes (2 dos sufixos, achados na validação). No container: 1050 testes, só as 2 falhas de ambiente conhecidas (`scripts/validation` e dados de exemplo). Dois testes antigos atualizados por mudança de regra (`PIPELINE_VERSION` e aviso sem omissão). `ruff check --select F,E9` limpo |
+| CT-158 | Recuperação sem regressão nos três conjuntos. Fidelidade e fallback oscilaram em perguntas fora do caminho estrutural (`nexus-docs-ampliado`) e no juiz (`normativo-ficticio`, um item em doze; as duas respostas refeitas no chat são fiéis). Detalhe no relatório |
+| CT-157 | Constituição da Câmara reindexada: "art. 5 do CDC" → fallback; "artigo 6" → um caput; "artigo 29-A" → só o 29-A. O PDF não tem o ADCT nem redação antiga |
+| Linha de base | As duas normas fictícias do `normativo-ficticio` saem idênticas na extração antes e depois da mudança |
+| Pendente | D3 e D2 com um PDF que tenha o ADCT e redação antiga (texto compilado do Planalto) |
 
 ## Riscos
 
