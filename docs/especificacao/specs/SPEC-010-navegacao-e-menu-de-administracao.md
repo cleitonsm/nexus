@@ -1,7 +1,7 @@
 # SPEC-010 — Navegação da barra lateral e menu de Administração
 
 **ID**: SPEC-20261025-010
-**Status**: **Implementada** em 2026-10-28 — CT-78 a CT-80 aprovados (Vitest); CT-81 a CT-84 aprovados no Playwright na pilha local, junto com a validação da SPEC-013 ([relatório](../../qa/relatorios/2026-10-28-spec-013/LEIAME.md), E2E 17 de 17); build com `strictTemplates` aprovado (CT-110). Histórico: **Aprovada** em 2026-10-25 — decisões D1 a D9 escolhidas pelo autor; código entregue em 2026-10-25. Desde a SPEC-013, o item "Configuração do LLM" (D3) foi trocado por "Chaves de LLM" (`/admin/llm-credentials`); ver [Alterações posteriores](#alterações-posteriores).
+**Status**: **Implementada** em 2026-10-28 — CT-78 a CT-80 aprovados (Vitest); CT-81 a CT-84 aprovados no Playwright na pilha local, junto com a validação da SPEC-013 ([relatório](../../qa/relatorios/2026-10-28-spec-013/LEIAME.md), E2E 17 de 17); build com `strictTemplates` aprovado (CT-110); verificação visual do menu com a barra recolhida aprovada em 2026-12-11 ([relatório](../../qa/relatorios/2026-12-11-spec-010/LEIAME.md)). Histórico: **Aprovada** em 2026-10-25 — decisões D1 a D9 escolhidas pelo autor; código entregue em 2026-10-25. Desde a SPEC-013, o item "Configuração do LLM" (D3) foi trocado por "Chaves de LLM" (`/admin/llm-credentials`); ver [Alterações posteriores](#alterações-posteriores).
 **Origem**: melhoria de usabilidade pedida pelo autor (exemplo: menu suspenso de configurações do Gemini); [planejamento](https://claude.ai/artifact/LKrPWKKXGHkoxuErBQroTv)
 **Elaborado com apoio de IA generativa, pendente de revisão do autor**
 
@@ -177,7 +177,9 @@ nova.
   (por exemplo, depois de excluir a conversa atual). O CT-79 e a suíte e2e existente cobrem isso;
   qualquer dependência encontrada é registrada aqui antes da correção.
 - **Painel com a barra recolhida:** com a barra recolhida, o painel pode ultrapassar a borda da
-  tela em alturas pequenas. A verificação é visual, na campanha.
+  tela em alturas pequenas. A verificação é visual, na campanha. **Verificado em 2026-12-11**
+  ([relatório](../../qa/relatorios/2026-12-11-spec-010/LEIAME.md)): os seis itens cabem inteiros
+  até 260 px de altura; abaixo disso o próprio botão Administração já sai da tela.
 
 ## Decisões pendentes
 
@@ -208,4 +210,4 @@ Nenhuma. A DP1 (menu à mão ou CDK) foi decidida como D9.
 | Build | Aprovado com `strictTemplates` na validação da SPEC-013 (CT-110) |
 | Remoções (D6) | Rota `/admin`, `AdminPageComponent` e o link Conversas removidos; `/admin` cai no curinga e leva a `/chat` (CT-84) |
 | Comportamento mantido | Excluir a conversa atual ainda abre a próxima conversa restante (`deleteConversationSuccess`), fora do escopo desta SPEC |
-| Ressalva | A verificação visual do painel com a barra recolhida em alturas pequenas (ver Riscos) não tem registro próprio; a SPEC-015 (CT-123) validou a barra recolhida no navegador, sem citar esse caso |
+| Verificação visual | Aprovada em 2026-12-11: com a barra recolhida, o painel abre à direita do ícone e os seis itens cabem até 260 px de altura ([relatório](../../qa/relatorios/2026-12-11-spec-010/LEIAME.md)) |
