@@ -1,7 +1,7 @@
 # Plano de Implementação — SPEC-017 Edição de nome, descrição e prompt do assistente
 
 **Spec**: [SPEC-20261029-017](SPEC-017-edicao-de-nome-descricao-e-prompt-do-assistente.md) (Aprovada em 2026-10-29)
-**Status do plano**: Concluído em 2026-10-29 — P0 a P6 entregues; P7 com CT-134, CT-135 e CT-137 aprovados e o CT-138 manual pendente.
+**Status do plano**: Concluído em 2026-10-29 — P0 a P6 entregues; P7 com CT-134, CT-135 e CT-137 aprovados em 2026-10-29 e o CT-138 manual aprovado em 2026-12-11.
 **Data**: 2026-10-29
 **Elaborado com apoio de IA generativa, pendente de revisão do autor**
 
@@ -17,7 +17,7 @@
 | P5 Frontend | Entregue: `shared/assistants/assistant-profile.ts`, `updateAssistant` no serviço, actions/reducer/effect (`exhaustMap`), card `assistant-profile-settings` no topo de `/assistants`, `maxlength` no modal de criação | CT-136: `npm test` 221/221 |
 | P6 Documentação | Entregue: CT-131 a CT-138 na estratégia, rota na SPEC-004, RN-21 em `regras-de-negocio.md`, C4 do backend e do frontend, `clean-architecture-backend.md`, `frontend-angular-ngrx.md`, skill `desenvolvedor-nexus`, passos 46 a 55 do roteiro manual, `frontend/e2e/README.md` | Revisão do autor |
 | Correções da revisão (2026-10-29) | (1) a escolha automática voltou a receber o prompt de todos os candidatos: `ListAssistantsUseCase.inference_catalog`, usado por `POST /assistants/infer` (a D5 vale só para a listagem); (2) rótulo "Assistente alterado" na tela de auditoria; (3) RN-21 com o papel novo do curador; (4) erro da criação em português pelo `code` | Unitário novo no CT-132, teste de rota novo no CT-134, caso novo no CT-136 |
-| P7 Validação | CT-134 e CT-135 aprovados em 2026-10-29 no container do backend (12 testes, nenhum pulado); CT-137 aprovado na pilha local (Playwright 5/5). **Pendente**: CT-138 manual (passos 46 a 55); avaliação do assistente piloto só se o prompt dele mudar | Pilha local |
+| P7 Validação | CT-134 e CT-135 aprovados em 2026-10-29 no container do backend (12 testes, nenhum pulado); CT-137 aprovado na pilha local (Playwright 5/5). CT-138 manual (passos 46 a 55) aprovado em 2026-12-11, com a correção do resumo do evento na auditoria ([relatório](../../qa/relatorios/2026-12-11-spec-017/LEIAME.md)); avaliação do assistente piloto só se o prompt dele mudar | Pilha local |
 
 ## 1. Ordem de execução
 
