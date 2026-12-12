@@ -17,6 +17,8 @@ dist/
 # Saida dos testes e2e do Playwright (frontend/e2e)
 frontend/test-results/
 frontend/playwright-report/
+# Relatorio HTML do Playwright (outputFolder em frontend/playwright.config.ts)
+docs/qa/relatorios/e2e-html/
 
 # Docker and local data
 *.log

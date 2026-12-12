@@ -1,7 +1,7 @@
 # SPEC-010 — Navegação da barra lateral e menu de Administração
 
 **ID**: SPEC-20261025-010
-**Status**: **Aprovada** em 2026-10-25 — decisões D1 a D9 escolhidas pelo autor; código entregue em 2026-10-25, validação no Docker e e2e pendentes (depende de `npm install @angular/cdk@^20.2`). Desde a SPEC-013 o modal "Configuração do LLM" saiu do menu: o item passou a ser "Chaves de LLM" (`/admin/llm-credentials`).
+**Status**: **Implementada** em 2026-10-28 — CT-78 a CT-80 aprovados (Vitest); CT-81 a CT-84 aprovados no Playwright na pilha local, junto com a validação da SPEC-013 ([relatório](../../qa/relatorios/2026-10-28-spec-013/LEIAME.md), E2E 17 de 17); build com `strictTemplates` aprovado (CT-110); verificação visual do menu com a barra recolhida aprovada em 2026-12-11 ([relatório](../../qa/relatorios/2026-12-11-spec-010/LEIAME.md)). Histórico: **Aprovada** em 2026-10-25 — decisões D1 a D9 escolhidas pelo autor; código entregue em 2026-10-25. Desde a SPEC-013, o item "Configuração do LLM" (D3) foi trocado por "Chaves de LLM" (`/admin/llm-credentials`); ver [Alterações posteriores](#alterações-posteriores).
 **Origem**: melhoria de usabilidade pedida pelo autor (exemplo: menu suspenso de configurações do Gemini); [planejamento](https://claude.ai/artifact/LKrPWKKXGHkoxuErBQroTv)
 **Elaborado com apoio de IA generativa, pendente de revisão do autor**
 
@@ -43,7 +43,7 @@ A rota `/admin` (`AdminPageComponent`) não tem nenhum link e duplica o modal da
 | Conversas arquivadas | `/admin/archived` | Sim | Não | Não |
 | Avaliações | `/feedback` | Sim | Sim | Não |
 | Consumo e limites | `/admin/usage` | Sim | Não | Não |
-| Configuração do LLM | modal (SPEC-008) | Sim | Não | Não |
+| ~~Configuração do LLM~~ Chaves de LLM (SPEC-013) | ~~modal (SPEC-008)~~ `/admin/llm-credentials` | Sim | Não | Não |
 
 A visibilidade continua derivada de `menuFor()` (RF-46, RN-21). Os guards das rotas e a API
 continuam verificando o papel: o menu é conveniência, não barreira (RNF-23).
@@ -66,7 +66,7 @@ continuam verificando o papel: o menu é conveniência, não barreira (RNF-23).
 Cenário: menu do administrador (RF-76)
   Dado um usuário com o papel admin
   Quando ele abre o menu Administração
-  Então vê, nesta ordem, Documentos e permissões, Auditoria, Conversas arquivadas, Avaliações, Consumo e limites e Configuração do LLM
+  Então vê, nesta ordem, Documentos e permissões, Auditoria, Conversas arquivadas, Avaliações, Consumo e limites e Chaves de LLM
 
 Cenário: menu do curador (RF-76)
   Dado um usuário com o papel curador
@@ -78,10 +78,10 @@ Cenário: usuário comum (RF-75, RF-76)
   Então a barra lateral mostra Assistentes, Recentes, os dados da conta e Sair
   E não mostra o botão Administração nem o link Conversas
 
-Cenário: configuração do LLM pelo menu (D3)
+Cenário: chaves de LLM pelo menu (D3, alterado pela SPEC-013)
   Dado um administrador com o menu Administração aberto
-  Quando ele escolhe Configuração do LLM
-  Então o menu fecha e abre o modal com o título "Configuração do LLM"
+  Quando ele escolhe Chaves de LLM
+  Então o menu fecha e a tela de credenciais (/admin/llm-credentials) abre
 
 Cenário: voltar ao chat pelo assistente (RF-77)
   Dado um administrador na tela de Auditoria
@@ -177,7 +177,9 @@ nova.
   (por exemplo, depois de excluir a conversa atual). O CT-79 e a suíte e2e existente cobrem isso;
   qualquer dependência encontrada é registrada aqui antes da correção.
 - **Painel com a barra recolhida:** com a barra recolhida, o painel pode ultrapassar a borda da
-  tela em alturas pequenas. A verificação é visual, na campanha.
+  tela em alturas pequenas. A verificação é visual, na campanha. **Verificado em 2026-12-11**
+  ([relatório](../../qa/relatorios/2026-12-11-spec-010/LEIAME.md)): os seis itens cabem inteiros
+  até 260 px de altura; abaixo disso o próprio botão Administração já sai da tela.
 
 ## Decisões pendentes
 
@@ -188,11 +190,24 @@ Nenhuma. A DP1 (menu à mão ou CDK) foi decidida como D9.
 - Assistente e conversa na URL (`/chat/:assistantId/:conversationId`), para a conversa
   sobreviver ao recarregamento da página e poder ser compartilhada por link (D8).
 
-## Entrega (2026-10-25)
+## Alterações posteriores
+
+- **SPEC-013 (2026-10-28):** o modal da chave única (SPEC-008) foi substituído pela tela de
+  credenciais. O item D3 passou a ser **Chaves de LLM**, rota `/admin/llm-credentials`, com
+  `roleGuard(Roles.admin)`. `AdministrationTarget` ficou só com `{ kind: "route", path }`; a
+  variante `{ kind: "llmSettings" }` e a renomeação do título do modal deixaram de existir. A
+  ordem e a visibilidade por papel não mudaram (o item continua o último, só para admin).
+- **SPEC-015 (2026-10-28):** ícones e largura da barra recolhida mudaram (72 px); Administração
+  continua visível na barra recolhida, com tooltip. O comportamento desta SPEC não mudou.
+
+## Entrega
 
 | Item | Situação |
 |------|----------|
-| CT-78 a CT-80 | 12 testes Vitest novos; suíte com 160 testes verdes |
-| CT-81 a CT-84 | `frontend/e2e/navigation.spec.ts` e `access.spec.ts` atualizado; escritos, não executados (Playwright não instalado) |
-| Build | Pendente: `npm install @angular/cdk@^20.2` em `frontend` (registro npm inacessível no ambiente de implementação); atualiza `package.json` e `package-lock.json` |
+| CT-78 a CT-80 | Aprovados (Vitest). Conferência em 2026-12-11: `access.spec.ts`, `nexus.reducer.spec.ts` e `nexus.effects.spec.ts` com 88 testes verdes; suíte completa com 26 arquivos e 238 testes verdes |
+| CT-81 a CT-84 | Aprovados em 2026-10-28 na pilha local (`navigation.spec.ts` e `access.spec.ts`; [relatório da SPEC-013](../../qa/relatorios/2026-10-28-spec-013/LEIAME.md), E2E 17 de 17, 1 worker) |
+| Dependência | `@angular/cdk` 20.2.14 em `package.json` e `package-lock.json` (D9) |
+| Build | Aprovado com `strictTemplates` na validação da SPEC-013 (CT-110) |
+| Remoções (D6) | Rota `/admin`, `AdminPageComponent` e o link Conversas removidos; `/admin` cai no curinga e leva a `/chat` (CT-84) |
 | Comportamento mantido | Excluir a conversa atual ainda abre a próxima conversa restante (`deleteConversationSuccess`), fora do escopo desta SPEC |
+| Verificação visual | Aprovada em 2026-12-11: com a barra recolhida, o painel abre à direita do ícone e os seis itens cabem até 260 px de altura ([relatório](../../qa/relatorios/2026-12-11-spec-010/LEIAME.md)) |
