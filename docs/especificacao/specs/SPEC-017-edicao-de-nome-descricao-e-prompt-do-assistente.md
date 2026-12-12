@@ -1,7 +1,7 @@
 # SPEC-017 — Edição de nome, descrição e prompt do assistente
 
 **ID**: SPEC-20261029-017
-**Status**: **Implementada** em 2026-10-29 — CT-131 a CT-137 aprovados (unitários, integração no container e no PostgreSQL 16, Vitest e Playwright 5/5); CT-138 manual pendente. Histórico: **Aprovada** em 2026-10-29. O autor (Cleiton Medeiros) escolheu D1 = **administrador e curador** e seguiu a recomendação em D2 a D8.
+**Status**: **Implementada e validada** — implementada em 2026-10-29 com CT-131 a CT-137 aprovados (unitários, integração no container e no PostgreSQL 16, Vitest e Playwright 5/5); CT-138 manual aprovado em 2026-12-11, com a correção do resumo do evento na auditoria ([relatório](../../qa/relatorios/2026-12-11-spec-017/LEIAME.md)). Histórico: **Aprovada** em 2026-10-29. O autor (Cleiton Medeiros) escolheu D1 = **administrador e curador** e seguiu a recomendação em D2 a D8.
 **Nota (2026-10-30, SPEC-018)**: nome, descrição e prompt do assistente de sistema não são editáveis; `PUT /assistants/{id}` responde 409 `system_assistant_readonly` (RN-55).
 **Origem**: pedido do autor (2026-10-29): "melhoria na qual seja possível editar o prompt, nome e
 descrição dos assistentes".
@@ -188,6 +188,10 @@ continua no domínio. Os códigos novos ficam em
   `manageDocuments` com `groups` preenchido (a API só devolve os grupos a quem gerencia o
   assistente). A API continua sendo a guarda. "Descartar" volta aos valores atuais, e trocar de assistente com
   alteração não salva descarta sem perguntar. Esse último ponto pode virar decisão na revisão.
+- `/admin/audit` (`audit-page.component.ts`): o resumo do evento "Assistente alterado" mostra os
+  campos alterados, o nome antes e depois (quando mudou) e, para a descrição e o prompt alterados, o
+  tamanho antes e depois com os 12 primeiros caracteres do SHA-256. Nunca o texto (D6, RN-53).
+  Incluído em 2026-12-11, depois que o CT-138 achou o resumo vazio.
 
 ### Persistência
 
@@ -226,6 +230,15 @@ id = :id RETURNING *` e não chama `session.get` seguido de `add`.
 | A D5 quebra um cliente que lia `initial_prompt` | Hoje só a criação usa o campo. O CT-134 cobre a mudança |
 | Concorrência entre dois editores (D7) | Última gravação vence, com rastro na auditoria |
 | Curador muda o prompt de forma indevida (D1) | Evento `assistant.updated` com o autor e o hash; o administrador revisa pela `/admin/audit` |
+
+## Entrega
+
+- 2026-10-29: P0 a P7, menos o CT-138.
+- 2026-12-11: CT-138 (passos 46 a 55 do roteiro manual) aprovado na pilha local. O passo 52 achou a coluna de
+  detalhes do evento "Assistente alterado" vazia em `/admin/audit`: o backend gravava os campos da D6, mas a tela não
+  os resumia. Corrigido no frontend (`shared/audit/assistant-update-summary.ts`, 4 testes Vitest) e conferido na
+  pilha. Ressalvas e um achado fora do escopo (403 do Resumidor para a curadora) no
+  [relatório](../../qa/relatorios/2026-12-11-spec-017/LEIAME.md).
 
 ## Decisões pendentes
 

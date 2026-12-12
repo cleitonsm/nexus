@@ -3,6 +3,7 @@ import { Component, inject } from "@angular/core";
 import { FormBuilder, ReactiveFormsModule } from "@angular/forms";
 import { Store } from "@ngrx/store";
 
+import { assistantUpdateSummary } from "../shared/audit/assistant-update-summary";
 import { AuditEvent } from "../shared/models/nexus.models";
 import { nexusActions } from "../store/nexus.actions";
 import {
@@ -114,6 +115,9 @@ export class AuditPageComponent {
     }
     if (typeof details["source_name"] === "string") {
       parts.push(`arquivo: ${details["source_name"]}`);
+    }
+    if (event.action === "assistant.updated") {
+      parts.push(...assistantUpdateSummary(details));
     }
     if (Array.isArray(details["before"]) || Array.isArray(details["after"])) {
       parts.push(`grupos: ${groupList(details["before"])} → ${groupList(details["after"])}`);
