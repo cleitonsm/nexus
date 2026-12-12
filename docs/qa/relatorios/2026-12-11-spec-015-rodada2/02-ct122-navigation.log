@@ -1,0 +1,12 @@
+﻿
+Running 7 tests using 1 worker
+
+  ok 1 e2e\navigation.spec.ts:23:7 › CT-81: menu Administracao conforme o papel › admin ve os seis itens, na ordem da SPEC (3.8s)
+  ok 2 e2e\navigation.spec.ts:36:7 › CT-81: menu Administracao conforme o papel › curadora ve Documentos e permissoes e Avaliacoes (1.4s)
+  ok 3 e2e\navigation.spec.ts:41:7 › CT-81: menu Administracao conforme o papel › usuario comum nao ve o botao Administracao, mas ve Sair (1.7s)
+  ok 4 e2e\navigation.spec.ts:48:7 › CT-81: menu Administracao conforme o papel › Chaves de LLM abre a tela de credenciais (SPEC-013) (2.3s)
+  ok 5 e2e\navigation.spec.ts:58:5 › CT-82: na Auditoria, selecionar um assistente leva ao chat em branco (2.8s)
+  ok 6 e2e\navigation.spec.ts:97:5 › CT-83: o menu funciona pelo teclado e fecha com clique fora (2.9s)
+  ok 7 e2e\navigation.spec.ts:116:5 › CT-84: a rota /admin foi removida e leva ao chat (2.1s)
+
+  7 passed (20.5s)

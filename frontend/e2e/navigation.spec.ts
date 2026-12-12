@@ -86,7 +86,8 @@ test("CT-82: na Auditoria, selecionar um assistente leva ao chat em branco", asy
   const sidebar = page.locator("aside");
   // O menu lateral comeca recolhido; a lista de assistentes so aparece expandido.
   await sidebar.getByRole("button", { name: "Abrir barra lateral" }).click();
-  await sidebar.getByRole("button", { name: "Assistente E2E" }).click();
+  // exact: a lixeira da SPEC-014 tem o rotulo "Excluir o assistente Assistente E2E".
+  await sidebar.getByRole("button", { name: "Assistente E2E", exact: true }).click();
 
   await expect(page).toHaveURL(/\/chat$/);
   await expect(sidebar.getByRole("button", { name: "Conversa ficticia" })).toBeVisible();

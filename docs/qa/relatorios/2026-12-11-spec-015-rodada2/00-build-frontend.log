@@ -1,0 +1,245 @@
+﻿ Image nexus-backend Building 
+ Image nexus-keycloak Building 
+ Image nexus-frontend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.38kB 0.0s done
+#1 DONE 0.0s
+
+#2 [keycloak internal] load build definition from keycloak.Dockerfile
+#2 transferring dockerfile: 657B 0.0s done
+#2 DONE 0.1s
+
+#3 [backend internal] load build definition from backend.Dockerfile
+#3 transferring dockerfile: 1.15kB 0.0s done
+#3 DONE 0.1s
+
+#4 [frontend internal] load build definition from frontend.Dockerfile
+#4 transferring dockerfile: 498B 0.0s done
+#4 DONE 0.1s
+
+#5 [frontend internal] load metadata for docker.io/library/node:22-alpine
+#5 ...
+
+#6 [keycloak internal] load metadata for quay.io/keycloak/keycloak:26.0
+#6 DONE 0.2s
+
+#5 [frontend internal] load metadata for docker.io/library/node:22-alpine
+#5 DONE 0.2s
+
+#7 [frontend internal] load metadata for docker.io/library/nginx:1.27-alpine
+#7 DONE 0.2s
+
+#8 [backend internal] load metadata for docker.io/library/python:3.12-slim
+#8 DONE 0.2s
+
+#9 [frontend internal] load .dockerignore
+#9 transferring context: 181B 0.0s done
+#9 DONE 0.0s
+
+#10 [keycloak internal] load build context
+#10 DONE 0.0s
+
+#11 [frontend internal] load build context
+#11 DONE 0.0s
+
+#12 [backend 1/9] FROM docker.io/library/python:3.12-slim@sha256:9d3abd9fc11d06998ccdbdd93b4dd49b5ad7d67fcbbc11c016eb0eb2c2194891
+#12 resolve docker.io/library/python:3.12-slim@sha256:9d3abd9fc11d06998ccdbdd93b4dd49b5ad7d67fcbbc11c016eb0eb2c2194891
+#12 ...
+
+#13 [backend internal] load build context
+#13 transferring context: 81.94kB 0.1s done
+#13 DONE 0.1s
+
+#14 [frontend build 1/6] FROM docker.io/library/node:22-alpine@sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914
+#14 resolve docker.io/library/node:22-alpine@sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914 0.1s done
+#14 DONE 0.1s
+
+#12 [backend 1/9] FROM docker.io/library/python:3.12-slim@sha256:9d3abd9fc11d06998ccdbdd93b4dd49b5ad7d67fcbbc11c016eb0eb2c2194891
+#12 resolve docker.io/library/python:3.12-slim@sha256:9d3abd9fc11d06998ccdbdd93b4dd49b5ad7d67fcbbc11c016eb0eb2c2194891 0.1s done
+#12 DONE 0.1s
+
+#15 [frontend stage-1 1/3] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+#15 resolve docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 0.1s done
+#15 DONE 0.1s
+
+#16 [keycloak builder 1/3] FROM quay.io/keycloak/keycloak:26.0@sha256:09a381c715ab0b111835b70f2905955274843a219c6f27efb348e4d9f4086858
+#16 resolve quay.io/keycloak/keycloak:26.0@sha256:09a381c715ab0b111835b70f2905955274843a219c6f27efb348e4d9f4086858 0.1s done
+#16 DONE 0.1s
+
+#17 [backend 6/9] COPY backend/requirements.txt /app/requirements.txt
+#17 CACHED
+
+#18 [backend 8/9] COPY backend/alembic.ini /app/alembic.ini
+#18 CACHED
+
+#19 [backend 7/9] RUN pip install --no-cache-dir -r /app/requirements.txt
+#19 CACHED
+
+#20 [backend 3/9] RUN apt-get update     && apt-get install -y --no-install-recommends         poppler-utils tesseract-ocr tesseract-ocr-por tesseract-ocr-eng     && rm -rf /var/lib/apt/lists/*
+#20 CACHED
+
+#21 [backend 4/9] RUN mkdir -p /app/cache /app/data/documents
+#21 CACHED
+
+#22 [backend 5/9] RUN pip install --no-cache-dir torch==2.5.1     --index-url https://download.pytorch.org/whl/cpu
+#22 CACHED
+
+#23 [backend 2/9] WORKDIR /app
+#23 CACHED
+
+#24 [backend 9/9] COPY backend/src /app/src
+#24 CACHED
+
+#10 [keycloak internal] load build context
+#10 transferring context: 942B 0.0s done
+#10 DONE 0.1s
+
+#25 [keycloak builder 3/3] RUN /opt/keycloak/bin/kc.sh build
+#25 CACHED
+
+#26 [keycloak builder 2/3] COPY --chown=keycloak:keycloak infra/keycloak/themes/nexus /opt/keycloak/themes/nexus
+#26 CACHED
+
+#27 [keycloak stage-1 2/2] COPY --from=builder /opt/keycloak/ /opt/keycloak/
+#27 CACHED
+
+#28 [keycloak] exporting to image
+#28 exporting layers 0.0s done
+#28 exporting manifest sha256:7bebba4c4b025bd84ddb2a0caeea6fc7c6a04e8d18fe465235805e0c5ae5c73f 0.0s done
+#28 exporting config sha256:dd6bb9c21d9705e2d149337b94946dbbd2539fe580c1515a259cb523c10235d6 0.0s done
+#28 exporting attestation manifest sha256:f988ee725adca1912f21f2c5c90b2b5aa869082bc221b910a66811ac14e01171
+#28 exporting attestation manifest sha256:f988ee725adca1912f21f2c5c90b2b5aa869082bc221b910a66811ac14e01171 0.1s done
+#28 exporting manifest list sha256:cffaa0fde9f7b50edf9b228f10cfe2a839cea7cba27ff627d8bbcaf229d6ffdc 0.0s done
+#28 naming to docker.io/library/nexus-keycloak:latest done
+#28 unpacking to docker.io/library/nexus-keycloak:latest
+#28 unpacking to docker.io/library/nexus-keycloak:latest 0.0s done
+#28 DONE 0.4s
+
+#11 [frontend internal] load build context
+#11 transferring context: 4.44MB 0.6s done
+#11 DONE 0.6s
+
+#29 [backend] exporting to image
+#29 exporting layers 0.0s done
+#29 exporting manifest sha256:60e5c416d51b2a69294912fbd50908266d8617d0fa51c4a5630472cc7cbdde0d 0.0s done
+#29 exporting config sha256:00354d2094c0d983625d91a1dc6595e830f19b6ad1c687054ccd9b2a65ec88da done
+#29 exporting attestation manifest sha256:108aeb14e65139d9de936ed1843bfbf78c0d80d25596947ff601213d691adf21 0.1s done
+#29 exporting manifest list sha256:bd2daf21da9ac9b5283c6e5178db03f7f0b429bd3086384990e251fc791f5be8 0.1s done
+#29 naming to docker.io/library/nexus-backend:latest 0.0s done
+#29 unpacking to docker.io/library/nexus-backend:latest
+#29 ...
+
+#30 [frontend build 2/6] WORKDIR /app
+#30 CACHED
+
+#31 [frontend build 3/6] COPY frontend/package.json frontend/package-lock.json* ./
+#31 CACHED
+
+#32 [frontend build 4/6] RUN npm install
+#32 CACHED
+
+#33 [keycloak] resolving provenance for metadata file
+#33 DONE 0.0s
+
+#29 [backend] exporting to image
+#29 unpacking to docker.io/library/nexus-backend:latest 0.6s done
+#29 DONE 1.0s
+
+#34 [frontend build 5/6] COPY frontend .
+#34 ...
+
+#35 [backend] resolving provenance for metadata file
+#35 DONE 0.0s
+
+#34 [frontend build 5/6] COPY frontend .
+#34 DONE 14.3s
+
+#36 [frontend build 6/6] RUN npm run build
+#36 6.218 
+#36 6.218 > nexus-frontend@0.1.0 build
+#36 6.218 > ng build
+#36 6.218 
+#36 13.24 - Generating browser application bundles (phase: setup)...
+#36 98.24 ✔ Browser application bundle generation complete.
+#36 102.3 ✔ Browser application bundle generation complete.
+#36 102.3 - Copying assets...
+#36 102.3 ✔ Copying assets complete.
+#36 102.3 - Generating index html...
+#36 102.5 ✔ Index html generation complete.
+#36 102.5 
+#36 102.5 Initial chunk files           | Names         |  Raw size | Estimated transfer size
+#36 102.5 main.d5b0302c591c3f62.js      | main          |   1.82 MB |               413.87 kB
+#36 102.5 styles.3f780a1a3483b6c3.css   | styles        |  45.63 kB |                 7.41 kB
+#36 102.5 polyfills.3ef9e9f0dffcbd9a.js | polyfills     |  34.85 kB |                11.34 kB
+#36 102.5 runtime.e2574e938e92aac7.js   | runtime       | 820 bytes |               448 bytes
+#36 102.5 
+#36 102.5                               | Initial total |   1.90 MB |               433.07 kB
+#36 102.5 
+#36 102.5 Build at: 2026-12-11T23:11:27.119Z - Hash: cb00d5909aa6167b - Time: 86627ms
+#36 103.2 npm notice
+#36 103.2 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#36 103.2 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#36 103.2 npm notice To update run: npm install -g npm@12.2.3
+#36 103.2 npm notice
+#36 DONE 104.2s
+
+#37 [frontend stage-1 2/3] COPY frontend/nginx/default.conf.template /etc/nginx/templates/default.conf.template
+#37 CACHED
+
+#38 [frontend stage-1 3/3] COPY --from=build /app/dist /usr/share/nginx/html
+#38 CACHED
+
+#39 [frontend] exporting to image
+#39 exporting layers done
+#39 exporting manifest sha256:f7929c6bb7e1861fba568f4bab37219305811116585b02011d5be4d13b36ec0c done
+#39 exporting config sha256:523bc78d993a0db4954dce6842c0633f83bebf2e4a1fa1a91c0f21e74d7482ea done
+#39 exporting attestation manifest sha256:1b26ca6aa399af043bb253911d07d8d6c22d8d2028e462b12d6a8e508b4a429d 0.1s done
+#39 exporting manifest list sha256:6ea11ca151825ad6391851d42038e2e69f5171dfe3a4fdc6b4bd7b8fae6aa724
+#39 exporting manifest list sha256:6ea11ca151825ad6391851d42038e2e69f5171dfe3a4fdc6b4bd7b8fae6aa724 0.0s done
+#39 naming to docker.io/library/nexus-frontend:latest done
+#39 unpacking to docker.io/library/nexus-frontend:latest 0.0s done
+#39 DONE 0.2s
+
+#40 [frontend] resolving provenance for metadata file
+#40 DONE 0.0s
+ Image nexus-keycloak Built 
+ Image nexus-backend Built 
+ Image nexus-frontend Built 
+ Container nexus-qdrant-1 Running 
+ Container nexus-postgres-1 Running 
+ Container nexus-keycloak-1 Recreate 
+ Container nexus-keycloak-1 Recreated 
+ Container nexus-backend-1 Recreate 
+ Container nexus-backend-1 Recreated 
+ Container nexus-frontend-1 Recreate 
+ Container nexus-frontend-1 Recreated 
+ Container nexus-postgres-1 Waiting 
+ Container nexus-postgres-1 Healthy 
+ Container nexus-keycloak-db-init-1 Starting 
+ Container nexus-keycloak-db-init-1 Started 
+ Container nexus-keycloak-db-init-1 Waiting 
+ Container nexus-keycloak-db-init-1 Exited 
+ Container nexus-keycloak-1 Starting 
+ Container nexus-keycloak-1 Started 
+ Container nexus-postgres-1 Waiting 
+ Container nexus-qdrant-1 Waiting 
+ Container nexus-postgres-1 Healthy 
+ Container nexus-qdrant-1 Healthy 
+ Container nexus-backend-1 Starting 
+ Container nexus-backend-1 Started 
+ Container nexus-backend-1 Waiting 
+ Container nexus-backend-1 Healthy 
+ Container nexus-frontend-1 Starting 
+ Container nexus-frontend-1 Started 
+ Container nexus-keycloak-1 Waiting 
+ Container nexus-keycloak-db-init-1 Waiting 
+ Container nexus-postgres-1 Waiting 
+ Container nexus-frontend-1 Waiting 
+ Container nexus-qdrant-1 Waiting 
+ Container nexus-backend-1 Waiting 
+ Container nexus-keycloak-db-init-1 Exited 
+ Container nexus-backend-1 Healthy 
+ Container nexus-postgres-1 Healthy 
+ Container nexus-qdrant-1 Healthy 
+ Container nexus-frontend-1 Healthy 
+ Container nexus-keycloak-1 Healthy 

@@ -116,6 +116,25 @@ nota mínima; campo vazio segue o ambiente (`RETRIEVAL_CANDIDATES`, `RERANK_TOP_
 `RELEVANCE_MIN_SCORE`). Os filtros de `user_groups` e `active` e o reranker continuam sempre
 aplicados e não são configuráveis, então o isolamento descrito acima não muda.
 
+### Dispositivos normativos (SPEC-012 e SPEC-019)
+
+Leis e regulamentos (documento com pelo menos 5 linhas que começam com `Art. N`) são extraídos
+com a estrutura TÍTULO › CAPÍTULO › Seção › Subseção › Art., e cada trecho leva o artigo em
+`legal_article`. Uma pergunta que cita um artigo ("Explique o artigo 5", "inciso XI do art. 5º")
+passa pelo **caminho estrutural**: o artigo inteiro é lido em ordem, com os mesmos filtros de
+`user_groups` e `active` da busca, até `STRUCTURAL_CONTEXT_TOKEN_BUDGET`; sem trecho marcado, vale
+a busca híbrida. A SPEC-019 completou o caminho:
+
+- **Norma fora da base:** o LLM recebe os nomes (sanitizados) dos documentos lidos; se a pergunta
+  pedir outra norma, a resposta diz que ela não está na base ou cai no fallback (RN-68).
+- **Redação substituída:** de um dispositivo repetido no mesmo artigo (redação antiga e nova do PDF
+  compilado), fica a versão marcada com "(Redação dada...)" ou a última; "(Revogado)" fica (RN-69).
+- **Disposições transitórias:** "ATO DAS DISPOSIÇÕES CONSTITUCIONAIS TRANSITÓRIAS" abre um nível
+  próprio; "art. 2 do ADCT" lê o artigo dessa parte e "artigo 2" o do corpo principal.
+- **Sufixos:** "§ 4º-A" e "Art. 29 -A." (com espaço) são dispositivos próprios, não repetições.
+
+Mudanças na extração sobem o `PIPELINE_VERSION` (hoje `5`) e exigem reindexar a base.
+
 ### Medição da Recuperação
 
 Desde a Fase 1, a recuperação é medida pelo comando de avaliação contra um conjunto de referência

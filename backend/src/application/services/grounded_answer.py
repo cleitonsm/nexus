@@ -16,6 +16,7 @@ from src.domain import (
     TokenCounter,
     describe_items,
     resolve_citations,
+    sanitize_source_name,
     strip_unknown_markers,
 )
 
@@ -38,6 +39,13 @@ CITATION_INSTRUCTION = (
 # normativo). O resumo so pode sintetizar o que os trechos dizem (RN-18).
 # Na mesma validacao, o resumo do Art. 7º trocou "quadro social" da associacao
 # por "clube" (termo de outro documento): os termos do texto ficam mantidos.
+# SPEC-019 (D2): o PDF compilado pode trazer a redacao antiga e a nova.
+CURRENT_WORDING_NOTICE = (
+    "Se os trechos trouxerem mais de uma redacao do mesmo dispositivo, use a "
+    "marcada como em vigor (por exemplo, \"(Redacao dada por...)\") e nao "
+    "apresente a anterior como vigente."
+)
+
 FORMAT_INSTRUCTION = (
     "Seja sucinto: responda primeiro ao que foi perguntado, em poucos "
     "paragrafos, sem repetir o texto dos trechos. Quando o conteudo pedido for "
@@ -119,17 +127,42 @@ def fit_structural_context(
     token_counter: TokenCounter,
     budget: int,
 ) -> tuple[list[ContextChunk], str | None]:
-    """D8 e RN-36: o dispositivo ate o orcamento e o aviso do que ficou de fora."""
+    """D8 e RN-36: o dispositivo ate o orcamento e o aviso do que ficou de fora.
+
+    SPEC-019: o aviso tambem traz os documentos lidos e a norma ausente (D1,
+    RN-68) e a regra de redacao em vigor (D2, RN-69). O intervalo omitido vai
+    por ultimo, como na SPEC-012.
+    """
     chunks = fit_context(results, token_counter, budget)
+    parts = [_sources_notice(chunks, reference), CURRENT_WORDING_NOTICE]
     omitted = results[len(chunks):]
-    if not omitted:
-        return chunks, None
-    items = describe_items(item.text for item in omitted) or "os trechos finais"
-    notice = (
-        f"Aviso: o contexto nao inclui todo o Art. {reference.article}; ficaram "
-        f"de fora {items}. Diga isso ao usuario na resposta."
+    if omitted:
+        items = describe_items(item.text for item in omitted) or "os trechos finais"
+        parts.append(
+            f"Aviso: o contexto nao inclui todo o Art. {reference.article}; ficaram "
+            f"de fora {items}. Diga isso ao usuario na resposta."
+        )
+    return chunks, "\n".join(part for part in parts if part)
+
+
+def _sources_notice(chunks: list[ContextChunk], reference: LegalReference) -> str:
+    """SPEC-019 (D1): nomes sanitizados dos documentos dos trechos enviados."""
+    names = list(
+        dict.fromkeys(
+            name
+            for name in (sanitize_source_name(chunk.source_name) for chunk in chunks)
+            if name
+        )
     )
-    return chunks, notice
+    if not names:
+        return ""
+    listed = "; ".join(f'"{name}"' for name in names)
+    return (
+        f"Aviso: os trechos do Art. {reference.article} vem de: {listed}. Se a "
+        "pergunta pedir um dispositivo de outra norma, que nao seja nenhum "
+        "desses documentos, responda apenas que essa norma nao esta na base de "
+        "conhecimento, sem citar trechos."
+    )
 
 
 class GroundedAnswerGenerator:
