@@ -1,0 +1,69 @@
+﻿ Container nexus-backend-run-b352ffa79d05 Creating 
+ Container nexus-backend-run-b352ffa79d05 Created 
+......................................................................groups.validation.skipped
+.......................................................................................................E...............................................................................................................................................................evaluation.item.retrying
+........evaluation.item.retrying
+..................................ocr.command_timeout
+ocr.command_failed
+.....................................................................................................................................................................................................................................................................llm.request.rejected
+llm.request.rejected
+llm.request.rejected
+.llm.request.rejected
+llm.request.rejected
+llm.request.rejected
+llm.request.rejected
+.llm.request.rejected
+llm.request.rejected
+.llm.request.unreachable
+.llm.request.rejected
+.llm.request.rejected
+..llm.request.rejected
+.llm.request.unreachable
+llm.request.unreachable
+llm.request.unreachable
+.llm.request.timeout
+.......s.....................tracing.export.failed
+..........EOF marker not found
+.......ocr.command_failed
+.chat.prompt_injection.suspected
+.chat.prompt_injection.suspected
+.chat.prompt_injection.suspected
+......................................s.............................................................................................................................................................................................................................................................summary.job.retry
+....ingestion.job.failed
+..summary.job.retry
+summary.job.retry
+summary.job.failed
+..summary.job.retry
+55 itens aprovados por Curadora; restam 0
+....................................................F..s
+======================================================================
+ERROR: test_check_eval_reports (unittest.loader._FailedTest.test_check_eval_reports)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_check_eval_reports
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/app/tests/unit/test_check_eval_reports.py", line 16, in <module>
+    SPEC.loader.exec_module(check)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1132, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1190, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/scripts/validation/check_eval_reports.py'
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+======================================================================
+FAIL: test_every_source_exists_in_the_seed_directories (test_validate_items.ValidateItemsTests.test_every_source_exists_in_the_seed_directories)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/tests/unit/test_validate_items.py", line 66, in test_every_source_exists_in_the_seed_directories
+    self.assertIn(source, names, f"{item['id']}: {source}")
+AssertionError: 'visao-produto.md' not found in {'politica-viagens.docx', 'beneficios-e-suporte.docx'} : neg-01: visao-produto.md
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 1050 tests in 15.774s
+System.Management.Automation.RemoteException
+FAILED (failures=1, errors=1, skipped=3)
+System.Management.Automation.RemoteException

@@ -9,11 +9,13 @@ from src.domain import (
     DocumentBlock,
     ExtractedDocument,
     UnreadableDocumentError,
+    has_amendment_mark,
     is_normative,
+    legal_item_label,
     starts_legal_item,
     structural_heading,
 )
-from src.domain.legal_references import ARTICLE_LEVEL
+from src.domain.legal_references import ARTICLE_LEVEL, TRANSITIONAL_LEVEL
 
 from .text_extraction import (
     _extract_doc_text,
@@ -224,12 +226,20 @@ class _NormativeParser:
     texto do caput, apos o rotulo do artigo, abre o primeiro bloco do artigo.
     Cada inciso, paragrafo ou alinea abre um bloco; as demais linhas continuam
     o bloco anterior (quebras de linha do PDF).
+
+    SPEC-019 (D2): cada bloco recebe a chave do dispositivo a que pertence
+    (caput, paragrafo, inciso no paragrafo vigente, alinea no inciso vigente);
+    no fim, de um dispositivo repetido no mesmo artigo fica uma versao (RN-69).
     """
 
     def __init__(self) -> None:
         self._sections = _SectionStack()
         self._builder = _BlockBuilder(self._sections)
         self._awaiting_subtitle = False
+        # Indice do primeiro bloco de cada dispositivo -> chave do dispositivo.
+        self._unit_starts: dict[int, tuple[str, ...]] = {}
+        self._paragraph: str | None = None
+        self._item: str | None = None
 
     def page(self, number: int | None) -> None:
         self._builder.flush()
@@ -245,7 +255,7 @@ class _NormativeParser:
             self.boundary()
             return
         heading = structural_heading(text)
-        if heading is not None:
+        if heading is not None and not self._names_section(heading.level):
             self._enter(heading.level, heading.title, heading.remainder)
             return
         if self._awaiting_subtitle:
@@ -257,12 +267,16 @@ class _NormativeParser:
                 return
         if starts_legal_item(text):
             self._builder.start(BlockType.PARAGRAPH, text)
+            self._mark_unit(text)
         else:
             self._builder.add(BlockType.PARAGRAPH, text)
 
     def table(self, text: str, header_lines: int) -> None:
         self._builder.flush()
         self._awaiting_subtitle = False
+        # Tabela nunca e versao de dispositivo: chave propria, nunca repetida.
+        index = len(self._builder.blocks)
+        self._unit_starts[index] = ("tabela", str(index))
         self._builder.blocks.append(
             DocumentBlock(
                 type=BlockType.TABLE,
@@ -275,15 +289,83 @@ class _NormativeParser:
 
     def finish(self) -> list[DocumentBlock]:
         self._builder.flush()
-        return self._builder.blocks
+        return _keep_current_wording(self._builder.blocks, self._unit_starts)
+
+    def _names_section(self, level: int) -> bool:
+        """SPEC-019: "DAS DISPOSICOES TRANSITORIAS" logo abaixo de "CAPITULO X"
+        e o nome do capitulo, nao um novo nivel 1."""
+        return self._awaiting_subtitle and level == TRANSITIONAL_LEVEL
 
     def _enter(self, level: int, title: str, remainder: str) -> None:
         self._builder.flush()
         self._sections.enter(level, title)
         # So o rotulo puro ("TITULO II") espera o nome na linha seguinte.
         self._awaiting_subtitle = level < ARTICLE_LEVEL and len(title.split()) == 2
+        if level == ARTICLE_LEVEL:
+            # O caput comeca no proximo bloco, com ou sem texto nesta linha.
+            self._paragraph = self._item = None
+            self._unit_starts[len(self._builder.blocks)] = ("caput",)
         if remainder:
             self._builder.add(BlockType.PARAGRAPH, remainder)
+
+    def _mark_unit(self, text: str) -> None:
+        """Chave do dispositivo que o bloco recem-aberto inicia (D2)."""
+        label = legal_item_label(text)
+        if label is None:
+            return
+        kind, value = label
+        if kind == "paragrafo":
+            self._paragraph, self._item = value, None
+            key: tuple[str, ...] = ("paragrafo", value)
+        elif kind == "inciso":
+            self._item = value
+            key = ("inciso", self._paragraph or "", value)
+        else:
+            key = ("alinea", self._paragraph or "", self._item or "", value)
+        self._unit_starts[len(self._builder.blocks)] = key
+
+
+def _keep_current_wording(
+    blocks: list[DocumentBlock],
+    unit_starts: dict[int, tuple[str, ...]],
+) -> list[DocumentBlock]:
+    """SPEC-019 (D2, RN-69): uma versao por dispositivo repetido no artigo.
+
+    Fica a versao com marca de alteracao ("(Redacao dada", "(Incluido"...);
+    se nenhuma ou mais de uma tiver a marca, a ultima. Os blocos que continuam
+    um dispositivo (quebra de pagina) saem junto com ele. Dispositivo
+    "(Revogado)" nao e repetido e fica.
+    """
+    units: list[tuple[tuple[str, ...], tuple[str, ...], list[int]]] = []
+    for index, block in enumerate(blocks):
+        key = unit_starts.get(index)
+        same_article = bool(units) and units[-1][0] == block.section_path
+        if key is not None or not same_article:
+            units.append((block.section_path, key or ("livre", str(index)), [index]))
+        else:
+            units[-1][2].append(index)
+    by_key: dict[tuple[tuple[str, ...], tuple[str, ...]], list[int]] = {}
+    for position, (path, key, _) in enumerate(units):
+        by_key.setdefault((path, key), []).append(position)
+    dropped: set[int] = set()
+    for positions in by_key.values():
+        if len(positions) < 2:
+            continue
+        marked = [
+            position
+            for position in positions
+            if any(has_amendment_mark(blocks[i].text) for i in units[position][2])
+        ]
+        keep = marked[0] if len(marked) == 1 else positions[-1]
+        dropped.update(position for position in positions if position != keep)
+    if not dropped:
+        return blocks
+    return [
+        blocks[index]
+        for position, (_, _, indexes) in enumerate(units)
+        if position not in dropped
+        for index in indexes
+    ]
 
 
 def _is_subtitle(text: str) -> bool:

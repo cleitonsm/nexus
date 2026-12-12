@@ -182,7 +182,8 @@ class NormativeIndexingTestCase(unittest.TestCase):
         )
 
     def test_pipeline_version_changes_with_the_new_metadata(self) -> None:
-        self.assertEqual(PIPELINE_VERSION, "4")
+        # "5": SPEC-019 mudou a extracao normativa (D2, D3) e exige reindexar.
+        self.assertEqual(PIPELINE_VERSION, "5")
 
     def test_chunks_carry_the_article_and_its_label(self) -> None:
         chunks = self._chunks()

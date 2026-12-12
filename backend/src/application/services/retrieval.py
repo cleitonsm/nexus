@@ -19,6 +19,8 @@ from src.domain import (
     mentions_part,
     PersonalScope,
     is_system_assistant_id,
+    is_transitional_title,
+    mentions_transitional,
     parse_legal_reference,
 )
 
@@ -262,7 +264,10 @@ def _choose_runs(
     """D7: o artigo que a busca hibrida achou primeiro; senao, o nome do documento.
 
     Empate: o primeiro artigo de cada documento empatado, pela ordem do nome.
+    SPEC-019 (D3): antes disso, os artigos das disposicoes transitorias so
+    entram se a pergunta citar o ADCT, e os demais so se nao citar.
     """
+    runs = _by_transitional_part(runs, query)
     positions = {item.chunk_id: index for index, item in enumerate(candidates)}
     hinted = [
         (min(positions[item.chunk_id] for item in run if item.chunk_id in positions), run)
@@ -282,6 +287,16 @@ def _choose_runs(
     best = max(overlap.values())
     tied = [run for document, run in first_by_document.items() if overlap[document] == best]
     return sorted(tied, key=lambda run: (run[0].source_name, run[0].document_id.value))
+
+
+def _by_transitional_part(
+    runs: list[list[SearchResult]],
+    query: str,
+) -> list[list[SearchResult]]:
+    """SPEC-019 (D3): lista vazia depois do filtro volta a lista inteira."""
+    wanted = mentions_transitional(query)
+    kept = [run for run in runs if is_transitional_title(run[0].section_path) == wanted]
+    return kept or runs
 
 
 def _fold(text: str) -> str:

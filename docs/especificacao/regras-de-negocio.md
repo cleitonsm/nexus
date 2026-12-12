@@ -119,3 +119,12 @@ As regras completas estão na [SPEC-018](specs/SPEC-018-resumidor-de-documentos.
 | RN-62 a RN-64 | Resumo em pt-BR no modelo fixo, de 300 a 1.000 palavras, com citação por parte; lotes de 4 a 8 mil tokens; falha no resumo não derruba as perguntas. |
 | RN-65 | O uso do resumo entra no custo do usuário e fica fora dos limites de perguntas. |
 | RN-66 e RN-67 | Prompts versionados no código; o documento vai ao LLM sempre como dado; auditoria sem conteúdo. |
+
+## SPEC-019 — Continuação dos dispositivos normativos
+
+As regras completas estão na [SPEC-019](specs/SPEC-019-continuacao-dispositivos-normativos.md); aqui fica o resumo.
+
+| ID | Regra |
+|-------|-------|
+| RN-68 | Pergunta por dispositivo de uma norma que não está entre os documentos lidos é respondida com a ausência da norma na base ou com o fallback; nunca com o texto de outra norma apresentado como o pedido. |
+| RN-69 | De um dispositivo repetido no mesmo artigo vale a redação marcada como alteração ou, sem marca que desempate, a última; dispositivo revogado continua no texto com a marca "(Revogado)". |

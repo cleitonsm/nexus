@@ -1,7 +1,7 @@
 # SPEC-012 — Dispositivos normativos na recuperação e formato da resposta
 
 **ID**: SPEC-20261026-012
-**Status**: **Implementada** em 2026-10-27 — validada no Docker pelo autor (CT-91 a CT-98; linha de base oficial do `normativo-ficticio`). Histórico: Aprovada em 2026-10-26 por Cleiton Medeiros (D1 a D10; D9 revista para 0,10 e D14 acrescentada na validação). D11 a D13 ficam para uma SPEC de continuação.
+**Status**: **Implementada** em 2026-10-27 — validada no Docker pelo autor (CT-91 a CT-98; linha de base oficial do `normativo-ficticio`). Histórico: Aprovada em 2026-10-26 por Cleiton Medeiros (D1 a D10; D9 revista para 0,10 e D14 acrescentada na validação). D11 a D13 ficam para uma SPEC de continuação: decididas em 2026-12-11 na [SPEC-019](SPEC-019-continuacao-dispositivos-normativos.md).
 **Origem**: teste com um assistente jurídico com a Constituição Federal indexada. A pergunta
 "Explique o artigo 5 da constituição" caiu no fallback. Logs de 2026-10-26 (21:21 a 21:29 UTC):
 `top_score` entre 0,09 e 0,14 nas três perguntas; numa delas nenhum trecho passou da nota
@@ -58,11 +58,13 @@ Escolhidas por Cleiton Medeiros em 2026-10-26, antes do código.
 
 ### Pendentes (achados da revisão do pipeline em 2026-10-26)
 
+Decididas pelo autor em 2026-12-11 e implementadas na [SPEC-019](SPEC-019-continuacao-dispositivos-normativos.md) (D1 a D3 de lá).
+
 | # | Tema | Opções | Situação |
 |---|------|--------|----------|
-| D11 | Pergunta cita um artigo de norma que **não** está na base, mas outra norma da base tem o mesmo número ("art. 5 do CDC" numa base só com a Constituição) | (a) Aviso no sistema ao LLM com os nomes dos documentos lidos: se a norma pedida for outra, responder que ela não está na base; sem citação, vale o fallback (RN-18). (b) Exigir que alguma palavra do nome da norma na pergunta apareça no nome do arquivo; senão, busca híbrida e nota mínima (falha se o arquivo tiver nome diferente, como `CF88.pdf`). (c) Manter como está e registrar o risco. | Aberta. Hoje vale (c). |
-| D12 | Texto revogado ou tachado (PDF do Planalto traz a redação antiga e a nova do mesmo artigo) | (a) Orientar o curador a enviar a versão compilada sem texto revogado. (b) Descartar na extração linhas marcadas "(Revogado)" e redações substituídas. (c) Instrução ao LLM para preferir a redação em vigor. | Aberta; medir no CT-98. |
-| D13 | ADCT da Constituição reinicia a numeração ("Art. 5º" de novo) | (a) Reconhecer "ATO DAS DISPOSIÇÕES CONSTITUCIONAIS TRANSITÓRIAS" (e "DISPOSIÇÕES TRANSITÓRIAS") como nível 1. (b) Manter: os dois artigos já ficam separados e, sem pista da busca, vale o primeiro do documento. | Aberta; medir no CT-98. |
+| D11 | Pergunta cita um artigo de norma que **não** está na base, mas outra norma da base tem o mesmo número ("art. 5 do CDC" numa base só com a Constituição) | (a) Aviso no sistema ao LLM com os nomes dos documentos lidos: se a norma pedida for outra, responder que ela não está na base; sem citação, vale o fallback (RN-18). (b) Exigir que alguma palavra do nome da norma na pergunta apareça no nome do arquivo; senão, busca híbrida e nota mínima (falha se o arquivo tiver nome diferente, como `CF88.pdf`). (c) Manter como está e registrar o risco. | **Decidida: (a)**, D1 da SPEC-019. |
+| D12 | Texto revogado ou tachado (PDF do Planalto traz a redação antiga e a nova do mesmo artigo) | (a) Orientar o curador a enviar a versão compilada sem texto revogado. (b) Descartar na extração linhas marcadas "(Revogado)" e redações substituídas. (c) Instrução ao LLM para preferir a redação em vigor. | **Decidida**: uma versão por dispositivo repetido na extração, (c) e (a); "(Revogado)" fica. D2 da SPEC-019. |
+| D13 | ADCT da Constituição reinicia a numeração ("Art. 5º" de novo) | (a) Reconhecer "ATO DAS DISPOSIÇÕES CONSTITUCIONAIS TRANSITÓRIAS" (e "DISPOSIÇÕES TRANSITÓRIAS") como nível 1. (b) Manter: os dois artigos já ficam separados e, sem pista da busca, vale o primeiro do documento. | **Decidida: (a)**, com a escolha do artigo pela menção ao ADCT. D3 da SPEC-019. |
 
 Fora do escopo: perguntas por agrupamentos ("explique o capítulo I"), remissões entre artigos
 ("conforme o art. 7º"), comparação de versões de lei, jurisprudência e súmulas. Ficam como

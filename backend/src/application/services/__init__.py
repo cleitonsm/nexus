@@ -13,6 +13,7 @@ from .group_validation import UnknownGroupsError, ensure_known_groups
 from .grounded_answer import (
     CITATION_INSTRUCTION,
     DEFAULT_ANSWER_INSTRUCTION,
+    CURRENT_WORDING_NOTICE,
     FORMAT_INSTRUCTION,
     REWRITE_INSTRUCTION,
     GroundedAnswer,
@@ -88,6 +89,7 @@ __all__ = [
     "CITATION_INSTRUCTION",
     "DEFAULT_ANSWER_INSTRUCTION",
     "ARTICLE_MAX_CHUNKS",
+    "CURRENT_WORDING_NOTICE",
     "FORMAT_INSTRUCTION",
     "StructuralContext",
     "fit_structural_context",
