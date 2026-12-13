@@ -168,6 +168,7 @@ mantêm o comportamento da SPEC-012.
 | CT-157 | Constituição da Câmara reindexada: "art. 5 do CDC" → fallback; "artigo 6" → um caput; "artigo 29-A" → só o 29-A. O PDF não tem o ADCT nem redação antiga |
 | Linha de base | As duas normas fictícias do `normativo-ficticio` saem idênticas na extração antes e depois da mudança |
 | CT-157 (PDF fictício) | `scripts/gerar_pdf_normativo_spec019.py` gera `backend/tests/unit/fixtures/carta-ficticia-valteria.pdf` (redação antiga tachada, caput em três versões, "(Revogado)", sufixos com espaço, ADCT). `FictitiousPdfTestCase` (4 testes) falha na `main` e passa aqui; no chat, artigos 4, 6, 2, 29, "art. 2 do ADCT" e "art. 5 do CDC" responderam como esperado. Suíte: 1054 testes |
+| Operação (2026-12-13) | Backend e worker reconstruídos sobre a `main` (`ede6841`) e reindexadas pela tela as bases de leis que ainda estavam na versão antiga: "Departamento Financeiro/Contábil" (3 documentos) e "Recursos Humanos" (1), as duas com 100% dos documentos na base nova (`-v3`). "Assistente jurídico", "Nexus Normativo (avaliacao)" e "Teste SPEC-019 (Valtéria)" já estavam na versão 5 desde a validação. Nenhuma base de leis com o aviso de outra versão |
 
 ## Riscos
 
