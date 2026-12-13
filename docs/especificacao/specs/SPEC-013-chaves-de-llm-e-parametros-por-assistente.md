@@ -1,7 +1,7 @@
 # SPEC-013 — Várias chaves de LLM, modelo por assistente e parâmetros de recuperação por assistente
 
 **ID**: SPEC-20261027-013
-**Status**: **Implementada** em 2026-10-28 — validada no Docker sobre `79227cb` ([validação](../../qa/relatorios/2026-10-28-spec-013/LEIAME.md): integração, CT-56, E2E e CT-111 sem regressão); CT-112 (OpenAI e Gemini reais) adiado pelo autor. Histórico: **Aprovada** em 2026-10-27 por Cleiton Medeiros (D1 a D10 escolhidas pelo autor; todas as recomendações). D11 a D13 acrescentadas pelo autor no mesmo dia, nas revisões do domínio, do P2/P3 e do P5.
+**Status**: **Implementada e validada** — validada no Docker em 2026-10-28 sobre `79227cb` ([validação](../../qa/relatorios/2026-10-28-spec-013/LEIAME.md): integração, CT-56, E2E e CT-111 sem regressão); CT-112 manual aprovado em 2026-12-13 com duas credenciais Gemini reais, sem chave da OpenAI ([relatório](../../qa/relatorios/2026-12-13-spec-013/LEIAME.md)). Histórico: **Aprovada** em 2026-10-27 por Cleiton Medeiros (D1 a D10 escolhidas pelo autor; todas as recomendações). D11 a D13 acrescentadas pelo autor no mesmo dia, nas revisões do domínio, do P2/P3 e do P5.
 **Origem**: pedido do autor (2026-10-27): cadastrar quantas chaves de API quiser, com uma padrão;
 cada assistente escolhe a chave e o modelo; híbrida, reranker, candidatos, top_k, limiar e filtros
 configuráveis na tela, sem editar o `.env`.
@@ -141,7 +141,17 @@ Cenário: sem configuração (Objetivo)
 | CT-109 | Rotas novas (200, 403, 409, 422) | Integração (Docker) |
 | CT-110 | Reducers, seletores e formulários (credenciais, LLM e recuperação do assistente) | Vitest |
 | CT-111 | Avaliação dos três conjuntos sem configuração gravada: sem regressão | Avaliação |
-| CT-112 | Duas credenciais reais (OpenAI e Gemini) em dois assistentes | Manual |
+| CT-112 | Duas credenciais reais em dois assistentes (executado em 2026-12-13 com duas credenciais Gemini, por decisão do autor) | Manual |
+
+## Entrega
+
+- 2026-10-28: P1 a P8 validados no Docker, menos o CT-112.
+- 2026-12-13: CT-112 aprovado pela tela com duas credenciais reais. Sem chave da OpenAI, o autor cadastrou uma
+  segunda credencial Gemini (`gemini-4-neon`) ao lado da "Padrão" (`gemini-3.8-flash`). Conferidos o teste das duas
+  credenciais, um assistente com credencial própria e outro seguindo a padrão, a troca da padrão com a lista de
+  quem recua (D11) e o recuo na pergunta seguinte, pelo log do backend (`llm_source`, `llm_model`,
+  `llm_model_fell_back`), sem chave no log. A exclusão de credencial em uso não foi executada, para não arriscar a
+  chave real; segue coberta pelos testes de integração. Detalhes no [relatório](../../qa/relatorios/2026-12-13-spec-013/LEIAME.md).
 
 ## Riscos
 
