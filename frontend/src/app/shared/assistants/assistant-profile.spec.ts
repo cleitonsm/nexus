@@ -7,6 +7,7 @@ import {
   MAX_ASSISTANT_NAME,
   MAX_ASSISTANT_PROMPT,
   canEditAssistantProfile,
+  canSeeAssistantLlm,
   describeProfileError,
   duplicateNameWarning,
   normalizeOptionalText,
@@ -82,6 +83,14 @@ describe("assistant-profile (CT-136, SPEC-017)", () => {
     expect(canEditAssistantProfile({ ...MENU, manageDocuments: true }, { ...ASSISTANT, groups: [] })).toBe(false);
     expect(canEditAssistantProfile(MENU, ASSISTANT)).toBe(false);
     expect(canEditAssistantProfile({ ...MENU, manageAssistants: true }, null)).toBe(false);
+  });
+
+  it("so o admin ve o card de LLM do resumidor; nos demais, admin e curador (SPEC-018, D3)", () => {
+    const summarizer = { ...ASSISTANT, groups: [], is_system: true };
+    expect(canSeeAssistantLlm({ ...MENU, manageAssistants: true }, summarizer)).toBe(true);
+    expect(canSeeAssistantLlm({ ...MENU, manageDocuments: true }, summarizer)).toBe(false);
+    expect(canSeeAssistantLlm({ ...MENU, manageDocuments: true }, ASSISTANT)).toBe(true);
+    expect(canSeeAssistantLlm({ ...MENU, manageAssistants: true }, null)).toBe(false);
   });
 
   it("traduz o code da API e cai na mensagem generica sem code", () => {

@@ -1,7 +1,7 @@
 # SPEC-018 — Resumidor de documentos (assistente de sistema com resumo hierárquico)
 
 **ID**: SPEC-20261030-018
-**Status**: **Implementada com ressalva** em 2026-11-04 — [validação](../../qa/relatorios/2026-10-30-spec-018/LEIAME.md): CT-139 a CT-151 aprovados (RNF-37 em 0,19 s; RNF-40 em 357,6 s antes da D44); a nova medição do RNF-40 com a D44, a avaliação de não regressão e o CT-152 ficaram pendentes por falta de crédito no provedor de LLM, por decisão do autor. Histórico: **Aprovada** em 2026-10-30 pelo autor (Cleiton Medeiros); **Rascunho** em 2026-10-30; o autor aprovou **todas as recomendações** de D1 a D43 e as escolhas A e B, registradas em `SPEC-018-decisoes-resumidor.xlsx`. Em 2026-10-30, na validação (P9), o autor acrescentou a **D44** (mini-resumos em paralelo) depois da medição do RNF-40.
+**Status**: **Implementada e validada** — implementada com ressalva em 2026-11-04 ([validação](../../qa/relatorios/2026-10-30-spec-018/LEIAME.md): CT-139 a CT-151 aprovados; RNF-37 em 0,19 s; RNF-40 em 357,6 s antes da D44); ressalva fechada em 2026-12-13 ([relatório](../../qa/relatorios/2026-12-13-spec-018/LEIAME.md)): RNF-40 com a D44 em 2,7 min do envio ao "Resumir" (resumo em 134,9 s), avaliação do piloto sem regressão e CT-152 aprovado, com duas correções no frontend (auditoria do resumidor e card de LLM só para o administrador). Histórico: **Aprovada** em 2026-10-30 pelo autor (Cleiton Medeiros); **Rascunho** em 2026-10-30; o autor aprovou **todas as recomendações** de D1 a D43 e as escolhas A e B, registradas em `SPEC-018-decisoes-resumidor.xlsx`. Em 2026-10-30, na validação (P9), o autor acrescentou a **D44** (mini-resumos em paralelo) depois da medição do RNF-40.
 **Origem**: pedido do autor (2026-10-30): um assistente específico para resumir documentos Word, TXT e PDF, sempre disponível no acesso rápido, padrão para quem ainda não escolheu outro, e capaz de explicar a própria finalidade e os limites antes do primeiro envio. Também o requisito "Pipeline de Ingestão Assíncrona, Resumo Hierárquico e Indexação Vetorial de Documentos Extensos" (RN01 a RN06 e critérios 1 a 5), adaptado ao Nexus conforme a seção "Rastreabilidade do requisito de origem".
 **Plano**: [SPEC-018-plano-de-implementacao.md](SPEC-018-plano-de-implementacao.md)
 **ADR**: [0014 — Documento pessoal e assistente de sistema](../../arquitetura/adrs/0014-documento-pessoal-e-assistente-de-sistema.md)
@@ -276,7 +276,7 @@ Pelo `/new-migration`; nenhuma migração existente é editada.
 - Store `nexus`: o estado `summarizer` (capacidades) e `conversationDocument` por conversa, com polling de 3 s enquanto não está `pronto`, `falhou` ou `expirado`. Ao chegar em `pronto`, recarrega as mensagens da conversa (D31).
 - Composer: clipe e área de soltar visíveis só com o resumidor ativo (D7); validação local de formato e tamanho com as capacidades do servidor; chip do documento com a etapa e o progresso (D36), "Resumir" (D31) e "Tentar resumir de novo" (RN-64).
 - Conversa vazia com o resumidor: mensagem de boas-vindas renderizada de `welcome_markdown`, sem gravar (D38).
-- Acesso rápido: cartão fixo do resumidor primeiro, com selo "Sistema"; no modal ele aparece sem caixa de marcação, mas com o botão de padrão (RN-57). Página `/assistants`: o resumidor mostra só o card de LLM ao administrador (D3), sem lixeira (SPEC-014).
+- Acesso rápido: cartão fixo do resumidor primeiro, com selo "Sistema"; no modal ele aparece sem caixa de marcação, mas com o botão de padrão (RN-57). Página `/assistants`: o resumidor mostra só o card de LLM ao administrador (D3), sem lixeira (SPEC-014). Para o curador, a página do resumidor mostra só o aviso, sem o card de LLM e sem chamar `GET /assistants/{id}/llm`, que responde 403 a quem não é administrador (corrigido em 2026-12-13, achado do CT-138 da SPEC-017). Em `/admin/audit`, os eventos `summary_document.uploaded`, `summary_document.summarized` e `summary_document.deleted` aparecem como "Documento enviado ao resumidor", "Resumo gerado" e "Documento do resumidor excluído", e o resumo do evento de exclusão mostra o motivo ("conversa excluída" ou "prazo de retenção"), sem conteúdo (incluído em 2026-12-13, achado do CT-152).
 - Regras puras em `shared/summarizer/summarizer.ts` (texto das etapas, validação local e rótulos de erro), com testes no Vitest.
 
 ## Impacto arquitetural
@@ -336,6 +336,18 @@ Pelo `/new-migration`; nenhuma migração existente é editada.
 | Critério 3 (chunking de 500 a 1.000) | Fora (escolha A) |
 | Critério 4 (resumo gravado e entregue ao clicar) | RF-117 e RNF-37. **Mudou com a D31**: o resumo também é postado automaticamente |
 | Critério 5 (perguntas sem o documento inteiro na memória) | RN-61 item 5 com top 5 (D35) |
+
+## Entrega
+
+- 2026-11-04: P0 a P8 e P9 com ressalva (RNF-40 com a D44, avaliação e CT-152 pendentes por falta de crédito no
+  provedor).
+- 2026-12-13: ressalva fechada. RNF-40 com a D44: resumo do PDF fictício de cerca de 40 mil tokens em 134,9 s
+  (antes, 335 a 339 s) e 2,7 min do envio ao "Resumir"; avaliação do `nexus-docs` sem regressão; CT-152 aprovado
+  com os três documentos fictícios. O CT-152 achou a auditoria do resumidor sem rótulos e sem o motivo da exclusão;
+  e o CT-138 da SPEC-017 achou o card de LLM do resumidor montado para a curadora, com 403. As duas correções estão
+  no frontend, com testes Vitest, e a regra ficou no Design da solução. Observação para o autor, sem alteração: em
+  documento que cabe num lote só, o resumo sai com uma citação única (RN-62 e RN-63). Detalhes no
+  [relatório](../../qa/relatorios/2026-12-13-spec-018/LEIAME.md).
 
 ## Decisões pendentes
 

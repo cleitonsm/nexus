@@ -48,6 +48,8 @@ resumo.
 
 ## Pendências (ressalva do fechamento)
 
+**Resolvidas em 2026-12-13**: ver o [relatório de 2026-12-13](../2026-12-13-spec-018/LEIAME.md).
+
 1. Nova medição do RNF-40 com a D44: E2E `-g "real"` com `E2E_SUMMARIZER_FILE` e a consulta da auditoria.
    Se o provedor recusar 4 chamadas simultâneas (429), reduzir `SUMMARY_PARALLEL_CALLS`.
 2. Avaliação de não regressão do assistente piloto (`scripts/eval.ps1`), porque o filtro da busca no Qdrant mudou

@@ -13,7 +13,7 @@ import {
   statusLabel
 } from "../shared/documents/document-lifecycle";
 import { canStartReindex, indexNotices } from "../shared/documents/index-status";
-import { canEditAssistantProfile } from "../shared/assistants/assistant-profile";
+import { canEditAssistantProfile, canSeeAssistantLlm } from "../shared/assistants/assistant-profile";
 import { AssistantLlmSettingsComponent } from "../features/assistants/assistant-llm-settings.component";
 import { AssistantProfileSettingsComponent } from "../features/assistants/assistant-profile-settings.component";
 import { AssistantRetrievalSettingsComponent } from "../features/assistants/assistant-retrieval-settings.component";
@@ -81,6 +81,10 @@ export class AssistantsPageComponent {
   /** SPEC-017 (D1, D2): card "Dados do assistente" para admin e curador dele. */
   protected readonly canEditProfile = computed(() =>
     canEditAssistantProfile(this.menu(), this.activeAssistant())
+  );
+  /** SPEC-018 (D3): o curador nao ve o card de LLM do resumidor (evita o 403). */
+  protected readonly canSeeLlm = computed(() =>
+    canSeeAssistantLlm(this.menu(), this.activeAssistant())
   );
 
   /** Grupos aplicados aos proximos arquivos enviados (D8). */

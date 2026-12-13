@@ -4,6 +4,7 @@ import { FormBuilder, ReactiveFormsModule } from "@angular/forms";
 import { Store } from "@ngrx/store";
 
 import { assistantUpdateSummary } from "../shared/audit/assistant-update-summary";
+import { removalReason } from "../shared/audit/removal-reason";
 import { AuditEvent } from "../shared/models/nexus.models";
 import { nexusActions } from "../store/nexus.actions";
 import {
@@ -38,7 +39,10 @@ const ACTION_LABELS: Record<string, string> = {
   "usage.limits_changed": "Limites de uso alterados",
   "archived_conversation.consulted": "Conversas arquivadas consultadas",
   "archived_conversation.viewed": "Conversa arquivada lida",
-  "archived_conversation.deleted": "Conversa arquivada excluída"
+  "archived_conversation.deleted": "Conversa arquivada excluída",
+  "summary_document.uploaded": "Documento enviado ao resumidor",
+  "summary_document.summarized": "Resumo gerado",
+  "summary_document.deleted": "Documento do resumidor excluído"
 };
 
 /** Consulta da trilha de auditoria (UC-13). A trilha so e lida. */
@@ -112,6 +116,10 @@ export class AuditPageComponent {
     const parts: string[] = [];
     if (typeof details["attempted_action"] === "string") {
       parts.push(`tentativa: ${ACTION_LABELS[details["attempted_action"]] ?? details["attempted_action"]}`);
+    }
+    const reason = removalReason(details["reason"]);
+    if (reason) {
+      parts.push(`motivo: ${reason}`);
     }
     if (typeof details["source_name"] === "string") {
       parts.push(`arquivo: ${details["source_name"]}`);
