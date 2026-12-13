@@ -13,7 +13,7 @@ analisada com apoio de IA generativa. Os `*.log` da rodada oficial entram com `g
 | Varredura de vazamento | CT-56 | **OK**: `leaks: []`, `control_failures: []` |
 | E2E (Playwright, 1 worker) | E1, CT-81 a CT-84, CT-87, CT-88, RNF-36, FE-04 | **17 de 17** |
 | Avaliação sem configuração gravada | CT-111 | **Sem regressão de recuperação** (ver abaixo) |
-| Duas credenciais reais (OpenAI e Gemini) | CT-112 | Adiado pelo autor |
+| Duas credenciais reais (OpenAI e Gemini) | CT-112 | Adiado pelo autor; aprovado em 2026-12-13 ([relatório](../2026-12-13-spec-013/LEIAME.md)) |
 
 ## CT-111 — avaliação
 
