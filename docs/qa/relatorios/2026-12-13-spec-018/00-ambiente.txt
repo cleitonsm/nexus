@@ -1,0 +1,11 @@
+﻿commit: cb8d9b2
+branch: main
+data: 2026-12-13T11:45:28
+
+NAME               IMAGE                   COMMAND                  SERVICE    CREATED        STATUS                  PORTS
+nexus-backend-1    nexus-backend           "uvicorn src.api.mai…"   backend    27 hours ago   Up 27 hours (healthy)   127.0.0.1:8000->8000/tcp
+nexus-frontend-1   nexus-frontend          "/docker-entrypoint.…"   frontend   27 hours ago   Up 27 hours (healthy)   0.0.0.0:4200->80/tcp, [::]:4200->80/tcp
+nexus-keycloak-1   nexus-keycloak          "/opt/keycloak/bin/k…"   keycloak   27 hours ago   Up 27 hours (healthy)   127.0.0.1:8080->8080/tcp
+nexus-postgres-1   postgres:16-alpine      "docker-entrypoint.s…"   postgres   27 hours ago   Up 27 hours (healthy)   127.0.0.1:5432->5432/tcp
+nexus-qdrant-1     qdrant/qdrant:v1.11.3   "./entrypoint.sh"        qdrant     27 hours ago   Up 27 hours (healthy)   127.0.0.1:6333->6333/tcp
+nexus-worker-1     nexus-worker            "python -m src.cli.w…"   worker     27 hours ago   Up 27 hours             8000/tcp

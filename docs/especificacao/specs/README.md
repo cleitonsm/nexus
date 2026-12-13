@@ -29,7 +29,7 @@ testes são escritos antes da implementação.
 | SPEC-20261028-015 | Barra lateral no padrão visual do Gemini (ícones, 72 px, tooltips, logo) | [`SPEC-015-barra-lateral-no-padrao-gemini.md`](SPEC-015-barra-lateral-no-padrao-gemini.md) | Implementada e validada (CT-122 no Playwright em 2026-12-11) | RF-100 a RF-102 |
 | SPEC-20261028-016 | Acesso rápido a assistentes na tela inicial (escolha do usuário e padrão marcado) | [`SPEC-016-acesso-rapido-a-assistentes-na-tela-inicial.md`](SPEC-016-acesso-rapido-a-assistentes-na-tela-inicial.md) | Implementada e validada (2026-10-29); CT-124 a CT-130 aprovados | RF-103 a RF-107 |
 | SPEC-20261029-017 | Edição de nome, descrição e prompt do assistente | [`SPEC-017-edicao-de-nome-descricao-e-prompt-do-assistente.md`](SPEC-017-edicao-de-nome-descricao-e-prompt-do-assistente.md) | Implementada e validada (CT-138 em 2026-12-11) | RF-108 a RF-111 |
-| SPEC-20261030-018 | Resumidor de documentos (assistente de sistema, documento pessoal e resumo hierárquico) | [`SPEC-018-resumidor-de-documentos.md`](SPEC-018-resumidor-de-documentos.md) | Implementada com ressalva (2026-11-04; RNF-40 com a D44, avaliação e CT-152 pendentes) | RF-112 a RF-120 |
+| SPEC-20261030-018 | Resumidor de documentos (assistente de sistema, documento pessoal e resumo hierárquico) | [`SPEC-018-resumidor-de-documentos.md`](SPEC-018-resumidor-de-documentos.md) | Implementada e validada (2026-11-04; ressalva fechada em 2026-12-13) | RF-112 a RF-120 |
 | SPEC-20261211-019 | Continuação da SPEC-012: norma fora da base, redação substituída e ADCT | [`SPEC-019-continuacao-dispositivos-normativos.md`](SPEC-019-continuacao-dispositivos-normativos.md) | Implementada e validada (2026-12-11) | RF-121 a RF-124 |
 
 ## Status possíveis

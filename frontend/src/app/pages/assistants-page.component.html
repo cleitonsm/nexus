@@ -293,7 +293,7 @@
         <button type="button" class="text-xs underline" (click)="clearLlmFeedback()">fechar</button>
       </div>
     </div>
-    <app-assistant-llm-settings [assistantId]="assistant.id" />
+    <app-assistant-llm-settings *ngIf="canSeeLlm()" [assistantId]="assistant.id" />
     <app-assistant-retrieval-settings *ngIf="!assistant.is_system" [assistantId]="assistant.id" />
   </ng-container>
 </section>

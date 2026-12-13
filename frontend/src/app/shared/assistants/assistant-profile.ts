@@ -123,6 +123,20 @@ export function canEditAssistantProfile(
   return menu.manageAssistants || (menu.manageDocuments && (assistant.groups?.length ?? 0) > 0);
 }
 
+/**
+ * SPEC-018 (D3): o card de LLM do resumidor e so do administrador; para os
+ * demais assistentes, segue a SPEC-013 (administrador e curador consultam).
+ */
+export function canSeeAssistantLlm(
+  menu: MenuVisibility,
+  assistant: Assistant | null | undefined
+): boolean {
+  if (!assistant) {
+    return false;
+  }
+  return assistant.is_system ? menu.manageAssistants : true;
+}
+
 /** Erro da API em portugues, pelo ``code`` da RN-51 quando houver. */
 export function describeProfileError(error: unknown): string {
   const body = (error as { error?: { code?: unknown; detail?: { code?: unknown } } } | null)

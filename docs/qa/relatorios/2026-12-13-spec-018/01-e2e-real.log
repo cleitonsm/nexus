@@ -1,0 +1,6 @@
+﻿
+Running 1 test using 1 worker
+
+  ok 1 e2e\summarizer.spec.ts:163:7 › Resumidor na pilha real (RNF-37, RNF-40) › mede o envio ate o resumo e o Resumir (2.7m)
+
+  1 passed (2.7m)
