@@ -1,0 +1,108 @@
+# Changelog
+
+Todas as mudanças relevantes do Nexus ficam registradas aqui. O formato segue o
+[Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o
+[Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+Cada SPEC tem uma issue no GitHub com datas reais, PRs, relatórios de validação e horas
+realizadas; os milestones agrupam as issues por release. As horas seguem o método da wiki
+[Esforço e Planejamento](https://github.com/cleitonsm/nexus/wiki/Esfor%C3%A7o-e-Planejamento).
+
+## [Não lançado]
+
+Planejado no milestone [v2.4.0](https://github.com/cleitonsm/nexus/milestone/6):
+
+- CT-88: seletor de idioma no login do Keycloak (#53).
+- Decisão sobre a ADR 0015, Nexus DevOps (#54).
+- Citações do resumidor em documento pequeno (#55).
+- Respostas 401/402 do provedor de LLM como falha definitiva (#56).
+- Título das conversas do resumidor nos Recentes (#57).
+- Pré-condição do roteiro de boas-vindas do resumidor (#58).
+
+Candidatos do Ciclo 2, sem milestone: #59 a #67.
+
+## [2.3.0] - 2026-12-13
+
+Continuação dos dispositivos normativos e fechamento das validações pendentes. Esforço: 7,5 h (6,4 a 8,4).
+
+### Adicionado
+
+- SPEC-019: norma pedida fora da base não recebe o texto de outra norma, dispositivo repetido
+  usa a redação em vigor e o ADCT tem numeração própria (#49; PRs #25, #27 e #30). Bases de leis
+  reindexadas no ambiente.
+
+### Corrigido
+
+- Resumo do evento "Assistente alterado" na auditoria (SPEC-017, #47; PR #26).
+- Rótulos de auditoria do resumidor, motivo da exclusão e card de LLM visível só para o
+  administrador (SPEC-018, #48; PR #29).
+
+### Validado
+
+- SPEC-010: verificação visual do menu com a barra recolhida (#40; PR #23).
+- SPEC-013: CT-112 com duas credenciais Gemini reais (#43; PR #28).
+- SPEC-015: CT-122 no Playwright (#45; PRs #24 e #27).
+- SPEC-017: CT-138 manual (#47; PR #26).
+- SPEC-018: ressalva fechada, com RNF-40 em 2,7 min do envio ao resumo, avaliação sem
+  regressão e CT-152 (#48; PR #29).
+
+## [2.2.0] - 2026-11-17
+
+Resumidor de documentos e GenAI no pipeline. Esforço: 7,8 h (6,6 a 8,9).
+
+### Adicionado
+
+- SPEC-018: resumidor de documentos, assistente de sistema com resumo hierárquico e escopo
+  pessoal (ADR 0014) (#48; PR #17).
+- Nexus DevOps: diagnóstico de falhas de CI e análise de alertas com um LLM, que só comenta e
+  nunca bloqueia (ADR 0015, proposta) (#52; PRs #18 e #22).
+
+## [2.1.0] - 2026-10-29
+
+Administração e experiência de uso. Esforço: 17,9 h (14,4 a 21,7).
+
+### Adicionado
+
+- SPEC-010: menu de Administração e navegação direta para o chat (#40; PR #4).
+- SPEC-011: tema de login do Keycloak no padrão visual do Nexus (#41; PRs #5 e #6).
+- SPEC-012: dispositivos normativos na recuperação e formato da resposta (#42; PRs #8 e #9).
+- SPEC-013: várias chaves de LLM, modelo e parâmetros de recuperação por assistente (#43; PR #10).
+- SPEC-014: exclusão de assistente com a base vetorial e modal de confirmação (#44; PRs #11 e #12).
+- SPEC-015: barra lateral no padrão visual do Gemini (#45; PR #13).
+- SPEC-016: acesso rápido a assistentes na tela inicial (#46; PRs #14 e #15).
+- SPEC-017: edição de nome, descrição e prompt do assistente (#47; PR #16).
+
+### Removido
+
+- Configuração global do LLM da SPEC-008, substituída pelas credenciais da SPEC-013 (#38).
+
+## [2.0.0] - 2026-10-23
+
+Evolução RAG Enterprise (SPEC-001 a 009, PR #1). Validada depois, sem mudar o código, na
+campanha final `validacao-final-rc8` e `rc9` (#51; PRs #2 e #3): recall@5 0,984, fidelidade
+0,994, nenhum vazamento entre grupos, cobertura do backend 95%. Esforço: 22,6 h (16,2 a 28,2).
+
+### Adicionado
+
+- SPEC-001: avaliação do RAG e linha de base (#31).
+- SPEC-002: recuperação semântica com embeddings locais (#32).
+- SPEC-003: busca híbrida, reranking e citações (#33).
+- SPEC-004: autenticação OIDC, papéis e filtro por grupos (#34).
+- SPEC-005: ingestão assíncrona e ciclo de vida dos documentos (#35).
+- SPEC-006: observabilidade, streaming, limite de uso e detecção de injeção (#36).
+- SPEC-007: endurecimento a partir da revisão do cartographer (#37).
+- SPEC-008: configuração do LLM na administração (#38).
+- SPEC-009: robustez do LLM, grupos de documentos e cliente Qdrant (#39).
+
+## [1.0.0] - 2026-05-01
+
+### Adicionado
+
+- MVP: chat RAG em que cada assistente responde só com a própria base (#50). Esforço: 4,8 h (3,4 a 5,7).
+
+[Não lançado]: https://github.com/cleitonsm/nexus/compare/v2.3.0...HEAD
+[2.3.0]: https://github.com/cleitonsm/nexus/compare/v2.2.0...v2.3.0
+[2.2.0]: https://github.com/cleitonsm/nexus/compare/v2.1.0...v2.2.0
+[2.1.0]: https://github.com/cleitonsm/nexus/compare/v2.0.0...v2.1.0
+[2.0.0]: https://github.com/cleitonsm/nexus/compare/v1.0.0...v2.0.0
+[1.0.0]: https://github.com/cleitonsm/nexus/releases/tag/v1.0.0
