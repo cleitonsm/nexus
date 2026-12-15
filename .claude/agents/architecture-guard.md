@@ -20,7 +20,7 @@ Comece pelo diff (`git diff` e `git diff --cached`; se vazio, `git diff main...H
 6. **Esquema (ADR 0011).** Mudança em `infrastructure/database/models.py` vem com nova migração numerada; migração existente não é alterada.
 7. **Testes.** Caso de uso novo ou alterado tem teste em `backend/tests/unit` com os dublês existentes (`chat_doubles.py`, `access_doubles.py`, `ingestion_doubles.py`, `operations_doubles.py`), sem banco, Qdrant, modelo ou LLM reais.
 8. **Segredos.** Nenhum segredo, token ou documento real em código, teste ou fixture.
-9. **Métricas.** Rode `scripts/metrics/collect.sh /tmp/m` e `python3 .claude/skills/medindo-manutenibilidade-nexus/scripts/comparar_com_linha_de_base.py /tmp/m`. Cada `REGRESSÃO` de violação de camada é `bloqueante`; cada `REGRESSÃO` de função acima dos limites (ciclomática > 10, cognitiva > 15) é `importante`. Método novo num caso de uso acima de WMC 50 (consulte `--arquivos`) é `importante`. Um `AVISO: ... não foi medido` invalida a conclusão daquela parte: diga isso.
+9. **Métricas.** Rode `scripts/metrics/collect.sh /tmp/m` e `python3 .claude/skills/measuring-nexus-maintainability/scripts/comparar_com_linha_de_base.py /tmp/m`. Cada `REGRESSÃO` de violação de camada é `bloqueante`; cada `REGRESSÃO` de função acima dos limites (ciclomática > 10, cognitiva > 15) é `importante`. Método novo num caso de uso acima de WMC 50 (consulte `--arquivos`) é `importante`. Um `AVISO: ... não foi medido` invalida a conclusão daquela parte: diga isso.
 10. **Testes de fronteira.** Limite ou constante de regra nova ou alterada (tamanho máximo, teto, nota mínima, tentativas) sem teste no valor exato, um abaixo e um acima é `importante`.
 
 ## Saída

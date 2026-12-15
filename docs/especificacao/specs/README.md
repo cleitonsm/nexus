@@ -8,7 +8,7 @@ testes são escritos antes da implementação.
 
 `SPEC → REVISÃO → TESTES → IMPLEMENTAÇÃO → VERIFICAÇÃO → REFATORAÇÃO → DOCUMENTAÇÃO`
 
-Desde a SPEC-020, o ciclo segue as fases F0 a F10 da skill `conduzindo-specs-nexus` (entrada, rascunho, decisões, planejamento, testes primeiro, implementação, verificação, **validação antes do merge**, PR, fechamento, release e aprendizado). Modelo de SPEC: `.claude/skills/conduzindo-specs-nexus/reference/modelo-spec.md`; conferência: `python3 .claude/skills/conduzindo-specs-nexus/scripts/verificar_spec.py <SPEC> --fase rascunho|aprovada|implementada`.
+Desde a SPEC-020, o ciclo segue as fases F0 a F10 da skill `conducting-nexus-specs` (entrada, rascunho, decisões, planejamento, testes primeiro, implementação, verificação, **validação antes do merge**, PR, fechamento, release e aprendizado). Modelo de SPEC: `.claude/skills/conducting-nexus-specs/reference/modelo-spec.md`; conferência: `python3 .claude/skills/conducting-nexus-specs/scripts/verificar_spec.py <SPEC> --fase rascunho|aprovada|implementada`.
 
 ## Especificações
 

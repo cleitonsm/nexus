@@ -21,7 +21,7 @@ estão em dois lugares:
 
 ## Causas do retrabalho e prática adotada
 
-| Entrega corrigida | Causa | Prática adotada (skills `conduzindo-specs-nexus` e `desenvolvendo-no-nexus`, modelo de PR) |
+| Entrega corrigida | Causa | Prática adotada (skills `conducting-nexus-specs` e `developing-nexus-code`, modelo de PR) |
 |---|---|---|
 | SPEC-001 a 009 | concorrência nos modelos locais só apareceu na campanha de desempenho | recurso compartilhado tem teste com threads concorrentes antes do merge |
 | SPEC-012 | o extrator não conhecia "§ 4º-A" nem "Art. 29 -A." | catálogo de variantes de entrada na SPEC e um `subTest` por variante |
@@ -36,11 +36,11 @@ As skills do projeto foram reorganizadas pelo guia de boas práticas de Agent Sk
 
 | Skill | Antes | Papel |
 |---|---|---|
-| `conduzindo-specs-nexus` | `spec-to-code` | dona do processo, do pedido à release (fases F0 a F10, com portões), com modelos de SPEC, plano e relatório, a definição de pronto e os scripts `proximos_ids.py` e `verificar_spec.py` |
-| `desenvolvendo-no-nexus` | `desenvolvedor-nexus` | regras de implementação e limites de qualidade; a arquitetura em `reference/arquitetura.md` |
-| `medindo-manutenibilidade-nexus` | nova | comandos de medição e mutação e `comparar_com_linha_de_base.py` (sai com 1 na regressão) |
-| `criando-migracoes-nexus` | `new-migration` | migrações Alembic |
-| `gerando-testes-de-integracao-nexus` | `prompts-testes-integracao` | prompts de testes de integração |
+| `conducting-nexus-specs` | `spec-to-code` | dona do processo, do pedido à release (fases F0 a F10, com portões), com modelos de SPEC, plano e relatório, a definição de pronto e os scripts `proximos_ids.py` e `verificar_spec.py` |
+| `developing-nexus-code` | `desenvolvedor-nexus` | regras de implementação e limites de qualidade; a arquitetura em `reference/arquitetura.md` |
+| `measuring-nexus-maintainability` | nova | comandos de medição e mutação e `comparar_com_linha_de_base.py` (sai com 1 na regressão) |
+| `creating-nexus-migrations` | `new-migration` | migrações Alembic |
+| `generating-nexus-integration-tests` | `prompts-testes-integracao` | prompts de testes de integração |
 
 Também: `.cursor/skills/` passa a espelhar `.claude/skills/` (o CI confere); `architecture-guard` com regras de métricas e de testes de fronteira; `.github/pull_request_template.md` novo; `CLAUDE.md` com o processo e a regra do merge; `scripts/metrics/` e o relatório de 2026-12-15 versionados como linha de base. O verificador de SPEC achou o status desatualizado da SPEC-019 (corrigido).
 

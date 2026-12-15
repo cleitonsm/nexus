@@ -58,7 +58,7 @@ def main() -> None:
         if tool in WRITE_TOOLS and path and is_existing_migration(path):
             block(
                 f"Bloqueado: '{path}' e uma migracao ja existente (ADR 0011). "
-                "Crie uma nova migracao numerada (use a skill criando-migracoes-nexus) em vez de "
+                "Crie uma nova migracao numerada (use a skill creating-nexus-migrations) em vez de "
                 "alterar uma revisao que pode ja estar aplicada."
             )
 

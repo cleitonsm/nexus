@@ -2,7 +2,7 @@
 
 Scripts do plano de medição de manutenibilidade (TCC). Usam só a biblioteca padrão do Python e o
 TypeScript que já está em `frontend/node_modules`: nenhuma dependência nova no projeto.
-Resultados em `docs/qa/relatorios/manutenibilidade/<data>-<commit>/`. O passo a passo de uso (quando medir, comparar com a linha de base, metas) está na skill `medindo-manutenibilidade-nexus`.
+Resultados em `docs/qa/relatorios/manutenibilidade/<data>-<commit>/`. O passo a passo de uso (quando medir, comparar com a linha de base, metas) está na skill `measuring-nexus-maintainability`.
 
 | Script | O que mede | Onde roda |
 |---|---|---|
