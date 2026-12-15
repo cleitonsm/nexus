@@ -2,6 +2,13 @@
 
 Cada seção traz o prompt (copiar e preencher os `{{campos}}`), um trecho da saída que ele produziu e o teste em que ela virou código. A última seção registra os ajustes que melhoraram as respostas.
 
+## Conteúdo
+
+- 1. Cenários de integração (caminho feliz e fluxo entre módulos)
+- 2. Casos de erro e segurança (testes negativos)
+- 3. Dados de teste e isolamento
+- Ajustes de prompt que fizeram diferença
+
 ---
 
 ## 1. Cenários de integração (caminho feliz e fluxo entre módulos)

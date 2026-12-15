@@ -67,6 +67,13 @@ Cenário: função acima do limite só comenta
 
 Nenhum no produto. ADR 0016 só se D2 adotar o SonarQube.
 
+## Checklist transversal
+
+- Observabilidade: o comentário do PR e o artefato não levam segredo, token nem texto de documento (só nomes de arquivo, funções e números).
+- Variáveis de ambiente: nenhuma nova.
+- Auditoria, papéis e mensagens ao usuário: não se aplicam (nada muda no produto).
+- Workflow novo: roda na própria branch antes do merge (CT-163).
+
 ## Estratégia de testes
 
 | CT | Descrição | Tipo |

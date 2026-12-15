@@ -55,6 +55,10 @@ Cenário: telas preservadas
 - Os seletores usados pelos componentes continuam exportados com o mesmo nome por um `store/index.ts`, para a troca não tocar nos componentes de uma vez.
 - `save` da tela de credenciais vira funções puras em `shared/llm/llm-config.ts`.
 
+## Impacto arquitetural
+
+Nenhum no backend. Atualiza `docs/arquitetura/frontend-angular-ngrx.md` e o C4 do frontend com as fatias novas; nenhuma ADR.
+
 ## Checklist transversal
 
 Papéis: a matriz administrador / curador / usuário × assistente comum / de sistema dos seletores de visibilidade continua igual (CT-181). Mensagens e textos não mudam.

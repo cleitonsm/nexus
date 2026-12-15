@@ -64,7 +64,7 @@ Cenário: streaming preservado
 
 ## Impacto arquitetural
 
-Emenda na ADR 0002 (D4). A skill `desenvolvedor-nexus` deixa de descrever a exceção do `langgraph`.
+Emenda na ADR 0002 (D4). A skill `desenvolvendo-no-nexus` e o `architecture-guard` deixam de listar a exceção do `langgraph`.
 
 ## Checklist transversal
 
