@@ -10,17 +10,6 @@ realizadas; os milestones agrupam as issues por release. As horas seguem o méto
 
 ## [Não lançado]
 
-Planejado no milestone [v2.4.0](https://github.com/cleitonsm/nexus/milestone/6):
-
-- CT-88: seletor de idioma no login do Keycloak (#53).
-- Decisão sobre a ADR 0015, Nexus DevOps (#54).
-- Citações do resumidor em documento pequeno (#55).
-- Respostas 401/402 do provedor de LLM como falha definitiva (#56).
-- Título das conversas do resumidor nos Recentes (#57).
-- Pré-condição do roteiro de boas-vindas do resumidor (#58).
-
-Candidatos do Ciclo 2, sem milestone: #59 a #67.
-
 ### Adicionado
 
 - SPEC-020, medição contínua de manutenibilidade (#72): job `maintainability` no CI, que
@@ -28,6 +17,20 @@ Candidatos do Ciclo 2, sem milestone: #59 a #67.
   de camada nova, cobertura de domínio + aplicação < 80%, função com ciclomática > 20);
   `scripts/metrics/compare.py`; perfil `qualidade` do Compose com o SonarQube local
   (ADR 0016) e `scripts/metrics/sonar.sh`; relatório de manutenibilidade a cada release.
+
+### Alterado
+
+- ADR 0015 (GenAI no CI/CD, Nexus DevOps) aceita (#54).
+
+Planejado no milestone [v2.4.0](https://github.com/cleitonsm/nexus/milestone/6):
+
+- CT-88: seletor de idioma no login do Keycloak (#53).
+- Citações do resumidor em documento pequeno (#55).
+- Respostas 401/402 do provedor de LLM como falha definitiva (#56).
+- Título das conversas do resumidor nos Recentes (#57).
+- Pré-condição do roteiro de boas-vindas do resumidor (#58).
+
+Candidatos do Ciclo 2, sem milestone: #59 a #67.
 
 ## [2.3.0] - 2026-12-13
 
