@@ -16,9 +16,9 @@
 | P4 Perfil `qualidade` | Implementado em 2026-12-15: `sonarqube` e `sonar-scanner` com versões fixas, `sonar-project.properties`, `sonar.sh`, `SONARQUBE_PORT`; `compose config` com o perfil no CI | CT-200 no computador do autor (F7) |
 | P5 Relatório da release | Implementado em 2026-12-15: seção 4 da skill `measuring-nexus-maintainability`, checklist de operação e README | CT-165 no computador do autor (F7) |
 | P6 Verificação | Entregue em 2026-12-15: lint, 1139 testes, `check_skills.py`, `compose config` com os três perfis, CI verde no PR #74 | — |
-| P7 Validação | Em andamento: CT-159 a CT-165 aprovados (4 achados corrigidos, `docs/qa/relatorios/2026-12-15-spec-020/LEIAME.md`); falta o CT-200 no Docker do autor | todos |
-| P8 Documentação | Pendente | `verificar_spec.py --fase implementada` |
-| P9 PR e merge | Pendente | CI |
+| P7 Validação | Entregue em 2026-12-15: CT-159 a CT-165 e CT-200 aprovados, 6 achados corrigidos (`docs/qa/relatorios/2026-12-15-spec-020/LEIAME.md`) | todos |
+| P8 Documentação | Entregue em 2026-12-15: SPEC, índice, estratégia de testes, requisitos, ADR 0016 na arquitetura, `CHANGELOG.md` | `verificar_spec.py --fase implementada` OK |
+| P9 PR e merge | PR #74 pronto para revisão; merge pelo autor | CI |
 
 ## 1. Ordem de execução
 

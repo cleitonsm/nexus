@@ -8,7 +8,7 @@ Rodada por Claude (sessão em nuvem e Linux do computador do autor) sobre a bran
 | Job `maintainability` no PR #74 | CT-163, CT-164 | 1º run (`327e9c3`): verde, 2 min 20 s, comentário criado, mas com 3 achados (abaixo). 2º run (`fef742c`): verde, 2 min 33 s, o **mesmo** comentário editado; linha de base "relatório versionado 2026-12-15-7af9e11 (a `main` ainda não tem resultado deste job)"; cobertura 96,0% |
 | Bloqueio num PR descartável (#75, fechado) | CT-163 | `import sqlalchemy` em `src/domain` + função com ciclomática 13: job **vermelho** pela violação; a função (13/28) e a mutação (29,7%, meta 80%) só comentadas; job `backend` verde |
 | Relatório da release, ensaio | CT-165 | Procedimento da seção 4 da skill `measuring-nexus-maintainability` rodado inteiro (coleta no computador do autor, que tem o `node_modules`; cobertura e mutação inteira na nuvem). Achado 4 corrigido; resultado em [`ct165/comparacao.md`](ct165/comparacao.md) |
-| Perfil `qualidade` (SonarQube) | CT-200 | **Pendente**: precisa do Docker do autor e de um token criado por ele. Roteiro: `scripts/validation/spec-020.ps1` |
+| Perfil `qualidade` (SonarQube) | CT-200 | Docker do autor, commit `00de8f3`, roteiro `scripts/validation/spec-020.ps1`: servidor UP; porta só em `127.0.0.1:9000`; análise de backend e frontend em 1,5 min gravando [`ct200/sonar.json`](ct200/sonar.json); nenhum token em arquivo versionado. 1ª rodada vermelha (achados 5 e 6), 2ª verde ([`ct200/resumo.md`](ct200/resumo.md)) |
 | Métricas | — | Sem violação nova; nenhuma função de produção mudou; `scripts/metrics` fora da contagem de produção |
 
 ## CT-165: números do ensaio
@@ -34,8 +34,23 @@ O ensaio **não** foi gravado em `docs/qa/relatorios/manutenibilidade/`: lá ele
 3. **A linha de base aparecia como "base".** Correção: `--rotulo-base`, preenchido pelo job com a origem (artefato da `main` ou relatório versionado). Teste: `ReportTest`.
 4. **Na release a mutação não era comparada** (CT-165). O procedimento grava `mutacao-dominio.json` e `mutacao-aplicacao.json`, e o `compare.py` só lia o `mutacao.json` dos PRs: a seção de mutação sumia sem aviso. Correção: o comparador lê os dois arquivos da release, mostra o score de cada camada com o anterior e comenta quando fica abaixo da meta ou cai mais de 2 pontos. Nunca bloqueia (D3). Teste: `MutationTest.test_release_compares_mutation_by_layer` (5 subcasos, inclusive a queda de 2,0 tolerada e a de 2,1 comentada).
 
-Os quatro foram corrigidos antes do merge: é o processo funcionando.
+5. **O `sonar.sh` esperava 300 s e falhava sem dizer por quê** (CT-200, 1ª rodada). O roteiro pedia um *Global Analysis Token*, que roda o scanner (a análise terminou com sucesso) mas recebe 403 em `/api/ce` e `/api/measures`. Correção: o script confere o acesso logo depois do scanner e, com 401/403, para na hora pedindo um *User Token*; roteiro, `.env.example` e `variaveis-ambiente.md` pedem esse tipo. Teste: o caminho 403 com `curl` e `docker` simulados (mensagem imediata) e a 2ª rodada real.
+6. **A etapa 4 do roteiro marcava falha sem achar token.** O `git grep` sai com 1 quando não encontra nada. Correção: o resultado vem da lista de ocorrências, não do código de saída. Teste: 2ª rodada (etapa 4 OK).
+
+Os seis foram corrigidos antes do merge: é o processo funcionando.
+
+## CT-200: primeira leitura do SonarQube
+
+| Medida | Valor |
+|---|---|
+| Dívida técnica (SQALE) | 185 min; razão 0,0%; nota A |
+| Duplicação | 0,1% (30 linhas) |
+| Code smells / bugs / vulnerabilidades / hotspots | 10 / 6 / 0 / 0 |
+| Linhas de código (backend + frontend) | 33 226 |
+| Complexidade ciclomática / cognitiva (soma) | 4899 / 2610 |
+
+É o ponto de partida da série do SonarQube: o relatório da próxima release o compara com este. Os 6 bugs e 10 smells ficam para triagem na SPEC-022 (dívida técnica), não nesta SPEC.
 
 ## Pendências
 
-- **CT-200** (SonarQube no Docker do autor). O primeiro acesso ao SonarQube pede a troca da senha `admin`, e o token de análise é criado pelo autor: os dois são decisões e segredos dele. Depois de rodar `scripts/validation/spec-020.ps1`, o resultado entra em `ct200/` e esta tabela é atualizada. Até lá a SPEC não pode ir para "Implementada e validada" nem o PR #74 sair do rascunho.
+Nenhuma. Todos os CTs (CT-159 a CT-165 e CT-200) aprovados.

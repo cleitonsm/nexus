@@ -1,7 +1,7 @@
 # SPEC-020 — Medição contínua de manutenibilidade e portão de qualidade
 
 **ID**: SPEC-20261215-020
-**Status**: **Aprovada** em 2026-12-15 por Cleiton Medeiros — D1 a D6 escolhidas pelo autor (as recomendações). ADR 0016 aceita junto.
+**Status**: **Implementada e validada** em 2026-12-15 — CT-159 a CT-165 e CT-200 aprovados, 6 achados corrigidos antes do merge ([relatório](../../qa/relatorios/2026-12-15-spec-020/LEIAME.md)). Aprovada em 2026-12-15 por Cleiton Medeiros — D1 a D6 escolhidas pelo autor (as recomendações). ADR 0016 aceita junto.
 **Origem**: medição de manutenibilidade de 2026-12-15 ([resumo](../../qa/relatorios/manutenibilidade/2026-12-15-7af9e11/resumo.md)) e [plano de melhoria](../../plano-de-melhoria-manutenibilidade.md), etapa 1.
 **Elaborado com apoio de IA generativa, pendente de revisão do autor**
 

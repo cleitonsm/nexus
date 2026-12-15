@@ -21,6 +21,14 @@ Planejado no milestone [v2.4.0](https://github.com/cleitonsm/nexus/milestone/6):
 
 Candidatos do Ciclo 2, sem milestone: #59 a #67.
 
+### Adicionado
+
+- SPEC-020, medição contínua de manutenibilidade (#72): job `maintainability` no CI, que
+  mede cada PR, comenta a variação contra a `main` e bloqueia só regressão objetiva (violação
+  de camada nova, cobertura de domínio + aplicação < 80%, função com ciclomática > 20);
+  `scripts/metrics/compare.py`; perfil `qualidade` do Compose com o SonarQube local
+  (ADR 0016) e `scripts/metrics/sonar.sh`; relatório de manutenibilidade a cada release.
+
 ## [2.3.0] - 2026-12-13
 
 Continuação dos dispositivos normativos e fechamento das validações pendentes. Esforço: 7,5 h (6,4 a 8,4).
