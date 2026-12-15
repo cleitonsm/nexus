@@ -1,0 +1,1457 @@
+{
+ "prs": [
+  {
+   "pr": 1,
+   "branch": "feat/rag-enterprise-bloco",
+   "tipo": "feat",
+   "merge": "2026-10-23T10:10:50-03:00",
+   "primeiro_commit": "2026-10-07T09:21:31-03:00",
+   "commits": 122,
+   "arquivos": 615,
+   "linhas_producao": 26048,
+   "linhas_teste": 21832,
+   "linhas_total": 227158,
+   "camadas_producao": [
+    "api",
+    "application",
+    "cli",
+    "domain",
+    "frontend",
+    "infrastructure",
+    "migracao"
+   ],
+   "areas": {
+    "outros": 125,
+    "infra": 12,
+    "api": 23,
+    "application": 41,
+    "cli": 7,
+    "domain": 16,
+    "infrastructure": 44,
+    "migracao": 9,
+    "testes-backend": 82,
+    "docs": 42,
+    "especificacao": 23,
+    "evidencias": 89,
+    "testes-frontend": 20,
+    "frontend": 45,
+    "scripts": 37
+   },
+   "specs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "commits_fix_no_pr": 32
+  },
+  {
+   "pr": 2,
+   "branch": "feat/rag-enterprise",
+   "tipo": "feat",
+   "merge": "2026-10-25T08:41:19-03:00",
+   "primeiro_commit": "2026-10-24T13:35:23-03:00",
+   "commits": 17,
+   "arquivos": 120,
+   "linhas_producao": 100,
+   "linhas_teste": 4535,
+   "linhas_total": 23273,
+   "camadas_producao": [
+    "infrastructure"
+   ],
+   "areas": {
+    "outros": 9,
+    "infrastructure": 3,
+    "testes-backend": 10,
+    "especificacao": 16,
+    "docs": 6,
+    "evidencias": 74,
+    "scripts": 2
+   },
+   "specs": [],
+   "commits_fix_no_pr": 7
+  },
+  {
+   "pr": 3,
+   "branch": "feat/rag-enterprise",
+   "tipo": "feat",
+   "merge": "2026-10-25T08:48:13-03:00",
+   "primeiro_commit": "2026-10-25T08:43:21-03:00",
+   "commits": 1,
+   "arquivos": 3,
+   "linhas_producao": 0,
+   "linhas_teste": 0,
+   "linhas_total": 8,
+   "camadas_producao": [],
+   "areas": {
+    "outros": 3
+   },
+   "specs": [],
+   "commits_fix_no_pr": 0
+  },
+  {
+   "pr": 4,
+   "branch": "feat/spec-010-menu-administracao",
+   "tipo": "feat",
+   "merge": "2026-10-25T19:05:22-03:00",
+   "primeiro_commit": "2026-10-25T19:01:50-03:00",
+   "commits": 1,
+   "arquivos": 20,
+   "linhas_producao": 469,
+   "linhas_teste": 252,
+   "linhas_total": 1552,
+   "camadas_producao": [
+    "frontend"
+   ],
+   "areas": {
+    "outros": 3,
+    "especificacao": 3,
+    "testes-frontend": 5,
+    "frontend": 9
+   },
+   "specs": [
+    10
+   ],
+   "commits_fix_no_pr": 0
+  },
+  {
+   "pr": 5,
+   "branch": "docs/spec-011-tema-login-keycloak",
+   "tipo": "docs",
+   "merge": "2026-10-25T19:20:54-03:00",
+   "primeiro_commit": "2026-10-25T19:17:16-03:00",
+   "commits": 1,
+   "arquivos": 3,
+   "linhas_producao": 0,
+   "linhas_teste": 0,
+   "linhas_total": 277,
+   "camadas_producao": [],
+   "areas": {
+    "docs": 1,
+    "especificacao": 2
+   },
+   "specs": [
+    11
+   ],
+   "commits_fix_no_pr": 0
+  },
+  {
+   "pr": 6,
+   "branch": "docs/spec-011-tema-login-keycloak",
+   "tipo": "docs",
+   "merge": "2026-10-26T18:05:53-03:00",
+   "primeiro_commit": "2026-10-25T19:27:49-03:00",
+   "commits": 9,
+   "arquivos": 26,
+   "linhas_producao": 6,
+   "linhas_teste": 66,
+   "linhas_total": 849,
+   "camadas_producao": [
+    "frontend"
+   ],
+   "areas": {
+    "infra": 12,
+    "docs": 3,
+    "especificacao": 5,
+    "testes-frontend": 2,
+    "outros": 2,
+    "frontend": 2
+   },
+   "specs": [
+    11
+   ],
+   "commits_fix_no_pr": 2
+  },
+  {
+   "pr": 7,
+   "branch": "chore/playwright-dev-dependency",
+   "tipo": "chore",
+   "merge": "2026-10-26T18:15:46-03:00",
+   "primeiro_commit": "2026-10-26T18:09:59-03:00",
+   "commits": 1,
+   "arquivos": 3,
+   "linhas_producao": 0,
+   "linhas_teste": 40,
+   "linhas_total": 84,
+   "camadas_producao": [],
+   "areas": {
+    "testes-frontend": 1,
+    "outros": 2
+   },
+   "specs": [],
+   "commits_fix_no_pr": 0
+  },
+  {
+   "pr": 8,
+   "branch": "feat/spec-012-dispositivos-normativos",
+   "tipo": "feat",
+   "merge": "2026-10-27T12:14:29-03:00",
+   "primeiro_commit": "2026-10-27T15:08:32+00:00",
+   "commits": 1,
+   "arquivos": 44,
+   "linhas_producao": 941,
+   "linhas_teste": 3376,
+   "linhas_total": 4653,
+   "camadas_producao": [
+    "api",
+    "application",
+    "cli",
+    "domain",
+    "infrastructure"
+   ],
+   "areas": {
+    "outros": 1,
+    "api": 1,
+    "application": 7,
+    "cli": 1,
+    "domain": 3,
+    "infrastructure": 5,
+    "testes-backend": 18,
+    "especificacao": 4,
+    "scripts": 4
+   },
+   "specs": [
+    12
+   ],
+   "commits_fix_no_pr": 0
+  },
+  {
+   "pr": 9,
+   "branch": "feat/spec-012-dispositivos-normativos",
+   "tipo": "feat",
+   "merge": "2026-10-27T12:23:42-03:00",
+   "primeiro_commit": "2026-10-27T15:16:21+00:00",
+   "commits": 1,
+   "arquivos": 1,
+   "linhas_producao": 0,
+   "linhas_teste": 0,
+   "linhas_total": 3,
+   "camadas_producao": [],
+   "areas": {
+    "outros": 1
+   },
+   "specs": [
+    12
+   ],
+   "commits_fix_no_pr": 0
+  },
+  {
+   "pr": 10,
+   "branch": "feat/spec-013-chaves-e-parametros",
+   "tipo": "feat",
+   "merge": "2026-10-28T08:24:03-03:00",
+   "primeiro_commit": "2026-10-27T15:38:24-03:00",
+   "commits": 21,
+   "arquivos": 146,
+   "linhas_producao": 7437,
+   "linhas_teste": 7932,
+   "linhas_total": 18463,
+   "camadas_producao": [
+    "api",
+    "application",
+    "cli",
+    "domain",
+    "frontend",
+    "infrastructure",
+    "migracao"
+   ],
+   "areas": {
+    "outros": 2,
+    "api": 12,
+    "application": 12,
+    "cli": 2,
+    "domain": 9,
+    "infrastructure": 8,
+    "migracao": 2,
+    "testes-backend": 30,
+    "docs": 13,
+    "especificacao": 7,
+    "evidencias": 14,
+    "testes-frontend": 8,
+    "frontend": 25,
+    "scripts": 2
+   },
+   "specs": [
+    13
+   ],
+   "commits_fix_no_pr": 2
+  },
+  {
+   "pr": 11,
+   "branch": "feat/spec-014-exclusao-de-assistente",
+   "tipo": "feat",
+   "merge": "2026-10-28T10:46:22-03:00",
+   "primeiro_commit": "2026-10-28T13:01:44+00:00",
+   "commits": 1,
+   "arquivos": 11,
+   "linhas_producao": 523,
+   "linhas_teste": 211,
+   "linhas_total": 860,
+   "camadas_producao": [
+    "api",
+    "application",
+    "frontend"
+   ],
+   "areas": {
+    "api": 1,
+    "application": 1,
+    "testes-backend": 2,
+    "especificacao": 2,
+    "frontend": 4,
+    "testes-frontend": 1
+   },
+   "specs": [
+    14
+   ],
+   "commits_fix_no_pr": 0
+  },
+  {
+   "pr": 12,
+   "branch": "docs/spec-014-implementada",
+   "tipo": "docs",
+   "merge": "2026-10-28T13:12:30-03:00",
+   "primeiro_commit": "2026-10-28T13:56:08+00:00",
+   "commits": 1,
+   "arquivos": 2,
+   "linhas_producao": 0,
+   "linhas_teste": 0,
+   "linhas_total": 4,
+   "camadas_producao": [],
+   "areas": {
+    "especificacao": 2
+   },
+   "specs": [
+    14
+   ],
+   "commits_fix_no_pr": 0
+  },
+  {
+   "pr": 13,
+   "branch": "feat/spec-015-barra-lateral-gemini",
+   "tipo": "feat",
+   "merge": "2026-10-28T16:30:09-03:00",
+   "primeiro_commit": "2026-10-28T16:03:53+00:00",
+   "commits": 1,
+   "arquivos": 13,
+   "linhas_producao": 559,
+   "linhas_teste": 68,
+   "linhas_total": 712,
+   "camadas_producao": [
+    "frontend"
+   ],
+   "areas": {
+    "especificacao": 2,
+    "testes-frontend": 4,
+    "frontend": 7
+   },
+   "specs": [
+    15
+   ],
+   "commits_fix_no_pr": 0
+  },
+  {
+   "pr": 15,
+   "branch": "docs/spec-016-pendencias",
+   "tipo": "docs",
+   "merge": "2026-10-29T10:16:46-03:00",
+   "primeiro_commit": "2026-10-29T08:45:58-03:00",
+   "commits": 5,
+   "arquivos": 13,
+   "linhas_producao": 0,
+   "linhas_teste": 183,
+   "linhas_total": 262,
+   "camadas_producao": [],
+   "areas": {
+    "outros": 1,
+    "docs": 5,
+    "especificacao": 5,
+    "testes-frontend": 2
+   },
+   "specs": [
+    16
+   ],
+   "commits_fix_no_pr": 0
+  },
+  {
+   "pr": 16,
+   "branch": "feat/spec-017-edicao-do-assistente",
+   "tipo": "feat",
+   "merge": "2026-10-29T18:21:00-03:00",
+   "primeiro_commit": "2026-10-29T20:21:22+00:00",
+   "commits": 1,
+   "arquivos": 47,
+   "linhas_producao": 829,
+   "linhas_teste": 947,
+   "linhas_total": 2163,
+   "camadas_producao": [
+    "api",
+    "application",
+    "domain",
+    "frontend",
+    "infrastructure"
+   ],
+   "areas": {
+    "outros": 1,
+    "api": 4,
+    "application": 6,
+    "domain": 5,
+    "infrastructure": 1,
+    "testes-backend": 4,
+    "docs": 5,
+    "especificacao": 6,
+    "testes-frontend": 5,
+    "frontend": 10
+   },
+   "specs": [
+    17
+   ],
+   "commits_fix_no_pr": 0
+  },
+  {
+   "pr": 17,
+   "branch": "feat/spec-018-resumidor-de-documentos",
+   "tipo": "feat",
+   "merge": "2026-11-17T10:06:37-03:00",
+   "primeiro_commit": "2026-10-30T14:24:09+00:00",
+   "commits": 20,
+   "arquivos": 115,
+   "linhas_producao": 5076,
+   "linhas_teste": 3388,
+   "linhas_total": 9374,
+   "camadas_producao": [
+    "api",
+    "application",
+    "cli",
+    "domain",
+    "frontend",
+    "infrastructure",
+    "migracao"
+   ],
+   "areas": {
+    "outros": 2,
+    "api": 12,
+    "application": 24,
+    "cli": 1,
+    "domain": 9,
+    "infrastructure": 10,
+    "migracao": 1,
+    "testes-backend": 17,
+    "docs": 8,
+    "especificacao": 10,
+    "evidencias": 1,
+    "testes-frontend": 4,
+    "frontend": 15,
+    "scripts": 1
+   },
+   "specs": [
+    18
+   ],
+   "commits_fix_no_pr": 4
+  },
+  {
+   "pr": 18,
+   "branch": "feat/genai-ci-cd",
+   "tipo": "feat",
+   "merge": "2026-11-17T11:51:36-03:00",
+   "primeiro_commit": "2026-11-17T10:19:02-03:00",
+   "commits": 2,
+   "arquivos": 10,
+   "linhas_producao": 0,
+   "linhas_teste": 339,
+   "linhas_total": 1667,
+   "camadas_producao": [],
+   "areas": {
+    "infra": 1,
+    "outros": 1,
+    "testes-backend": 1,
+    "docs": 2,
+    "scripts": 5
+   },
+   "specs": [],
+   "commits_fix_no_pr": 0
+  },
+  {
+   "pr": 22,
+   "branch": "fix/nexus-devops-ajustes",
+   "tipo": "fix",
+   "merge": "2026-11-17T13:44:20-03:00",
+   "primeiro_commit": "2026-11-17T12:13:58-03:00",
+   "commits": 3,
+   "arquivos": 2,
+   "linhas_producao": 0,
+   "linhas_teste": 27,
+   "linhas_total": 71,
+   "camadas_producao": [],
+   "areas": {
+    "testes-backend": 1,
+    "scripts": 1
+   },
+   "specs": [],
+   "commits_fix_no_pr": 2
+  },
+  {
+   "pr": 23,
+   "branch": "docs/spec-010-implementada",
+   "tipo": "docs",
+   "merge": "2026-12-12T08:26:05-03:00",
+   "primeiro_commit": "2026-12-11T16:44:48+00:00",
+   "commits": 2,
+   "arquivos": 5,
+   "linhas_producao": 0,
+   "linhas_teste": 0,
+   "linhas_total": 89,
+   "camadas_producao": [],
+   "areas": {
+    "outros": 1,
+    "especificacao": 2,
+    "evidencias": 2
+   },
+   "specs": [
+    10
+   ],
+   "commits_fix_no_pr": 0
+  },
+  {
+   "pr": 26,
+   "branch": "fix/spec-017-ct138",
+   "tipo": "fix",
+   "merge": "2026-12-12T08:34:31-03:00",
+   "primeiro_commit": "2026-12-12T00:38:35+00:00",
+   "commits": 1,
+   "arquivos": 17,
+   "linhas_producao": 51,
+   "linhas_teste": 59,
+   "linhas_total": 188,
+   "camadas_producao": [
+    "frontend"
+   ],
+   "areas": {
+    "especificacao": 3,
+    "evidencias": 11,
+    "frontend": 2,
+    "testes-frontend": 1
+   },
+   "specs": [
+    17
+   ],
+   "commits_fix_no_pr": 1
+  },
+  {
+   "pr": 27,
+   "branch": "fix/spec-015-ct122",
+   "tipo": "fix",
+   "merge": "2026-12-12T08:51:20-03:00",
+   "primeiro_commit": "2026-12-11T17:36:03+00:00",
+   "commits": 6,
+   "arquivos": 64,
+   "linhas_producao": 267,
+   "linhas_teste": 2575,
+   "linhas_total": 5867,
+   "camadas_producao": [
+    "application",
+    "domain",
+    "infrastructure"
+   ],
+   "areas": {
+    "outros": 3,
+    "application": 4,
+    "domain": 2,
+    "infrastructure": 1,
+    "testes-backend": 12,
+    "docs": 1,
+    "especificacao": 7,
+    "evidencias": 29,
+    "testes-frontend": 2,
+    "scripts": 3
+   },
+   "specs": [
+    15,
+    19
+   ],
+   "commits_fix_no_pr": 1
+  },
+  {
+   "pr": 28,
+   "branch": "test/spec-013-ct112",
+   "tipo": "test",
+   "merge": "2026-12-13T11:40:49-03:00",
+   "primeiro_commit": "2026-12-13T14:35:36+00:00",
+   "commits": 1,
+   "arquivos": 10,
+   "linhas_producao": 0,
+   "linhas_teste": 0,
+   "linhas_total": 80,
+   "camadas_producao": [],
+   "areas": {
+    "docs": 1,
+    "especificacao": 4,
+    "evidencias": 5
+   },
+   "specs": [
+    13
+   ],
+   "commits_fix_no_pr": 0
+  },
+  {
+   "pr": 29,
+   "branch": "fix/spec-018-pendencias",
+   "tipo": "fix",
+   "merge": "2026-12-13T12:36:58-03:00",
+   "primeiro_commit": "2026-12-13T15:15:13+00:00",
+   "commits": 1,
+   "arquivos": 27,
+   "linhas_producao": 47,
+   "linhas_teste": 529,
+   "linhas_total": 908,
+   "camadas_producao": [
+    "frontend"
+   ],
+   "areas": {
+    "testes-backend": 2,
+    "especificacao": 3,
+    "evidencias": 14,
+    "frontend": 5,
+    "testes-frontend": 2,
+    "scripts": 1
+   },
+   "specs": [
+    18
+   ],
+   "commits_fix_no_pr": 1
+  },
+  {
+   "pr": 30,
+   "branch": "docs/spec-019-reindexacao",
+   "tipo": "docs",
+   "merge": "2026-12-13T13:10:11-03:00",
+   "primeiro_commit": "2026-12-13T15:48:16+00:00",
+   "commits": 1,
+   "arquivos": 1,
+   "linhas_producao": 0,
+   "linhas_teste": 0,
+   "linhas_total": 1,
+   "camadas_producao": [],
+   "areas": {
+    "especificacao": 1
+   },
+   "specs": [
+    19
+   ],
+   "commits_fix_no_pr": 0
+  }
+ ],
+ "specs": [
+  {
+   "spec": "SPEC-001",
+   "commits": 1,
+   "arquivos": 35,
+   "arquivos_producao": 23,
+   "linhas_producao": 1411,
+   "camadas_producao": [
+    "api",
+    "application",
+    "cli",
+    "domain",
+    "infrastructure"
+   ],
+   "n_camadas": 5,
+   "so_infra_e_api": false
+  },
+  {
+   "spec": "SPEC-002",
+   "commits": 3,
+   "arquivos": 71,
+   "arquivos_producao": 51,
+   "linhas_producao": 3061,
+   "camadas_producao": [
+    "api",
+    "application",
+    "cli",
+    "domain",
+    "infrastructure",
+    "migracao"
+   ],
+   "n_camadas": 6,
+   "so_infra_e_api": false
+  },
+  {
+   "spec": "SPEC-003",
+   "commits": 3,
+   "arquivos": 55,
+   "arquivos_producao": 34,
+   "linhas_producao": 1800,
+   "camadas_producao": [
+    "api",
+    "application",
+    "cli",
+    "domain",
+    "frontend",
+    "infrastructure",
+    "migracao"
+   ],
+   "n_camadas": 7,
+   "so_infra_e_api": false
+  },
+  {
+   "spec": "SPEC-004",
+   "commits": 5,
+   "arquivos": 126,
+   "arquivos_producao": 81,
+   "linhas_producao": 4889,
+   "camadas_producao": [
+    "api",
+    "application",
+    "cli",
+    "domain",
+    "frontend",
+    "infrastructure",
+    "migracao"
+   ],
+   "n_camadas": 7,
+   "so_infra_e_api": false
+  },
+  {
+   "spec": "SPEC-005",
+   "commits": 4,
+   "arquivos": 67,
+   "arquivos_producao": 47,
+   "linhas_producao": 3325,
+   "camadas_producao": [
+    "api",
+    "application",
+    "cli",
+    "domain",
+    "frontend",
+    "infrastructure",
+    "migracao"
+   ],
+   "n_camadas": 7,
+   "so_infra_e_api": false
+  },
+  {
+   "spec": "SPEC-006",
+   "commits": 8,
+   "arquivos": 119,
+   "arquivos_producao": 64,
+   "linhas_producao": 6573,
+   "camadas_producao": [
+    "api",
+    "application",
+    "cli",
+    "domain",
+    "frontend",
+    "infrastructure",
+    "migracao"
+   ],
+   "n_camadas": 7,
+   "so_infra_e_api": false
+  },
+  {
+   "spec": "SPEC-007",
+   "commits": 5,
+   "arquivos": 34,
+   "arquivos_producao": 13,
+   "linhas_producao": 7585,
+   "camadas_producao": [
+    "api",
+    "application",
+    "cli",
+    "domain",
+    "infrastructure"
+   ],
+   "n_camadas": 5,
+   "so_infra_e_api": false
+  },
+  {
+   "spec": "SPEC-008",
+   "commits": 3,
+   "arquivos": 31,
+   "arquivos_producao": 22,
+   "linhas_producao": 833,
+   "camadas_producao": [
+    "api",
+    "application",
+    "cli",
+    "domain",
+    "frontend",
+    "infrastructure"
+   ],
+   "n_camadas": 6,
+   "so_infra_e_api": false
+  },
+  {
+   "spec": "SPEC-009",
+   "commits": 6,
+   "arquivos": 24,
+   "arquivos_producao": 8,
+   "linhas_producao": 226,
+   "camadas_producao": [
+    "api",
+    "application",
+    "infrastructure"
+   ],
+   "n_camadas": 3,
+   "so_infra_e_api": false
+  },
+  {
+   "spec": "SPEC-010",
+   "commits": 3,
+   "arquivos": 23,
+   "arquivos_producao": 9,
+   "linhas_producao": 469,
+   "camadas_producao": [
+    "frontend"
+   ],
+   "n_camadas": 1,
+   "so_infra_e_api": false
+  },
+  {
+   "spec": "SPEC-011",
+   "commits": 10,
+   "arquivos": 26,
+   "arquivos_producao": 2,
+   "linhas_producao": 10,
+   "camadas_producao": [
+    "frontend"
+   ],
+   "n_camadas": 1,
+   "so_infra_e_api": false
+  },
+  {
+   "spec": "SPEC-012",
+   "commits": 2,
+   "arquivos": 45,
+   "arquivos_producao": 17,
+   "linhas_producao": 941,
+   "camadas_producao": [
+    "api",
+    "application",
+    "cli",
+    "domain",
+    "infrastructure"
+   ],
+   "n_camadas": 5,
+   "so_infra_e_api": false
+  },
+  {
+   "spec": "SPEC-013",
+   "commits": 22,
+   "arquivos": 151,
+   "arquivos_producao": 70,
+   "linhas_producao": 7939,
+   "camadas_producao": [
+    "api",
+    "application",
+    "cli",
+    "domain",
+    "frontend",
+    "infrastructure",
+    "migracao"
+   ],
+   "n_camadas": 7,
+   "so_infra_e_api": false
+  },
+  {
+   "spec": "SPEC-014",
+   "commits": 2,
+   "arquivos": 11,
+   "arquivos_producao": 6,
+   "linhas_producao": 523,
+   "camadas_producao": [
+    "api",
+    "application",
+    "frontend"
+   ],
+   "n_camadas": 3,
+   "so_infra_e_api": false
+  },
+  {
+   "spec": "SPEC-015",
+   "commits": 2,
+   "arquivos": 30,
+   "arquivos_producao": 7,
+   "linhas_producao": 559,
+   "camadas_producao": [
+    "frontend"
+   ],
+   "n_camadas": 1,
+   "so_infra_e_api": false
+  },
+  {
+   "spec": "SPEC-016",
+   "commits": 6,
+   "arquivos": 48,
+   "arquivos_producao": 28,
+   "linhas_producao": 1163,
+   "camadas_producao": [
+    "api",
+    "application",
+    "domain",
+    "frontend",
+    "infrastructure",
+    "migracao"
+   ],
+   "n_camadas": 6,
+   "so_infra_e_api": false
+  },
+  {
+   "spec": "SPEC-017",
+   "commits": 2,
+   "arquivos": 60,
+   "arquivos_producao": 27,
+   "linhas_producao": 880,
+   "camadas_producao": [
+    "api",
+    "application",
+    "domain",
+    "frontend",
+    "infrastructure"
+   ],
+   "n_camadas": 5,
+   "so_infra_e_api": false
+  },
+  {
+   "spec": "SPEC-018",
+   "commits": 21,
+   "arquivos": 136,
+   "arquivos_producao": 75,
+   "linhas_producao": 5225,
+   "camadas_producao": [
+    "api",
+    "application",
+    "cli",
+    "domain",
+    "frontend",
+    "infrastructure",
+    "migracao"
+   ],
+   "n_camadas": 7,
+   "so_infra_e_api": false
+  },
+  {
+   "spec": "SPEC-019",
+   "commits": 5,
+   "arquivos": 45,
+   "arquivos_producao": 7,
+   "linhas_producao": 275,
+   "camadas_producao": [
+    "application",
+    "domain",
+    "infrastructure"
+   ],
+   "n_camadas": 3,
+   "so_infra_e_api": false
+  }
+ ],
+ "hotspots": [
+  {
+   "arquivo": "backend/src/domain/interfaces.py",
+   "camada": "domain",
+   "commits": 30,
+   "linhas_alteradas": 2197,
+   "cc_total": 129,
+   "sloc": 495,
+   "score": 0.983
+  },
+  {
+   "arquivo": "frontend/src/app/store/nexus.effects.ts",
+   "camada": "frontend",
+   "commits": 18,
+   "linhas_alteradas": 1318,
+   "cc_total": 186,
+   "sloc": 857,
+   "score": 0.979
+  },
+  {
+   "arquivo": "backend/src/infrastructure/database/repositories.py",
+   "camada": "infrastructure",
+   "commits": 21,
+   "linhas_alteradas": 2934,
+   "cc_total": 151,
+   "sloc": 881,
+   "score": 0.971
+  },
+  {
+   "arquivo": "frontend/src/app/store/nexus.reducer.ts",
+   "camada": "frontend",
+   "commits": 17,
+   "linhas_alteradas": 1199,
+   "cc_total": 156,
+   "sloc": 821,
+   "score": 0.966
+  },
+  {
+   "arquivo": "frontend/src/app/pages/chat-page.component.ts",
+   "camada": "frontend",
+   "commits": 13,
+   "linhas_alteradas": 630,
+   "cc_total": 107,
+   "sloc": 426,
+   "score": 0.901
+  },
+  {
+   "arquivo": "frontend/src/app/core/services/nexus-api.service.ts",
+   "camada": "frontend",
+   "commits": 17,
+   "linhas_alteradas": 533,
+   "cc_total": 71,
+   "sloc": 448,
+   "score": 0.897
+  },
+  {
+   "arquivo": "backend/src/application/use_cases/chat_with_assistant.py",
+   "camada": "application",
+   "commits": 13,
+   "linhas_alteradas": 1430,
+   "cc_total": 107,
+   "sloc": 893,
+   "score": 0.893
+  },
+  {
+   "arquivo": "backend/src/domain/entities.py",
+   "camada": "domain",
+   "commits": 12,
+   "linhas_alteradas": 554,
+   "cc_total": 101,
+   "sloc": 418,
+   "score": 0.877
+  },
+  {
+   "arquivo": "backend/src/infrastructure/vector_store/qdrant_store.py",
+   "camada": "infrastructure",
+   "commits": 12,
+   "linhas_alteradas": 779,
+   "cc_total": 94,
+   "sloc": 448,
+   "score": 0.869
+  },
+  {
+   "arquivo": "backend/src/api/dependencies.py",
+   "camada": "api",
+   "commits": 22,
+   "linhas_alteradas": 997,
+   "cc_total": 53,
+   "sloc": 332,
+   "score": 0.862
+  },
+  {
+   "arquivo": "frontend/src/app/shell/shell.component.ts",
+   "camada": "frontend",
+   "commits": 12,
+   "linhas_alteradas": 672,
+   "cc_total": 74,
+   "sloc": 314,
+   "score": 0.861
+  },
+  {
+   "arquivo": "backend/src/infrastructure/composition.py",
+   "camada": "infrastructure",
+   "commits": 12,
+   "linhas_alteradas": 514,
+   "cc_total": 65,
+   "sloc": 344,
+   "score": 0.827
+  },
+  {
+   "arquivo": "backend/src/api/routes/conversations.py",
+   "camada": "api",
+   "commits": 14,
+   "linhas_alteradas": 853,
+   "cc_total": 50,
+   "sloc": 494,
+   "score": 0.814
+  },
+  {
+   "arquivo": "backend/src/infrastructure/documents/structured_extraction.py",
+   "camada": "infrastructure",
+   "commits": 6,
+   "linhas_alteradas": 630,
+   "cc_total": 172,
+   "sloc": 465,
+   "score": 0.798
+  },
+  {
+   "arquivo": "frontend/src/app/store/nexus.selectors.ts",
+   "camada": "frontend",
+   "commits": 14,
+   "linhas_alteradas": 173,
+   "cc_total": 42,
+   "sloc": 110,
+   "score": 0.794
+  },
+  {
+   "arquivo": "backend/src/application/use_cases/reindex_assistant.py",
+   "camada": "application",
+   "commits": 7,
+   "linhas_alteradas": 1564,
+   "cc_total": 73,
+   "sloc": 437,
+   "score": 0.79
+  },
+  {
+   "arquivo": "backend/src/cli/evaluate.py",
+   "camada": "cli",
+   "commits": 11,
+   "linhas_alteradas": 1401,
+   "cc_total": 59,
+   "sloc": 440,
+   "score": 0.789
+  },
+  {
+   "arquivo": "frontend/src/app/pages/assistants-page.component.ts",
+   "camada": "frontend",
+   "commits": 11,
+   "linhas_alteradas": 446,
+   "cc_total": 54,
+   "sloc": 212,
+   "score": 0.778
+  },
+  {
+   "arquivo": "backend/src/application/services/retrieval.py",
+   "camada": "application",
+   "commits": 7,
+   "linhas_alteradas": 348,
+   "cc_total": 73,
+   "sloc": 229,
+   "score": 0.775
+  },
+  {
+   "arquivo": "backend/src/application/use_cases/process_ingestion.py",
+   "camada": "application",
+   "commits": 6,
+   "linhas_alteradas": 1472,
+   "cc_total": 86,
+   "sloc": 523,
+   "score": 0.772
+  }
+ ],
+ "acoplamento_temporal": [
+  {
+   "a": "backend/src/domain/__init__.py",
+   "b": "backend/src/domain/interfaces.py",
+   "juntos": 19,
+   "grau": 0.73,
+   "entre_camadas": false,
+   "camadas": "domain x domain"
+  },
+  {
+   "a": "frontend/src/app/store/nexus.effects.ts",
+   "b": "frontend/src/app/store/nexus.reducer.ts",
+   "juntos": 17,
+   "grau": 0.97,
+   "entre_camadas": false,
+   "camadas": "frontend x frontend"
+  },
+  {
+   "a": "frontend/src/app/core/services/nexus-api.service.ts",
+   "b": "frontend/src/app/store/nexus.actions.ts",
+   "juntos": 16,
+   "grau": 0.97,
+   "entre_camadas": false,
+   "camadas": "frontend x frontend"
+  },
+  {
+   "a": "frontend/src/app/store/nexus.actions.ts",
+   "b": "frontend/src/app/store/nexus.reducer.ts",
+   "juntos": 16,
+   "grau": 0.97,
+   "entre_camadas": false,
+   "camadas": "frontend x frontend"
+  },
+  {
+   "a": "frontend/src/app/core/services/nexus-api.service.ts",
+   "b": "frontend/src/app/store/nexus.reducer.ts",
+   "juntos": 16,
+   "grau": 0.94,
+   "entre_camadas": false,
+   "camadas": "frontend x frontend"
+  },
+  {
+   "a": "frontend/src/app/store/nexus.actions.ts",
+   "b": "frontend/src/app/store/nexus.effects.ts",
+   "juntos": 16,
+   "grau": 0.94,
+   "entre_camadas": false,
+   "camadas": "frontend x frontend"
+  },
+  {
+   "a": "frontend/src/app/core/services/nexus-api.service.ts",
+   "b": "frontend/src/app/store/nexus.effects.ts",
+   "juntos": 16,
+   "grau": 0.91,
+   "entre_camadas": false,
+   "camadas": "frontend x frontend"
+  },
+  {
+   "a": "backend/src/application/use_cases/__init__.py",
+   "b": "backend/src/domain/interfaces.py",
+   "juntos": 14,
+   "grau": 0.61,
+   "entre_camadas": true,
+   "camadas": "application x domain"
+  },
+  {
+   "a": "frontend/src/app/store/nexus.actions.ts",
+   "b": "frontend/src/app/store/nexus.selectors.ts",
+   "juntos": 13,
+   "grau": 0.87,
+   "entre_camadas": false,
+   "camadas": "frontend x frontend"
+  },
+  {
+   "a": "frontend/src/app/core/services/nexus-api.service.ts",
+   "b": "frontend/src/app/store/nexus.selectors.ts",
+   "juntos": 13,
+   "grau": 0.84,
+   "entre_camadas": false,
+   "camadas": "frontend x frontend"
+  },
+  {
+   "a": "frontend/src/app/store/nexus.reducer.ts",
+   "b": "frontend/src/app/store/nexus.selectors.ts",
+   "juntos": 13,
+   "grau": 0.84,
+   "entre_camadas": false,
+   "camadas": "frontend x frontend"
+  },
+  {
+   "a": "frontend/src/app/store/nexus.effects.ts",
+   "b": "frontend/src/app/store/nexus.selectors.ts",
+   "juntos": 13,
+   "grau": 0.81,
+   "entre_camadas": false,
+   "camadas": "frontend x frontend"
+  },
+  {
+   "a": "backend/src/domain/interfaces.py",
+   "b": "backend/src/infrastructure/database/repositories.py",
+   "juntos": 13,
+   "grau": 0.6,
+   "entre_camadas": true,
+   "camadas": "domain x infrastructure"
+  },
+  {
+   "a": "backend/src/api/dependencies.py",
+   "b": "backend/src/domain/interfaces.py",
+   "juntos": 12,
+   "grau": 0.55,
+   "entre_camadas": true,
+   "camadas": "api x domain"
+  },
+  {
+   "a": "frontend/src/app/core/services/nexus-api.service.ts",
+   "b": "frontend/src/app/shared/models/nexus.models.ts",
+   "juntos": 11,
+   "grau": 0.73,
+   "entre_camadas": false,
+   "camadas": "frontend x frontend"
+  },
+  {
+   "a": "backend/src/api/dependencies.py",
+   "b": "backend/src/application/use_cases/__init__.py",
+   "juntos": 11,
+   "grau": 0.58,
+   "entre_camadas": true,
+   "camadas": "api x application"
+  },
+  {
+   "a": "frontend/src/app/shared/models/nexus.models.ts",
+   "b": "frontend/src/app/store/nexus.selectors.ts",
+   "juntos": 10,
+   "grau": 0.74,
+   "entre_camadas": false,
+   "camadas": "frontend x frontend"
+  },
+  {
+   "a": "frontend/src/app/core/services/nexus-api.service.ts",
+   "b": "frontend/src/app/pages/assistants-page.component.ts",
+   "juntos": 10,
+   "grau": 0.71,
+   "entre_camadas": false,
+   "camadas": "frontend x frontend"
+  },
+  {
+   "a": "backend/src/infrastructure/database/models.py",
+   "b": "backend/src/infrastructure/database/repositories.py",
+   "juntos": 10,
+   "grau": 0.71,
+   "entre_camadas": false,
+   "camadas": "infrastructure x infrastructure"
+  },
+  {
+   "a": "frontend/src/app/shared/models/nexus.models.ts",
+   "b": "frontend/src/app/store/nexus.actions.ts",
+   "juntos": 10,
+   "grau": 0.69,
+   "entre_camadas": false,
+   "camadas": "frontend x frontend"
+  },
+  {
+   "a": "frontend/src/app/shared/models/nexus.models.ts",
+   "b": "frontend/src/app/store/nexus.reducer.ts",
+   "juntos": 10,
+   "grau": 0.67,
+   "entre_camadas": false,
+   "camadas": "frontend x frontend"
+  },
+  {
+   "a": "backend/src/api/dependencies.py",
+   "b": "backend/src/api/schemas/__init__.py",
+   "juntos": 10,
+   "grau": 0.65,
+   "entre_camadas": false,
+   "camadas": "api x api"
+  },
+  {
+   "a": "frontend/src/app/shared/models/nexus.models.ts",
+   "b": "frontend/src/app/store/nexus.effects.ts",
+   "juntos": 10,
+   "grau": 0.65,
+   "entre_camadas": false,
+   "camadas": "frontend x frontend"
+  },
+  {
+   "a": "backend/src/application/use_cases/__init__.py",
+   "b": "backend/src/domain/__init__.py",
+   "juntos": 10,
+   "grau": 0.43,
+   "entre_camadas": true,
+   "camadas": "application x domain"
+  },
+  {
+   "a": "frontend/src/app/pages/assistants-page.component.ts",
+   "b": "frontend/src/app/store/nexus.actions.ts",
+   "juntos": 9,
+   "grau": 0.67,
+   "entre_camadas": false,
+   "camadas": "frontend x frontend"
+  },
+  {
+   "a": "backend/src/api/dependencies.py",
+   "b": "backend/src/application/use_cases/chat_with_assistant.py",
+   "juntos": 9,
+   "grau": 0.64,
+   "entre_camadas": true,
+   "camadas": "api x application"
+  },
+  {
+   "a": "frontend/src/app/pages/assistants-page.component.ts",
+   "b": "frontend/src/app/store/nexus.reducer.ts",
+   "juntos": 9,
+   "grau": 0.64,
+   "entre_camadas": false,
+   "camadas": "frontend x frontend"
+  },
+  {
+   "a": "frontend/src/app/pages/assistants-page.component.ts",
+   "b": "frontend/src/app/store/nexus.effects.ts",
+   "juntos": 9,
+   "grau": 0.62,
+   "entre_camadas": false,
+   "camadas": "frontend x frontend"
+  },
+  {
+   "a": "frontend/src/app/shell/shell.component.ts",
+   "b": "frontend/src/app/store/nexus.reducer.ts",
+   "juntos": 9,
+   "grau": 0.62,
+   "entre_camadas": false,
+   "camadas": "frontend x frontend"
+  },
+  {
+   "a": "frontend/src/app/core/services/nexus-api.service.ts",
+   "b": "frontend/src/app/pages/chat-page.component.ts",
+   "juntos": 9,
+   "grau": 0.6,
+   "entre_camadas": false,
+   "camadas": "frontend x frontend"
+  },
+  {
+   "a": "frontend/src/app/shell/shell.component.ts",
+   "b": "frontend/src/app/store/nexus.effects.ts",
+   "juntos": 9,
+   "grau": 0.6,
+   "entre_camadas": false,
+   "camadas": "frontend x frontend"
+  },
+  {
+   "a": "backend/src/api/dependencies.py",
+   "b": "backend/src/api/main.py",
+   "juntos": 9,
+   "grau": 0.58,
+   "entre_camadas": false,
+   "camadas": "api x api"
+  },
+  {
+   "a": "frontend/src/app/pages/chat-page.component.ts",
+   "b": "frontend/src/app/store/nexus.effects.ts",
+   "juntos": 9,
+   "grau": 0.58,
+   "entre_camadas": false,
+   "camadas": "frontend x frontend"
+  },
+  {
+   "a": "backend/src/api/schemas/__init__.py",
+   "b": "backend/src/application/use_cases/__init__.py",
+   "juntos": 9,
+   "grau": 0.55,
+   "entre_camadas": true,
+   "camadas": "api x application"
+  },
+  {
+   "a": "backend/src/domain/__init__.py",
+   "b": "backend/src/domain/errors.py",
+   "juntos": 9,
+   "grau": 0.51,
+   "entre_camadas": false,
+   "camadas": "domain x domain"
+  },
+  {
+   "a": "backend/src/application/services/__init__.py",
+   "b": "backend/src/domain/__init__.py",
+   "juntos": 9,
+   "grau": 0.49,
+   "entre_camadas": true,
+   "camadas": "application x domain"
+  },
+  {
+   "a": "backend/src/api/dependencies.py",
+   "b": "backend/src/domain/__init__.py",
+   "juntos": 9,
+   "grau": 0.41,
+   "entre_camadas": true,
+   "camadas": "api x domain"
+  },
+  {
+   "a": "frontend/src/app/shell/shell.component.ts",
+   "b": "frontend/src/app/store/nexus.selectors.ts",
+   "juntos": 8,
+   "grau": 0.62,
+   "entre_camadas": false,
+   "camadas": "frontend x frontend"
+  },
+  {
+   "a": "frontend/src/app/pages/chat-page.component.ts",
+   "b": "frontend/src/app/store/nexus.selectors.ts",
+   "juntos": 8,
+   "grau": 0.59,
+   "entre_camadas": false,
+   "camadas": "frontend x frontend"
+  },
+  {
+   "a": "frontend/src/app/shell/shell.component.ts",
+   "b": "frontend/src/app/store/nexus.actions.ts",
+   "juntos": 8,
+   "grau": 0.57,
+   "entre_camadas": false,
+   "camadas": "frontend x frontend"
+  }
+ ],
+ "total_commits": 252,
+ "arquivos_producao_com_historico": 238
+}

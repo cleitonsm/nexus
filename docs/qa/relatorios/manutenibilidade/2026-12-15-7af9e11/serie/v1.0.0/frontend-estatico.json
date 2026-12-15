@@ -1,0 +1,518 @@
+{
+ "total": {
+  "arquivos_producao": 14,
+  "arquivos_teste": 1,
+  "sloc_producao": 1411,
+  "sloc_teste": 204,
+  "funcoes": 174,
+  "cc": {
+   "n": 174,
+   "media": 1.42,
+   "mediana": 1,
+   "p90": 3,
+   "max": 7
+  },
+  "cc_acima_10": 0,
+  "cc_acima_20": 0,
+  "cognitiva_acima_15": 0,
+  "duplicacao_linhas": 30,
+  "duplicacao_pct": 2.13,
+  "violacoes": 0,
+  "dependencias_entre_features": 0
+ },
+ "por_grupo": {
+  "core": {
+   "funcoes": 14,
+   "sloc": 101,
+   "cc": {
+    "n": 14,
+    "media": 1.29,
+    "mediana": 1,
+    "p90": 1,
+    "max": 5
+   },
+   "cc_acima_10": 0,
+   "cognitiva": {
+    "n": 14,
+    "media": 0.29,
+    "mediana": 0,
+    "p90": 0,
+    "max": 4
+   },
+   "cognitiva_acima_15": 0
+  },
+  "pages": {
+   "funcoes": 18,
+   "sloc": 204,
+   "cc": {
+    "n": 18,
+    "media": 1.67,
+    "mediana": 1,
+    "p90": 3,
+    "max": 4
+   },
+   "cc_acima_10": 0,
+   "cognitiva": {
+    "n": 18,
+    "media": 0.83,
+    "mediana": 0,
+    "p90": 2.3,
+    "max": 3
+   },
+   "cognitiva_acima_15": 0
+  },
+  "shared": {
+   "funcoes": 4,
+   "sloc": 99,
+   "cc": {
+    "n": 4,
+    "media": 1.75,
+    "mediana": 1.5,
+    "p90": 2.7,
+    "max": 3
+   },
+   "cc_acima_10": 0,
+   "cognitiva": {
+    "n": 4,
+    "media": 1.5,
+    "mediana": 1,
+    "p90": 3.4,
+    "max": 4
+   },
+   "cognitiva_acima_15": 0
+  },
+  "shell": {
+   "funcoes": 22,
+   "sloc": 180,
+   "cc": {
+    "n": 22,
+    "media": 2,
+    "mediana": 1,
+    "p90": 3,
+    "max": 7
+   },
+   "cc_acima_10": 0,
+   "cognitiva": {
+    "n": 22,
+    "media": 1.05,
+    "mediana": 0,
+    "p90": 2,
+    "max": 7
+   },
+   "cognitiva_acima_15": 0
+  },
+  "store": {
+   "funcoes": 115,
+   "sloc": 777,
+   "cc": {
+    "n": 115,
+    "media": 1.28,
+    "mediana": 1,
+    "p90": 1,
+    "max": 7
+   },
+   "cc_acima_10": 0,
+   "cognitiva": {
+    "n": 115,
+    "media": 0.28,
+    "mediana": 0,
+    "p90": 0.6,
+    "max": 6
+   },
+   "cognitiva_acima_15": 0
+  },
+  "src(raiz)": {
+   "funcoes": 1,
+   "sloc": 25,
+   "cc": {
+    "n": 1,
+    "media": 1,
+    "mediana": 1,
+    "p90": 1,
+    "max": 1
+   },
+   "cc_acima_10": 0,
+   "cognitiva": {
+    "n": 1,
+    "media": 0,
+    "mediana": 0,
+    "p90": 0,
+    "max": 0
+   },
+   "cognitiva_acima_15": 0
+  }
+ },
+ "martin": [
+  {
+   "pacote": "app(raiz)",
+   "arquivos": 2,
+   "ca": 1,
+   "ce": 3,
+   "I": 0.75
+  },
+  {
+   "pacote": "core/services",
+   "arquivos": 1,
+   "ca": 1,
+   "ce": 1,
+   "I": 0.5
+  },
+  {
+   "pacote": "pages",
+   "arquivos": 3,
+   "ca": 1,
+   "ce": 3,
+   "I": 0.75
+  },
+  {
+   "pacote": "shared/models",
+   "arquivos": 1,
+   "ca": 3,
+   "ce": 0,
+   "I": 0
+  },
+  {
+   "pacote": "shared/pipes",
+   "arquivos": 1,
+   "ca": 1,
+   "ce": 0,
+   "I": 0
+  },
+  {
+   "pacote": "shell",
+   "arquivos": 1,
+   "ca": 1,
+   "ce": 2,
+   "I": 0.667
+  },
+  {
+   "pacote": "src(raiz)",
+   "arquivos": 1,
+   "ca": 0,
+   "ce": 4,
+   "I": 1
+  },
+  {
+   "pacote": "store",
+   "arquivos": 4,
+   "ca": 5,
+   "ce": 2,
+   "I": 0.286
+  }
+ ],
+ "violacoes": [],
+ "duplicacao_por_arquivo": [
+  [
+   "src/app/pages/admin-page.component.ts",
+   15
+  ],
+  [
+   "src/app/shell/shell.component.ts",
+   15
+  ]
+ ],
+ "top_cc": [
+  {
+   "arquivo": "src/app/shell/shell.component.ts",
+   "pacote": "shell",
+   "funcao": "createAssistant",
+   "linha": 109,
+   "linhas": 33,
+   "cc": 7,
+   "cognitiva": 7,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/store/nexus.reducer.ts",
+   "pacote": "store",
+   "funcao": "<anonima>",
+   "linha": 107,
+   "linhas": 40,
+   "cc": 7,
+   "cognitiva": 5,
+   "tipo": "ArrowFunction"
+  },
+  {
+   "arquivo": "src/app/store/nexus.reducer.ts",
+   "pacote": "store",
+   "funcao": "<anonima>",
+   "linha": 240,
+   "linhas": 31,
+   "cc": 7,
+   "cognitiva": 6,
+   "tipo": "ArrowFunction"
+  },
+  {
+   "arquivo": "src/app/core/services/nexus-api.service.ts",
+   "pacote": "core/services",
+   "funcao": "uploadDocument",
+   "linha": 52,
+   "linhas": 18,
+   "cc": 5,
+   "cognitiva": 4,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/store/nexus.effects.ts",
+   "pacote": "store",
+   "funcao": "resolveError",
+   "linha": 8,
+   "linhas": 7,
+   "cc": 5,
+   "cognitiva": 3,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/store/nexus.reducer.ts",
+   "pacote": "store",
+   "funcao": "<anonima>",
+   "linha": 194,
+   "linhas": 24,
+   "cc": 5,
+   "cognitiva": 4,
+   "tipo": "ArrowFunction"
+  },
+  {
+   "arquivo": "src/app/pages/chat-page.component.ts",
+   "pacote": "pages",
+   "funcao": "sendQuestion",
+   "linha": 85,
+   "linhas": 50,
+   "cc": 4,
+   "cognitiva": 3,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/shell/shell.component.ts",
+   "pacote": "shell",
+   "funcao": "deleteConversation",
+   "linha": 173,
+   "linhas": 11,
+   "cc": 4,
+   "cognitiva": 3,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/store/nexus.reducer.ts",
+   "pacote": "store",
+   "funcao": "<anonima>",
+   "linha": 153,
+   "linhas": 9,
+   "cc": 4,
+   "cognitiva": 3,
+   "tipo": "ArrowFunction"
+  },
+  {
+   "arquivo": "src/app/pages/admin-page.component.ts",
+   "pacote": "pages",
+   "funcao": "saveApiKey",
+   "linha": 31,
+   "linhas": 13,
+   "cc": 3,
+   "cognitiva": 2,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/pages/chat-page.component.ts",
+   "pacote": "pages",
+   "funcao": "ngAfterViewChecked",
+   "linha": 45,
+   "linhas": 7,
+   "cc": 3,
+   "cognitiva": 3,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/pages/chat-page.component.ts",
+   "pacote": "pages",
+   "funcao": "onTextareaKeydown",
+   "linha": 78,
+   "linhas": 6,
+   "cc": 3,
+   "cognitiva": 2,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/pipes/markdown.pipe.ts",
+   "pacote": "shared/pipes",
+   "funcao": "<anonima>",
+   "linha": 25,
+   "linhas": 9,
+   "cc": 3,
+   "cognitiva": 2,
+   "tipo": "ArrowFunction"
+  },
+  {
+   "arquivo": "src/app/shell/shell.component.ts",
+   "pacote": "shell",
+   "funcao": "toggleNavigation",
+   "linha": 69,
+   "linhas": 7,
+   "cc": 3,
+   "cognitiva": 2,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/shell/shell.component.ts",
+   "pacote": "shell",
+   "funcao": "createConversation",
+   "linha": 148,
+   "linhas": 7,
+   "cc": 3,
+   "cognitiva": 2,
+   "tipo": "MethodDeclaration"
+  }
+ ],
+ "top_cognitiva": [
+  {
+   "arquivo": "src/app/shell/shell.component.ts",
+   "pacote": "shell",
+   "funcao": "createAssistant",
+   "linha": 109,
+   "linhas": 33,
+   "cc": 7,
+   "cognitiva": 7,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/store/nexus.reducer.ts",
+   "pacote": "store",
+   "funcao": "<anonima>",
+   "linha": 240,
+   "linhas": 31,
+   "cc": 7,
+   "cognitiva": 6,
+   "tipo": "ArrowFunction"
+  },
+  {
+   "arquivo": "src/app/store/nexus.reducer.ts",
+   "pacote": "store",
+   "funcao": "<anonima>",
+   "linha": 107,
+   "linhas": 40,
+   "cc": 7,
+   "cognitiva": 5,
+   "tipo": "ArrowFunction"
+  },
+  {
+   "arquivo": "src/app/core/services/nexus-api.service.ts",
+   "pacote": "core/services",
+   "funcao": "uploadDocument",
+   "linha": 52,
+   "linhas": 18,
+   "cc": 5,
+   "cognitiva": 4,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/pipes/markdown.pipe.ts",
+   "pacote": "shared/pipes",
+   "funcao": "transform",
+   "linha": 18,
+   "linhas": 20,
+   "cc": 2,
+   "cognitiva": 4,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/store/nexus.reducer.ts",
+   "pacote": "store",
+   "funcao": "<anonima>",
+   "linha": 194,
+   "linhas": 24,
+   "cc": 5,
+   "cognitiva": 4,
+   "tipo": "ArrowFunction"
+  },
+  {
+   "arquivo": "src/app/pages/chat-page.component.ts",
+   "pacote": "pages",
+   "funcao": "ngAfterViewChecked",
+   "linha": 45,
+   "linhas": 7,
+   "cc": 3,
+   "cognitiva": 3,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/pages/chat-page.component.ts",
+   "pacote": "pages",
+   "funcao": "sendQuestion",
+   "linha": 85,
+   "linhas": 50,
+   "cc": 4,
+   "cognitiva": 3,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/shell/shell.component.ts",
+   "pacote": "shell",
+   "funcao": "deleteConversation",
+   "linha": 173,
+   "linhas": 11,
+   "cc": 4,
+   "cognitiva": 3,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/store/nexus.effects.ts",
+   "pacote": "store",
+   "funcao": "resolveError",
+   "linha": 8,
+   "linhas": 7,
+   "cc": 5,
+   "cognitiva": 3,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/store/nexus.reducer.ts",
+   "pacote": "store",
+   "funcao": "<anonima>",
+   "linha": 153,
+   "linhas": 9,
+   "cc": 4,
+   "cognitiva": 3,
+   "tipo": "ArrowFunction"
+  },
+  {
+   "arquivo": "src/app/pages/admin-page.component.ts",
+   "pacote": "pages",
+   "funcao": "saveApiKey",
+   "linha": 31,
+   "linhas": 13,
+   "cc": 3,
+   "cognitiva": 2,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/pages/chat-page.component.ts",
+   "pacote": "pages",
+   "funcao": "constructor",
+   "linha": 53,
+   "linhas": 24,
+   "cc": 1,
+   "cognitiva": 2,
+   "tipo": "Constructor"
+  },
+  {
+   "arquivo": "src/app/pages/chat-page.component.ts",
+   "pacote": "pages",
+   "funcao": "onTextareaKeydown",
+   "linha": 78,
+   "linhas": 6,
+   "cc": 3,
+   "cognitiva": 2,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/pipes/markdown.pipe.ts",
+   "pacote": "shared/pipes",
+   "funcao": "<anonima>",
+   "linha": 25,
+   "linhas": 9,
+   "cc": 3,
+   "cognitiva": 2,
+   "tipo": "ArrowFunction"
+  }
+ ]
+}

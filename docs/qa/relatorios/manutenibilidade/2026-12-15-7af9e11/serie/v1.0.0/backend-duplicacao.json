@@ -1,0 +1,66 @@
+{
+ "duplicacao_linhas": 227,
+ "sloc_tokens": 2930,
+ "duplicacao_pct": 7.75,
+ "por_camada": {
+  "(raiz)": {
+   "linhas": 0,
+   "sloc": 0,
+   "pct": 0
+  },
+  "api": {
+   "linhas": 145,
+   "sloc": 1015,
+   "pct": 14.29
+  },
+  "application": {
+   "linhas": 30,
+   "sloc": 669,
+   "pct": 4.48
+  },
+  "domain": {
+   "linhas": 0,
+   "sloc": 295,
+   "pct": 0.0
+  },
+  "infrastructure": {
+   "linhas": 52,
+   "sloc": 951,
+   "pct": 5.47
+  }
+ },
+ "por_arquivo": [
+  [
+   "src/api/routes/documents.py",
+   43
+  ],
+  [
+   "src/application/use_cases/chat_with_assistant.py",
+   30
+  ],
+  [
+   "src/infrastructure/llm/http_chat_llm.py",
+   30
+  ],
+  [
+   "src/api/routes/conversations.py",
+   30
+  ],
+  [
+   "src/api/dependencies.py",
+   29
+  ],
+  [
+   "src/api/main.py",
+   29
+  ],
+  [
+   "src/infrastructure/database/models.py",
+   22
+  ],
+  [
+   "src/api/routes/assistants.py",
+   14
+  ]
+ ]
+}

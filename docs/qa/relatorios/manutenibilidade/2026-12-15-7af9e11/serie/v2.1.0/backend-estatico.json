@@ -1,0 +1,1698 @@
+{
+ "total": {
+  "modulos": 164,
+  "funcoes": 1306,
+  "sloc": 20826,
+  "cc": {
+   "n": 1306,
+   "media": 2.49,
+   "mediana": 2.0,
+   "p90": 5.0,
+   "max": 16
+  },
+  "cc_acima_10": 16,
+  "cc_acima_20": 0,
+  "cognitiva_acima_15": 5,
+  "mi_media_ponderada": 44.27,
+  "violacoes": 2
+ },
+ "por_camada": {
+  "domain": {
+   "modulos": 21,
+   "funcoes": 300,
+   "sloc": 2919,
+   "loc": 4050,
+   "cc": {
+    "n": 300,
+    "media": 2.2,
+    "mediana": 1.0,
+    "p90": 5.0,
+    "max": 16
+   },
+   "cc_acima_10": 3,
+   "cc_acima_20": 0,
+   "cognitiva": {
+    "n": 300,
+    "media": 1.33,
+    "mediana": 0.0,
+    "p90": 4.0,
+    "max": 16
+   },
+   "cognitiva_acima_15": 1,
+   "cognitiva_acima_25": 0,
+   "mi_media_ponderada": 46.86,
+   "mi_min": 29.36,
+   "mi_faixa": {
+    "A(>=20)": 21,
+    "B(10-19)": 0,
+    "C(<10)": 0
+   },
+   "ck_classes": 61,
+   "wmc": {
+    "n": 61,
+    "media": 6.11,
+    "mediana": 4,
+    "p90": 13,
+    "max": 28
+   },
+   "cbo": {
+    "n": 61,
+    "media": 7.51,
+    "mediana": 5,
+    "p90": 14,
+    "max": 56
+   },
+   "lcom4": {
+    "n": 61,
+    "media": 2.52,
+    "mediana": 2,
+    "p90": 6,
+    "max": 13
+   },
+   "dit": {
+    "n": 61,
+    "media": 0.52,
+    "mediana": 1,
+    "p90": 1,
+    "max": 1
+   },
+   "lcom4_acima_1": 33
+  },
+  "application": {
+   "modulos": 47,
+   "funcoes": 346,
+   "sloc": 6840,
+   "loc": 8372,
+   "cc": {
+    "n": 346,
+    "media": 2.71,
+    "mediana": 2.0,
+    "p90": 5.5,
+    "max": 14
+   },
+   "cc_acima_10": 8,
+   "cc_acima_20": 0,
+   "cognitiva": {
+    "n": 346,
+    "media": 1.89,
+    "mediana": 1.0,
+    "p90": 5.0,
+    "max": 16
+   },
+   "cognitiva_acima_15": 1,
+   "cognitiva_acima_25": 0,
+   "mi_media_ponderada": 43.95,
+   "mi_min": 19.68,
+   "mi_faixa": {
+    "A(>=20)": 46,
+    "B(10-19)": 1,
+    "C(<10)": 0
+   },
+   "ck_classes": 93,
+   "wmc": {
+    "n": 93,
+    "media": 7.63,
+    "mediana": 4,
+    "p90": 15.8,
+    "max": 78
+   },
+   "cbo": {
+    "n": 93,
+    "media": 8.33,
+    "mediana": 7,
+    "p90": 14.0,
+    "max": 59
+   },
+   "lcom4": {
+    "n": 93,
+    "media": 0.9,
+    "mediana": 1,
+    "p90": 1.0,
+    "max": 4
+   },
+   "dit": {
+    "n": 93,
+    "media": 0.13,
+    "mediana": 0,
+    "p90": 1.0,
+    "max": 1
+   },
+   "lcom4_acima_1": 2
+  },
+  "infrastructure": {
+   "modulos": 63,
+   "funcoes": 473,
+   "sloc": 6747,
+   "loc": 8455,
+   "cc": {
+    "n": 473,
+    "media": 2.6,
+    "mediana": 2,
+    "p90": 5.0,
+    "max": 12
+   },
+   "cc_acima_10": 3,
+   "cc_acima_20": 0,
+   "cognitiva": {
+    "n": 473,
+    "media": 1.9,
+    "mediana": 1,
+    "p90": 5.0,
+    "max": 16
+   },
+   "cognitiva_acima_15": 2,
+   "cognitiva_acima_25": 0,
+   "mi_media_ponderada": 41.04,
+   "mi_min": 5.54,
+   "mi_faixa": {
+    "A(>=20)": 61,
+    "B(10-19)": 1,
+    "C(<10)": 1
+   },
+   "ck_classes": 49,
+   "wmc": {
+    "n": 49,
+    "media": 12.61,
+    "mediana": 9,
+    "p90": 22.8,
+    "max": 63
+   },
+   "cbo": {
+    "n": 49,
+    "media": 3.06,
+    "mediana": 3,
+    "p90": 6.0,
+    "max": 8
+   },
+   "lcom4": {
+    "n": 49,
+    "media": 1.1,
+    "mediana": 1,
+    "p90": 1.0,
+    "max": 3
+   },
+   "dit": {
+    "n": 49,
+    "media": 0.18,
+    "mediana": 0,
+    "p90": 1.0,
+    "max": 2
+   },
+   "lcom4_acima_1": 4
+  },
+  "api": {
+   "modulos": 25,
+   "funcoes": 152,
+   "sloc": 3355,
+   "loc": 4048,
+   "cc": {
+    "n": 152,
+    "media": 1.91,
+    "mediana": 1.0,
+    "p90": 4.0,
+    "max": 8
+   },
+   "cc_acima_10": 0,
+   "cc_acima_20": 0,
+   "cognitiva": {
+    "n": 152,
+    "media": 1.06,
+    "mediana": 0.0,
+    "p90": 3.0,
+    "max": 12
+   },
+   "cognitiva_acima_15": 0,
+   "cognitiva_acima_25": 0,
+   "mi_media_ponderada": 48.94,
+   "mi_min": 33.63,
+   "mi_faixa": {
+    "A(>=20)": 25,
+    "B(10-19)": 0,
+    "C(<10)": 0
+   },
+   "ck_classes": 1,
+   "wmc": {
+    "n": 1,
+    "media": 1.0,
+    "mediana": 1,
+    "p90": 1,
+    "max": 1
+   },
+   "cbo": {
+    "n": 1,
+    "media": 0.0,
+    "mediana": 0,
+    "p90": 0,
+    "max": 0
+   },
+   "lcom4": {
+    "n": 1,
+    "media": 1.0,
+    "mediana": 1,
+    "p90": 1,
+    "max": 1
+   },
+   "dit": {
+    "n": 1,
+    "media": 1.0,
+    "mediana": 1,
+    "p90": 1,
+    "max": 1
+   },
+   "lcom4_acima_1": 0
+  },
+  "cli": {
+   "modulos": 7,
+   "funcoes": 35,
+   "sloc": 965,
+   "loc": 1162,
+   "cc": {
+    "n": 35,
+    "media": 3.74,
+    "mediana": 2,
+    "p90": 8.0,
+    "max": 16
+   },
+   "cc_acima_10": 2,
+   "cc_acima_20": 0,
+   "cognitiva": {
+    "n": 35,
+    "media": 3.2,
+    "mediana": 2,
+    "p90": 8.6,
+    "max": 16
+   },
+   "cognitiva_acima_15": 1,
+   "cognitiva_acima_25": 0,
+   "mi_media_ponderada": 45.14,
+   "mi_min": 30.84,
+   "mi_faixa": {
+    "A(>=20)": 7,
+    "B(10-19)": 0,
+    "C(<10)": 0
+   },
+   "ck_classes": 1,
+   "wmc": {
+    "n": 1,
+    "media": 2.0,
+    "mediana": 2,
+    "p90": 2,
+    "max": 2
+   },
+   "cbo": {
+    "n": 1,
+    "media": 0.0,
+    "mediana": 0,
+    "p90": 0,
+    "max": 0
+   },
+   "lcom4": {
+    "n": 1,
+    "media": 2.0,
+    "mediana": 2,
+    "p90": 2,
+    "max": 2
+   },
+   "dit": {
+    "n": 1,
+    "media": 0.0,
+    "mediana": 0,
+    "p90": 0,
+    "max": 0
+   },
+   "lcom4_acima_1": 1
+  }
+ },
+ "martin_camadas": [
+  {
+   "pacote": "src.api",
+   "modulos": 25,
+   "classes": 53,
+   "abstratas": 1,
+   "ca": 0,
+   "ce": 65,
+   "I": 1.0,
+   "A": 0.019,
+   "D": 0.019
+  },
+  {
+   "pacote": "src.application",
+   "modulos": 47,
+   "classes": 174,
+   "abstratas": 0,
+   "ca": 20,
+   "ce": 19,
+   "I": 0.487,
+   "A": 0.0,
+   "D": 0.513
+  },
+  {
+   "pacote": "src.cli",
+   "modulos": 7,
+   "classes": 3,
+   "abstratas": 0,
+   "ca": 0,
+   "ce": 46,
+   "I": 1.0,
+   "A": 0.0,
+   "D": 0.0
+  },
+  {
+   "pacote": "src.domain",
+   "modulos": 21,
+   "classes": 122,
+   "abstratas": 32,
+   "ca": 83,
+   "ce": 0,
+   "I": 0.0,
+   "A": 0.262,
+   "D": 0.738
+  },
+  {
+   "pacote": "src.infrastructure",
+   "modulos": 63,
+   "classes": 73,
+   "abstratas": 2,
+   "ca": 10,
+   "ce": 26,
+   "I": 0.722,
+   "A": 0.027,
+   "D": 0.25
+  }
+ ],
+ "martin_subpacotes": [
+  {
+   "pacote": "src.api",
+   "modulos": 1,
+   "classes": 0,
+   "abstratas": 0,
+   "ca": 0,
+   "ce": 0,
+   "I": 0,
+   "A": 0,
+   "D": 1
+  },
+  {
+   "pacote": "src.api.dependencies",
+   "modulos": 1,
+   "classes": 0,
+   "abstratas": 0,
+   "ca": 10,
+   "ce": 29,
+   "I": 0.744,
+   "A": 0,
+   "D": 0.256
+  },
+  {
+   "pacote": "src.api.error_codes",
+   "modulos": 1,
+   "classes": 0,
+   "abstratas": 0,
+   "ca": 1,
+   "ce": 0,
+   "I": 0.0,
+   "A": 0,
+   "D": 1.0
+  },
+  {
+   "pacote": "src.api.errors",
+   "modulos": 1,
+   "classes": 0,
+   "abstratas": 0,
+   "ca": 1,
+   "ce": 5,
+   "I": 0.833,
+   "A": 0,
+   "D": 0.167
+  },
+  {
+   "pacote": "src.api.lookup",
+   "modulos": 1,
+   "classes": 0,
+   "abstratas": 0,
+   "ca": 3,
+   "ce": 5,
+   "I": 0.625,
+   "A": 0,
+   "D": 0.375
+  },
+  {
+   "pacote": "src.api.main",
+   "modulos": 1,
+   "classes": 0,
+   "abstratas": 0,
+   "ca": 0,
+   "ce": 24,
+   "I": 1.0,
+   "A": 0,
+   "D": 0.0
+  },
+  {
+   "pacote": "src.api.middleware",
+   "modulos": 1,
+   "classes": 0,
+   "abstratas": 0,
+   "ca": 1,
+   "ce": 4,
+   "I": 0.8,
+   "A": 0,
+   "D": 0.2
+  },
+  {
+   "pacote": "src.api.routes",
+   "modulos": 10,
+   "classes": 2,
+   "abstratas": 0,
+   "ca": 1,
+   "ce": 56,
+   "I": 0.982,
+   "A": 0.0,
+   "D": 0.018
+  },
+  {
+   "pacote": "src.api.schemas",
+   "modulos": 7,
+   "classes": 50,
+   "abstratas": 0,
+   "ca": 9,
+   "ce": 2,
+   "I": 0.182,
+   "A": 0.0,
+   "D": 0.818
+  },
+  {
+   "pacote": "src.api.uploads",
+   "modulos": 1,
+   "classes": 1,
+   "abstratas": 1,
+   "ca": 1,
+   "ce": 2,
+   "I": 0.667,
+   "A": 1.0,
+   "D": 0.667
+  },
+  {
+   "pacote": "src.application",
+   "modulos": 1,
+   "classes": 0,
+   "abstratas": 0,
+   "ca": 0,
+   "ce": 0,
+   "I": 0,
+   "A": 0,
+   "D": 1
+  },
+  {
+   "pacote": "src.application.dto",
+   "modulos": 8,
+   "classes": 20,
+   "abstratas": 0,
+   "ca": 25,
+   "ce": 9,
+   "I": 0.265,
+   "A": 0.0,
+   "D": 0.735
+  },
+  {
+   "pacote": "src.application.services",
+   "modulos": 11,
+   "classes": 18,
+   "abstratas": 0,
+   "ca": 39,
+   "ce": 14,
+   "I": 0.264,
+   "A": 0.0,
+   "D": 0.736
+  },
+  {
+   "pacote": "src.application.use_cases",
+   "modulos": 27,
+   "classes": 136,
+   "abstratas": 0,
+   "ca": 18,
+   "ce": 36,
+   "I": 0.667,
+   "A": 0.0,
+   "D": 0.333
+  },
+  {
+   "pacote": "src.cli",
+   "modulos": 1,
+   "classes": 0,
+   "abstratas": 0,
+   "ca": 0,
+   "ce": 0,
+   "I": 0,
+   "A": 0,
+   "D": 1
+  },
+  {
+   "pacote": "src.cli.calibrate_relevance",
+   "modulos": 1,
+   "classes": 0,
+   "abstratas": 0,
+   "ca": 0,
+   "ce": 17,
+   "I": 1.0,
+   "A": 0,
+   "D": 0.0
+  },
+  {
+   "pacote": "src.cli.calibration_report",
+   "modulos": 1,
+   "classes": 0,
+   "abstratas": 0,
+   "ca": 1,
+   "ce": 2,
+   "I": 0.667,
+   "A": 0,
+   "D": 0.333
+  },
+  {
+   "pacote": "src.cli.check_consistency",
+   "modulos": 1,
+   "classes": 0,
+   "abstratas": 0,
+   "ca": 0,
+   "ce": 11,
+   "I": 1.0,
+   "A": 0,
+   "D": 0.0
+  },
+  {
+   "pacote": "src.cli.evaluate",
+   "modulos": 1,
+   "classes": 2,
+   "abstratas": 0,
+   "ca": 0,
+   "ce": 39,
+   "I": 1.0,
+   "A": 0.0,
+   "D": 0.0
+  },
+  {
+   "pacote": "src.cli.purge_audit",
+   "modulos": 1,
+   "classes": 0,
+   "abstratas": 0,
+   "ca": 0,
+   "ce": 13,
+   "I": 1.0,
+   "A": 0,
+   "D": 0.0
+  },
+  {
+   "pacote": "src.cli.worker",
+   "modulos": 1,
+   "classes": 1,
+   "abstratas": 0,
+   "ca": 0,
+   "ce": 19,
+   "I": 1.0,
+   "A": 0.0,
+   "D": 0.0
+  },
+  {
+   "pacote": "src.domain",
+   "modulos": 1,
+   "classes": 0,
+   "abstratas": 0,
+   "ca": 82,
+   "ce": 20,
+   "I": 0.196,
+   "A": 0,
+   "D": 0.804
+  },
+  {
+   "pacote": "src.domain.access",
+   "modulos": 1,
+   "classes": 3,
+   "abstratas": 0,
+   "ca": 40,
+   "ce": 1,
+   "I": 0.024,
+   "A": 0.0,
+   "D": 0.976
+  },
+  {
+   "pacote": "src.domain.assistant_profile",
+   "modulos": 1,
+   "classes": 2,
+   "abstratas": 0,
+   "ca": 5,
+   "ce": 2,
+   "I": 0.286,
+   "A": 0.0,
+   "D": 0.714
+  },
+  {
+   "pacote": "src.domain.audit",
+   "modulos": 1,
+   "classes": 4,
+   "abstratas": 0,
+   "ca": 19,
+   "ce": 1,
+   "I": 0.05,
+   "A": 0.0,
+   "D": 0.95
+  },
+  {
+   "pacote": "src.domain.chunking",
+   "modulos": 1,
+   "classes": 4,
+   "abstratas": 0,
+   "ca": 5,
+   "ce": 1,
+   "I": 0.167,
+   "A": 0.0,
+   "D": 0.833
+  },
+  {
+   "pacote": "src.domain.citations",
+   "modulos": 1,
+   "classes": 2,
+   "abstratas": 0,
+   "ca": 13,
+   "ce": 2,
+   "I": 0.133,
+   "A": 0.0,
+   "D": 0.867
+  },
+  {
+   "pacote": "src.domain.entities",
+   "modulos": 1,
+   "classes": 11,
+   "abstratas": 0,
+   "ca": 35,
+   "ce": 5,
+   "I": 0.125,
+   "A": 0.0,
+   "D": 0.875
+  },
+  {
+   "pacote": "src.domain.errors",
+   "modulos": 1,
+   "classes": 16,
+   "abstratas": 0,
+   "ca": 54,
+   "ce": 0,
+   "I": 0.0,
+   "A": 0.0,
+   "D": 1.0
+  },
+  {
+   "pacote": "src.domain.evaluation",
+   "modulos": 1,
+   "classes": 4,
+   "abstratas": 0,
+   "ca": 8,
+   "ce": 2,
+   "I": 0.2,
+   "A": 0.0,
+   "D": 0.8
+  },
+  {
+   "pacote": "src.domain.feedback",
+   "modulos": 1,
+   "classes": 5,
+   "abstratas": 0,
+   "ca": 6,
+   "ce": 2,
+   "I": 0.25,
+   "A": 0.0,
+   "D": 0.75
+  },
+  {
+   "pacote": "src.domain.home_assistants",
+   "modulos": 1,
+   "classes": 3,
+   "abstratas": 0,
+   "ca": 6,
+   "ce": 2,
+   "I": 0.25,
+   "A": 0.0,
+   "D": 0.75
+  },
+  {
+   "pacote": "src.domain.interfaces",
+   "modulos": 1,
+   "classes": 33,
+   "abstratas": 29,
+   "ca": 57,
+   "ce": 13,
+   "I": 0.186,
+   "A": 0.879,
+   "D": 0.065
+  },
+  {
+   "pacote": "src.domain.legal_references",
+   "modulos": 1,
+   "classes": 2,
+   "abstratas": 0,
+   "ca": 5,
+   "ce": 0,
+   "I": 0.0,
+   "A": 0.0,
+   "D": 1.0
+  },
+  {
+   "pacote": "src.domain.llm_credentials",
+   "modulos": 1,
+   "classes": 2,
+   "abstratas": 0,
+   "ca": 6,
+   "ce": 5,
+   "I": 0.455,
+   "A": 0.0,
+   "D": 0.545
+  },
+  {
+   "pacote": "src.domain.llm_settings",
+   "modulos": 1,
+   "classes": 2,
+   "abstratas": 0,
+   "ca": 12,
+   "ce": 1,
+   "I": 0.077,
+   "A": 0.0,
+   "D": 0.923
+  },
+  {
+   "pacote": "src.domain.maintenance",
+   "modulos": 1,
+   "classes": 1,
+   "abstratas": 0,
+   "ca": 3,
+   "ce": 1,
+   "I": 0.25,
+   "A": 0.0,
+   "D": 0.75
+  },
+  {
+   "pacote": "src.domain.observability",
+   "modulos": 1,
+   "classes": 6,
+   "abstratas": 3,
+   "ca": 11,
+   "ce": 0,
+   "I": 0.0,
+   "A": 0.5,
+   "D": 0.5
+  },
+  {
+   "pacote": "src.domain.prompt_injection",
+   "modulos": 1,
+   "classes": 0,
+   "abstratas": 0,
+   "ca": 2,
+   "ce": 0,
+   "I": 0.0,
+   "A": 0,
+   "D": 1.0
+  },
+  {
+   "pacote": "src.domain.retrieval_profile",
+   "modulos": 1,
+   "classes": 4,
+   "abstratas": 0,
+   "ca": 10,
+   "ce": 1,
+   "I": 0.091,
+   "A": 0.0,
+   "D": 0.909
+  },
+  {
+   "pacote": "src.domain.usage",
+   "modulos": 1,
+   "classes": 10,
+   "abstratas": 0,
+   "ca": 16,
+   "ce": 1,
+   "I": 0.059,
+   "A": 0.0,
+   "D": 0.941
+  },
+  {
+   "pacote": "src.domain.value_objects",
+   "modulos": 1,
+   "classes": 8,
+   "abstratas": 0,
+   "ca": 44,
+   "ce": 1,
+   "I": 0.022,
+   "A": 0.0,
+   "D": 0.978
+  },
+  {
+   "pacote": "src.infrastructure",
+   "modulos": 1,
+   "classes": 0,
+   "abstratas": 0,
+   "ca": 0,
+   "ce": 0,
+   "I": 0,
+   "A": 0,
+   "D": 1
+  },
+  {
+   "pacote": "src.infrastructure.auth",
+   "modulos": 3,
+   "classes": 2,
+   "abstratas": 0,
+   "ca": 1,
+   "ce": 3,
+   "I": 0.75,
+   "A": 0.0,
+   "D": 0.25
+  },
+  {
+   "pacote": "src.infrastructure.chunking",
+   "modulos": 3,
+   "classes": 2,
+   "abstratas": 0,
+   "ca": 1,
+   "ce": 3,
+   "I": 0.75,
+   "A": 0.0,
+   "D": 0.25
+  },
+  {
+   "pacote": "src.infrastructure.composition",
+   "modulos": 1,
+   "classes": 1,
+   "abstratas": 0,
+   "ca": 6,
+   "ce": 34,
+   "I": 0.85,
+   "A": 0.0,
+   "D": 0.15
+  },
+  {
+   "pacote": "src.infrastructure.database",
+   "modulos": 23,
+   "classes": 33,
+   "abstratas": 1,
+   "ca": 9,
+   "ce": 15,
+   "I": 0.625,
+   "A": 0.03,
+   "D": 0.345
+  },
+  {
+   "pacote": "src.infrastructure.documents",
+   "modulos": 5,
+   "classes": 7,
+   "abstratas": 1,
+   "ca": 1,
+   "ce": 4,
+   "I": 0.8,
+   "A": 0.143,
+   "D": 0.057
+  },
+  {
+   "pacote": "src.infrastructure.embeddings",
+   "modulos": 4,
+   "classes": 4,
+   "abstratas": 0,
+   "ca": 1,
+   "ce": 3,
+   "I": 0.75,
+   "A": 0.0,
+   "D": 0.25
+  },
+  {
+   "pacote": "src.infrastructure.evaluation",
+   "modulos": 4,
+   "classes": 4,
+   "abstratas": 0,
+   "ca": 2,
+   "ce": 5,
+   "I": 0.714,
+   "A": 0.0,
+   "D": 0.286
+  },
+  {
+   "pacote": "src.infrastructure.llm",
+   "modulos": 3,
+   "classes": 4,
+   "abstratas": 0,
+   "ca": 2,
+   "ce": 5,
+   "I": 0.714,
+   "A": 0.0,
+   "D": 0.286
+  },
+  {
+   "pacote": "src.infrastructure.llm_credential_mapping",
+   "modulos": 1,
+   "classes": 0,
+   "abstratas": 0,
+   "ca": 2,
+   "ce": 6,
+   "I": 0.75,
+   "A": 0,
+   "D": 0.25
+  },
+  {
+   "pacote": "src.infrastructure.model_loading",
+   "modulos": 1,
+   "classes": 0,
+   "abstratas": 0,
+   "ca": 2,
+   "ce": 0,
+   "I": 0.0,
+   "A": 0,
+   "D": 1.0
+  },
+  {
+   "pacote": "src.infrastructure.observability",
+   "modulos": 5,
+   "classes": 10,
+   "abstratas": 0,
+   "ca": 10,
+   "ce": 8,
+   "I": 0.444,
+   "A": 0.0,
+   "D": 0.556
+  },
+  {
+   "pacote": "src.infrastructure.reranking",
+   "modulos": 2,
+   "classes": 1,
+   "abstratas": 0,
+   "ca": 1,
+   "ce": 3,
+   "I": 0.75,
+   "A": 0.0,
+   "D": 0.25
+  },
+  {
+   "pacote": "src.infrastructure.secrets",
+   "modulos": 2,
+   "classes": 2,
+   "abstratas": 0,
+   "ca": 2,
+   "ce": 0,
+   "I": 0.0,
+   "A": 0.0,
+   "D": 1.0
+  },
+  {
+   "pacote": "src.infrastructure.security",
+   "modulos": 1,
+   "classes": 1,
+   "abstratas": 0,
+   "ca": 2,
+   "ce": 0,
+   "I": 0.0,
+   "A": 0.0,
+   "D": 1.0
+  },
+  {
+   "pacote": "src.infrastructure.storage",
+   "modulos": 2,
+   "classes": 1,
+   "abstratas": 0,
+   "ca": 1,
+   "ce": 2,
+   "I": 0.667,
+   "A": 0.0,
+   "D": 0.333
+  },
+  {
+   "pacote": "src.infrastructure.vector_store",
+   "modulos": 2,
+   "classes": 1,
+   "abstratas": 0,
+   "ca": 5,
+   "ce": 4,
+   "I": 0.444,
+   "A": 0.0,
+   "D": 0.556
+  }
+ ],
+ "violacoes": [
+  {
+   "tipo": "biblioteca",
+   "origem": "src.application.use_cases.chat_with_assistant",
+   "destino": "langgraph",
+   "regra": "application -> langgraph"
+  },
+  {
+   "tipo": "biblioteca",
+   "origem": "src.application.use_cases.infer_assistant",
+   "destino": "langgraph",
+   "regra": "application -> langgraph"
+  }
+ ],
+ "top_cc": [
+  {
+   "modulo": "src.cli.calibration_report",
+   "camada": "cli",
+   "funcao": "format_report",
+   "linha": 8,
+   "linhas": 43,
+   "cc": 16,
+   "cognitiva": 16
+  },
+  {
+   "modulo": "src.domain.llm_settings",
+   "camada": "domain",
+   "funcao": "_validated_url",
+   "linha": 101,
+   "linhas": 30,
+   "cc": 16,
+   "cognitiva": 15
+  },
+  {
+   "modulo": "src.application.use_cases.configure_assistant",
+   "camada": "application",
+   "funcao": "execute",
+   "linha": 156,
+   "linhas": 46,
+   "cc": 14,
+   "cognitiva": 16
+  },
+  {
+   "modulo": "src.application.services.retrieval",
+   "camada": "application",
+   "funcao": "_choose_runs",
+   "linha": 246,
+   "linhas": 28,
+   "cc": 13,
+   "cognitiva": 15
+  },
+  {
+   "modulo": "src.application.use_cases.seed_documents",
+   "camada": "application",
+   "funcao": "seed_documents",
+   "linha": 23,
+   "linhas": 53,
+   "cc": 13,
+   "cognitiva": 13
+  },
+  {
+   "modulo": "src.application.use_cases.calibrate_relevance",
+   "camada": "application",
+   "funcao": "_point",
+   "linha": 119,
+   "linhas": 16,
+   "cc": 12,
+   "cognitiva": 11
+  },
+  {
+   "modulo": "src.cli.evaluate",
+   "camada": "cli",
+   "funcao": "_parameters",
+   "linha": 414,
+   "linhas": 49,
+   "cc": 12,
+   "cognitiva": 11
+  },
+  {
+   "modulo": "src.infrastructure.documents.structured_extraction",
+   "camada": "infrastructure",
+   "funcao": "_read_pdf_pages",
+   "linha": 356,
+   "linhas": 33,
+   "cc": 12,
+   "cognitiva": 12
+  },
+  {
+   "modulo": "src.application.services.retrieval",
+   "camada": "application",
+   "funcao": "structural_context",
+   "linha": 157,
+   "linhas": 40,
+   "cc": 11,
+   "cognitiva": 15
+  },
+  {
+   "modulo": "src.application.use_cases.check_consistency",
+   "camada": "application",
+   "funcao": "_check",
+   "linha": 105,
+   "linhas": 55,
+   "cc": 11,
+   "cognitiva": 12
+  },
+  {
+   "modulo": "src.application.use_cases.manage_llm_credentials",
+   "camada": "application",
+   "funcao": "execute",
+   "linha": 393,
+   "linhas": 46,
+   "cc": 11,
+   "cognitiva": 11
+  },
+  {
+   "modulo": "src.application.use_cases.reindex_assistant",
+   "camada": "application",
+   "funcao": "execute",
+   "linha": 423,
+   "linhas": 50,
+   "cc": 11,
+   "cognitiva": 10
+  },
+  {
+   "modulo": "src.domain.evaluation",
+   "camada": "domain",
+   "funcao": "__post_init__",
+   "linha": 29,
+   "linhas": 23,
+   "cc": 11,
+   "cognitiva": 11
+  },
+  {
+   "modulo": "src.domain.legal_references",
+   "camada": "domain",
+   "funcao": "structural_heading",
+   "linha": 98,
+   "linhas": 20,
+   "cc": 11,
+   "cognitiva": 11
+  },
+  {
+   "modulo": "src.infrastructure.documents.text_extraction",
+   "camada": "infrastructure",
+   "funcao": "resolve_document_type",
+   "linha": 70,
+   "linhas": 34,
+   "cc": 11,
+   "cognitiva": 15
+  }
+ ],
+ "top_cognitiva": [
+  {
+   "modulo": "src.application.use_cases.configure_assistant",
+   "camada": "application",
+   "funcao": "execute",
+   "linha": 156,
+   "linhas": 46,
+   "cc": 14,
+   "cognitiva": 16
+  },
+  {
+   "modulo": "src.cli.calibration_report",
+   "camada": "cli",
+   "funcao": "format_report",
+   "linha": 8,
+   "linhas": 43,
+   "cc": 16,
+   "cognitiva": 16
+  },
+  {
+   "modulo": "src.domain.home_assistants",
+   "camada": "domain",
+   "funcao": "effective_home_assistants",
+   "linha": 81,
+   "linhas": 26,
+   "cc": 9,
+   "cognitiva": 16
+  },
+  {
+   "modulo": "src.infrastructure.auth.keycloak_group_directory",
+   "camada": "infrastructure",
+   "funcao": "_fetch_all",
+   "linha": 132,
+   "linhas": 23,
+   "cc": 10,
+   "cognitiva": 16
+  },
+  {
+   "modulo": "src.infrastructure.llm.http_chat_llm",
+   "camada": "infrastructure",
+   "funcao": "_open",
+   "linha": 259,
+   "linhas": 68,
+   "cc": 10,
+   "cognitiva": 16
+  },
+  {
+   "modulo": "src.application.services.retrieval",
+   "camada": "application",
+   "funcao": "_choose_runs",
+   "linha": 246,
+   "linhas": 28,
+   "cc": 13,
+   "cognitiva": 15
+  },
+  {
+   "modulo": "src.application.services.retrieval",
+   "camada": "application",
+   "funcao": "structural_context",
+   "linha": 157,
+   "linhas": 40,
+   "cc": 11,
+   "cognitiva": 15
+  },
+  {
+   "modulo": "src.domain.llm_settings",
+   "camada": "domain",
+   "funcao": "_validated_url",
+   "linha": 101,
+   "linhas": 30,
+   "cc": 16,
+   "cognitiva": 15
+  },
+  {
+   "modulo": "src.infrastructure.documents.text_extraction",
+   "camada": "infrastructure",
+   "funcao": "resolve_document_type",
+   "linha": 70,
+   "linhas": 34,
+   "cc": 11,
+   "cognitiva": 15
+  },
+  {
+   "modulo": "src.infrastructure.auth.keycloak_token_verifier",
+   "camada": "infrastructure",
+   "funcao": "_parse_jwks",
+   "linha": 166,
+   "linhas": 20,
+   "cc": 10,
+   "cognitiva": 14
+  },
+  {
+   "modulo": "src.application.use_cases.seed_documents",
+   "camada": "application",
+   "funcao": "seed_documents",
+   "linha": 23,
+   "linhas": 53,
+   "cc": 13,
+   "cognitiva": 13
+  },
+  {
+   "modulo": "src.infrastructure.vector_store.qdrant_store",
+   "camada": "infrastructure",
+   "funcao": "fetch_article",
+   "linha": 184,
+   "linhas": 41,
+   "cc": 9,
+   "cognitiva": 13
+  },
+  {
+   "modulo": "src.api.routes.conversations",
+   "camada": "api",
+   "funcao": "_server_sent_events",
+   "linha": 413,
+   "linhas": 26,
+   "cc": 8,
+   "cognitiva": 12
+  },
+  {
+   "modulo": "src.application.use_cases.check_consistency",
+   "camada": "application",
+   "funcao": "_check",
+   "linha": 105,
+   "linhas": 55,
+   "cc": 11,
+   "cognitiva": 12
+  },
+  {
+   "modulo": "src.application.use_cases.seed_documents",
+   "camada": "application",
+   "funcao": "_wait_for_other_workers",
+   "linha": 91,
+   "linhas": 25,
+   "cc": 7,
+   "cognitiva": 12
+  }
+ ],
+ "piores_mi": [
+  {
+   "modulo": "src.infrastructure.database.repositories",
+   "arquivo": "src/infrastructure/database/repositories.py",
+   "camada": "infrastructure",
+   "mi": 5.54,
+   "halstead_volume": 2084.0,
+   "cc_total": 139,
+   "loc": 958,
+   "sloc": 824,
+   "comments": 6,
+   "multi": 23,
+   "blank": 107
+  },
+  {
+   "modulo": "src.infrastructure.documents.structured_extraction",
+   "arquivo": "src/infrastructure/documents/structured_extraction.py",
+   "camada": "infrastructure",
+   "mi": 14.93,
+   "halstead_volume": 1445.2,
+   "cc_total": 142,
+   "loc": 510,
+   "sloc": 404,
+   "comments": 7,
+   "multi": 13,
+   "blank": 87
+  },
+  {
+   "modulo": "src.application.use_cases.chat_with_assistant",
+   "arquivo": "src/application/use_cases/chat_with_assistant.py",
+   "camada": "application",
+   "mi": 19.68,
+   "halstead_volume": 834.1,
+   "cc_total": 85,
+   "loc": 902,
+   "sloc": 786,
+   "comments": 12,
+   "multi": 39,
+   "blank": 70
+  },
+  {
+   "modulo": "src.application.use_cases.manage_llm_credentials",
+   "arquivo": "src/application/use_cases/manage_llm_credentials.py",
+   "camada": "application",
+   "mi": 28.43,
+   "halstead_volume": 568.9,
+   "cc_total": 69,
+   "loc": 570,
+   "sloc": 457,
+   "comments": 11,
+   "multi": 20,
+   "blank": 83
+  },
+  {
+   "modulo": "src.infrastructure.database.operations_repositories",
+   "arquivo": "src/infrastructure/database/operations_repositories.py",
+   "camada": "infrastructure",
+   "mi": 29.31,
+   "halstead_volume": 692.0,
+   "cc_total": 60,
+   "loc": 422,
+   "sloc": 353,
+   "comments": 1,
+   "multi": 16,
+   "blank": 54
+  },
+  {
+   "modulo": "src.domain.entities",
+   "arquivo": "src/domain/entities.py",
+   "camada": "domain",
+   "mi": 29.36,
+   "halstead_volume": 1337.7,
+   "cc_total": 70,
+   "loc": 415,
+   "sloc": 328,
+   "comments": 10,
+   "multi": 14,
+   "blank": 64
+  },
+  {
+   "modulo": "src.infrastructure.vector_store.qdrant_store",
+   "arquivo": "src/infrastructure/vector_store/qdrant_store.py",
+   "camada": "infrastructure",
+   "mi": 29.42,
+   "halstead_volume": 1021.5,
+   "cc_total": 87,
+   "loc": 502,
+   "sloc": 414,
+   "comments": 16,
+   "multi": 34,
+   "blank": 43
+  },
+  {
+   "modulo": "src.application.use_cases.reindex_assistant",
+   "arquivo": "src/application/use_cases/reindex_assistant.py",
+   "camada": "application",
+   "mi": 29.87,
+   "halstead_volume": 729.1,
+   "cc_total": 73,
+   "loc": 526,
+   "sloc": 437,
+   "comments": 9,
+   "multi": 32,
+   "blank": 53
+  },
+  {
+   "modulo": "src.cli.evaluate",
+   "arquivo": "src/cli/evaluate.py",
+   "camada": "cli",
+   "mi": 30.84,
+   "halstead_volume": 282.5,
+   "cc_total": 59,
+   "loc": 513,
+   "sloc": 440,
+   "comments": 6,
+   "multi": 18,
+   "blank": 52
+  },
+  {
+   "modulo": "src.infrastructure.llm.http_chat_llm",
+   "arquivo": "src/infrastructure/llm/http_chat_llm.py",
+   "camada": "infrastructure",
+   "mi": 31.87,
+   "halstead_volume": 555.0,
+   "cc_total": 64,
+   "loc": 421,
+   "sloc": 354,
+   "comments": 8,
+   "multi": 17,
+   "blank": 44
+  }
+ ],
+ "top_cbo": [
+  {
+   "classe": "src.application.services.access_control.AccessControl",
+   "camada": "application",
+   "metodos": 17,
+   "wmc": 35,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 59,
+   "lcom4": 4,
+   "abstrata": false,
+   "so_dados": false
+  },
+  {
+   "classe": "src.domain.access.AuthenticatedUser",
+   "camada": "domain",
+   "metodos": 4,
+   "wmc": 7,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 56,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": false
+  },
+  {
+   "classe": "src.domain.errors.DomainValidationError",
+   "camada": "domain",
+   "metodos": 0,
+   "wmc": 0,
+   "dit": 1,
+   "noc": 3,
+   "cbo": 44,
+   "lcom4": 0,
+   "abstrata": false,
+   "so_dados": true
+  },
+  {
+   "classe": "src.domain.value_objects.AssistantId",
+   "camada": "domain",
+   "metodos": 2,
+   "wmc": 2,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 44,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": true
+  },
+  {
+   "classe": "src.domain.audit.AuditAction",
+   "camada": "domain",
+   "metodos": 0,
+   "wmc": 0,
+   "dit": 1,
+   "noc": 0,
+   "cbo": 37,
+   "lcom4": 0,
+   "abstrata": false,
+   "so_dados": true
+  },
+  {
+   "classe": "src.application.use_cases.chat_with_assistant.ChatWithAssistantUseCase",
+   "camada": "application",
+   "metodos": 36,
+   "wmc": 78,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 31,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": false
+  },
+  {
+   "classe": "src.domain.audit.AuditResource",
+   "camada": "domain",
+   "metodos": 0,
+   "wmc": 0,
+   "dit": 1,
+   "noc": 0,
+   "cbo": 29,
+   "lcom4": 0,
+   "abstrata": false,
+   "so_dados": true
+  },
+  {
+   "classe": "src.domain.interfaces.AssistantRepository",
+   "camada": "domain",
+   "metodos": 7,
+   "wmc": 7,
+   "dit": 1,
+   "noc": 0,
+   "cbo": 25,
+   "lcom4": 7,
+   "abstrata": true,
+   "so_dados": false
+  },
+  {
+   "classe": "src.domain.interfaces.VectorStoreGateway",
+   "camada": "domain",
+   "metodos": 13,
+   "wmc": 13,
+   "dit": 1,
+   "noc": 0,
+   "cbo": 23,
+   "lcom4": 13,
+   "abstrata": true,
+   "so_dados": false
+  },
+  {
+   "classe": "src.application.use_cases.process_ingestion.ProcessNextIngestionJobUseCase",
+   "camada": "application",
+   "metodos": 10,
+   "wmc": 33,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 22,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": false
+  }
+ ],
+ "top_wmc": [
+  {
+   "classe": "src.application.use_cases.chat_with_assistant.ChatWithAssistantUseCase",
+   "camada": "application",
+   "metodos": 36,
+   "wmc": 78,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 31,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": false
+  },
+  {
+   "classe": "src.infrastructure.vector_store.qdrant_store.QdrantVectorStoreGateway",
+   "camada": "infrastructure",
+   "metodos": 18,
+   "wmc": 63,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 6,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": false
+  },
+  {
+   "classe": "src.infrastructure.chunking.structural_chunker.StructuralDocumentChunker",
+   "camada": "infrastructure",
+   "metodos": 13,
+   "wmc": 59,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 5,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": false
+  },
+  {
+   "classe": "src.application.services.access_control.AccessControl",
+   "camada": "application",
+   "metodos": 17,
+   "wmc": 35,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 59,
+   "lcom4": 4,
+   "abstrata": false,
+   "so_dados": false
+  },
+  {
+   "classe": "src.application.services.retrieval.ContextRetriever",
+   "camada": "application",
+   "metodos": 8,
+   "wmc": 33,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 14,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": false
+  },
+  {
+   "classe": "src.application.use_cases.process_ingestion.ProcessNextIngestionJobUseCase",
+   "camada": "application",
+   "metodos": 10,
+   "wmc": 33,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 22,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": false
+  },
+  {
+   "classe": "src.application.use_cases.evaluate_assistant.EvaluateAssistantUseCase",
+   "camada": "application",
+   "metodos": 11,
+   "wmc": 32,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 14,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": false
+  },
+  {
+   "classe": "src.application.use_cases.reindex_assistant.RunReindexUseCase",
+   "camada": "application",
+   "metodos": 8,
+   "wmc": 32,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 15,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": false
+  },
+  {
+   "classe": "src.infrastructure.auth.keycloak_group_directory.KeycloakGroupDirectory",
+   "camada": "infrastructure",
+   "metodos": 6,
+   "wmc": 30,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 1,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": false
+  },
+  {
+   "classe": "src.infrastructure.llm.http_chat_llm.HttpChatCompletionsLLM",
+   "camada": "infrastructure",
+   "metodos": 9,
+   "wmc": 30,
+   "dit": 2,
+   "noc": 0,
+   "cbo": 8,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": false
+  }
+ ]
+}

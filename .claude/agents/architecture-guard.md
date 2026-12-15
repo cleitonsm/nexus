@@ -20,6 +20,8 @@ Comece pelo diff (`git diff` e `git diff --cached`; se vazio, `git diff main...H
 6. **Esquema (ADR 0011).** Mudança em `infrastructure/database/models.py` vem com nova migração numerada; migração existente não é alterada.
 7. **Testes.** Caso de uso novo ou alterado tem teste em `backend/tests/unit` com os dublês existentes (`chat_doubles.py`, `access_doubles.py`, `ingestion_doubles.py`, `operations_doubles.py`), sem banco, Qdrant, modelo ou LLM reais.
 8. **Segredos.** Nenhum segredo, token ou documento real em código, teste ou fixture.
+9. **Métricas (medição de 2026-12-15).** Rode `python3 scripts/metrics/py_static.py backend /tmp/m` e leia `/tmp/m/backend-estatico.json`. É `bloqueante` qualquer violação além das 2 conhecidas do `langgraph` em `chat_with_assistant` e `infer_assistant` (ressalva do RNF-11, SPEC-021). É `importante` função alterada com complexidade ciclomática > 10 ou cognitiva > 15 (veja `backend-funcoes.csv`) e método novo em `ChatWithAssistantUseCase` (WMC 98). É `sugestão` acréscimo grande em hotspot (`domain/interfaces.py`, `infrastructure/database/repositories.py`).
+10. **Testes de fronteira.** Limite ou constante de regra nova ou alterada (tamanho máximo, teto, nota mínima, tentativas) sem teste no valor exato, um abaixo e um acima é `importante`.
 
 ## Saída
 

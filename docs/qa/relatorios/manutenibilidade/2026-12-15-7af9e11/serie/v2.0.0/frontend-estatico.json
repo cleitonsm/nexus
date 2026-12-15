@@ -1,0 +1,580 @@
+{
+ "total": {
+  "arquivos_producao": 38,
+  "arquivos_teste": 16,
+  "sloc_producao": 4952,
+  "sloc_teste": 2344,
+  "funcoes": 642,
+  "cc": {
+   "n": 642,
+   "media": 1.55,
+   "mediana": 1,
+   "p90": 3,
+   "max": 10
+  },
+  "cc_acima_10": 0,
+  "cc_acima_20": 0,
+  "cognitiva_acima_15": 0,
+  "duplicacao_linhas": 42,
+  "duplicacao_pct": 0.85,
+  "violacoes": 1,
+  "dependencias_entre_features": 0
+ },
+ "por_grupo": {
+  "app(raiz)": {
+   "funcoes": 1,
+   "sloc": 73,
+   "cc": {
+    "n": 1,
+    "media": 1,
+    "mediana": 1,
+    "p90": 1,
+    "max": 1
+   },
+   "cc_acima_10": 0,
+   "cognitiva": {
+    "n": 1,
+    "media": 0,
+    "mediana": 0,
+    "p90": 0,
+    "max": 0
+   },
+   "cognitiva_acima_15": 0
+  },
+  "core": {
+   "funcoes": 99,
+   "sloc": 869,
+   "cc": {
+    "n": 99,
+    "media": 1.87,
+    "mediana": 1,
+    "p90": 4,
+    "max": 8
+   },
+   "cc_acima_10": 0,
+   "cognitiva": {
+    "n": 99,
+    "media": 1.06,
+    "mediana": 0,
+    "p90": 3,
+    "max": 12
+   },
+   "cognitiva_acima_15": 0
+  },
+  "pages": {
+   "funcoes": 114,
+   "sloc": 892,
+   "cc": {
+    "n": 114,
+    "media": 1.77,
+    "mediana": 1,
+    "p90": 3,
+    "max": 9
+   },
+   "cc_acima_10": 0,
+   "cognitiva": {
+    "n": 114,
+    "media": 0.82,
+    "mediana": 0,
+    "p90": 2,
+    "max": 8
+   },
+   "cognitiva_acima_15": 0
+  },
+  "shared": {
+   "funcoes": 47,
+   "sloc": 655,
+   "cc": {
+    "n": 47,
+    "media": 2.51,
+    "mediana": 2,
+    "p90": 4.8,
+    "max": 10
+   },
+   "cc_acima_10": 0,
+   "cognitiva": {
+    "n": 47,
+    "media": 1.55,
+    "mediana": 1,
+    "p90": 5,
+    "max": 12
+   },
+   "cognitiva_acima_15": 0
+  },
+  "shell": {
+   "funcoes": 31,
+   "sloc": 260,
+   "cc": {
+    "n": 31,
+    "media": 2.06,
+    "mediana": 1,
+    "p90": 3,
+    "max": 7
+   },
+   "cc_acima_10": 0,
+   "cognitiva": {
+    "n": 31,
+    "media": 1.29,
+    "mediana": 1,
+    "p90": 3,
+    "max": 7
+   },
+   "cognitiva_acima_15": 0
+  },
+  "store": {
+   "funcoes": 348,
+   "sloc": 2172,
+   "cc": {
+    "n": 348,
+    "media": 1.22,
+    "mediana": 1,
+    "p90": 2,
+    "max": 7
+   },
+   "cc_acima_10": 0,
+   "cognitiva": {
+    "n": 348,
+    "media": 0.34,
+    "mediana": 0,
+    "p90": 1,
+    "max": 9
+   },
+   "cognitiva_acima_15": 0
+  },
+  "src(raiz)": {
+   "funcoes": 2,
+   "sloc": 31,
+   "cc": {
+    "n": 2,
+    "media": 1,
+    "mediana": 1,
+    "p90": 1,
+    "max": 1
+   },
+   "cc_acima_10": 0,
+   "cognitiva": {
+    "n": 2,
+    "media": 0,
+    "mediana": 0,
+    "p90": 0,
+    "max": 0
+   },
+   "cognitiva_acima_15": 0
+  }
+ },
+ "martin": [
+  {
+   "pacote": "app(raiz)",
+   "arquivos": 2,
+   "ca": 1,
+   "ce": 12,
+   "I": 0.923
+  },
+  {
+   "pacote": "core/auth",
+   "arquivos": 8,
+   "ca": 10,
+   "ce": 2,
+   "I": 0.167
+  },
+  {
+   "pacote": "core/services",
+   "arquivos": 1,
+   "ca": 2,
+   "ce": 3,
+   "I": 0.6
+  },
+  {
+   "pacote": "pages",
+   "arquivos": 7,
+   "ca": 1,
+   "ce": 9,
+   "I": 0.9
+  },
+  {
+   "pacote": "shared/chat",
+   "arquivos": 1,
+   "ca": 2,
+   "ce": 2,
+   "I": 0.5
+  },
+  {
+   "pacote": "shared/documents",
+   "arquivos": 2,
+   "ca": 3,
+   "ce": 1,
+   "I": 0.25
+  },
+  {
+   "pacote": "shared/groups",
+   "arquivos": 2,
+   "ca": 1,
+   "ce": 1,
+   "I": 0.5
+  },
+  {
+   "pacote": "shared/models",
+   "arquivos": 1,
+   "ca": 16,
+   "ce": 0,
+   "I": 0
+  },
+  {
+   "pacote": "shared/pipes",
+   "arquivos": 2,
+   "ca": 1,
+   "ce": 0,
+   "I": 0
+  },
+  {
+   "pacote": "shell",
+   "arquivos": 1,
+   "ca": 1,
+   "ce": 5,
+   "I": 0.833
+  },
+  {
+   "pacote": "src(raiz)",
+   "arquivos": 2,
+   "ca": 0,
+   "ce": 8,
+   "I": 1
+  },
+  {
+   "pacote": "store",
+   "arquivos": 9,
+   "ca": 12,
+   "ce": 8,
+   "I": 0.4
+  }
+ ],
+ "violacoes": [
+  {
+   "regra": "core nao depende de features/pages/shell/shared (exceto modelos)",
+   "origem": "src/app/core/services/nexus-api.service.ts",
+   "destino": "src/app/shared/chat/chat-stream.ts"
+  }
+ ],
+ "duplicacao_por_arquivo": [
+  [
+   "src/app/pages/admin-page.component.ts",
+   15
+  ],
+  [
+   "src/app/shell/shell.component.ts",
+   15
+  ],
+  [
+   "src/app/pages/feedback-page.component.ts",
+   6
+  ],
+  [
+   "src/app/pages/usage-page.component.ts",
+   6
+  ]
+ ],
+ "top_cc": [
+  {
+   "arquivo": "src/app/shared/chat/chat-stream.ts",
+   "pacote": "shared/chat",
+   "funcao": "toEvent",
+   "linha": 73,
+   "linhas": 21,
+   "cc": 10,
+   "cognitiva": 6,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/pages/audit-page.component.ts",
+   "pacote": "pages",
+   "funcao": "summary",
+   "linha": 108,
+   "linhas": 23,
+   "cc": 9,
+   "cognitiva": 8,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/chat/chat-stream.ts",
+   "pacote": "shared/chat",
+   "funcao": "parseEventBlock",
+   "linha": 45,
+   "linhas": 27,
+   "cc": 9,
+   "cognitiva": 12,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/core/auth/auth.service.ts",
+   "pacote": "core/auth",
+   "funcao": "renew",
+   "linha": 116,
+   "linhas": 26,
+   "cc": 8,
+   "cognitiva": 12,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/core/auth/oidc-client.ts",
+   "pacote": "core/auth",
+   "funcao": "requestTokens",
+   "linha": 145,
+   "linhas": 27,
+   "cc": 8,
+   "cognitiva": 8,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/documents/document-lifecycle.ts",
+   "pacote": "shared/documents",
+   "funcao": "describeApiError",
+   "linha": 103,
+   "linhas": 14,
+   "cc": 8,
+   "cognitiva": 6,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/documents/index-status.ts",
+   "pacote": "shared/documents",
+   "funcao": "indexNotices",
+   "linha": 26,
+   "linhas": 44,
+   "cc": 8,
+   "cognitiva": 7,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/core/auth/oidc-client.ts",
+   "pacote": "core/auth",
+   "funcao": "completeLogin",
+   "linha": 81,
+   "linhas": 22,
+   "cc": 7,
+   "cognitiva": 6,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/pages/chat-page.component.ts",
+   "pacote": "pages",
+   "funcao": "sendQuestion",
+   "linha": 143,
+   "linhas": 41,
+   "cc": 7,
+   "cognitiva": 7,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/shell/shell.component.ts",
+   "pacote": "shell",
+   "funcao": "createAssistant",
+   "linha": 170,
+   "linhas": 33,
+   "cc": 7,
+   "cognitiva": 7,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/store/nexus.reducer.ts",
+   "pacote": "store",
+   "funcao": "<anonima>",
+   "linha": 204,
+   "linhas": 40,
+   "cc": 7,
+   "cognitiva": 5,
+   "tipo": "ArrowFunction"
+  },
+  {
+   "arquivo": "src/app/store/nexus.reducer.ts",
+   "pacote": "store",
+   "funcao": "<anonima>",
+   "linha": 337,
+   "linhas": 31,
+   "cc": 7,
+   "cognitiva": 6,
+   "tipo": "ArrowFunction"
+  },
+  {
+   "arquivo": "src/app/core/auth/access.ts",
+   "pacote": "core/auth",
+   "funcao": "decideAccess",
+   "linha": 19,
+   "linhas": 15,
+   "cc": 6,
+   "cognitiva": 5,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/core/auth/auth.interceptor.ts",
+   "pacote": "core/auth",
+   "funcao": "<anonima>",
+   "linha": 26,
+   "linhas": 21,
+   "cc": 6,
+   "cognitiva": 5,
+   "tipo": "ArrowFunction"
+  },
+  {
+   "arquivo": "src/app/core/auth/oidc-client.ts",
+   "pacote": "core/auth",
+   "funcao": "takePendingLogin",
+   "linha": 124,
+   "linhas": 20,
+   "cc": 6,
+   "cognitiva": 4,
+   "tipo": "MethodDeclaration"
+  }
+ ],
+ "top_cognitiva": [
+  {
+   "arquivo": "src/app/core/auth/auth.service.ts",
+   "pacote": "core/auth",
+   "funcao": "renew",
+   "linha": 116,
+   "linhas": 26,
+   "cc": 8,
+   "cognitiva": 12,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/chat/chat-stream.ts",
+   "pacote": "shared/chat",
+   "funcao": "parseEventBlock",
+   "linha": 45,
+   "linhas": 27,
+   "cc": 9,
+   "cognitiva": 12,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/core/auth/auth.interceptor.ts",
+   "pacote": "core/auth",
+   "funcao": "authInterceptor",
+   "linha": 17,
+   "linhas": 32,
+   "cc": 2,
+   "cognitiva": 10,
+   "tipo": "ArrowFunction"
+  },
+  {
+   "arquivo": "src/app/store/nexus.reducer.ts",
+   "pacote": "store",
+   "funcao": "<anonima>",
+   "linha": 430,
+   "linhas": 26,
+   "cc": 2,
+   "cognitiva": 9,
+   "tipo": "ArrowFunction"
+  },
+  {
+   "arquivo": "src/app/core/auth/oidc-client.ts",
+   "pacote": "core/auth",
+   "funcao": "requestTokens",
+   "linha": 145,
+   "linhas": 27,
+   "cc": 8,
+   "cognitiva": 8,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/pages/audit-page.component.ts",
+   "pacote": "pages",
+   "funcao": "summary",
+   "linha": 108,
+   "linhas": 23,
+   "cc": 9,
+   "cognitiva": 8,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/core/auth/pkce.ts",
+   "pacote": "core/auth",
+   "funcao": "randomString",
+   "linha": 17,
+   "linhas": 15,
+   "cc": 5,
+   "cognitiva": 7,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/pages/chat-page.component.ts",
+   "pacote": "pages",
+   "funcao": "sendQuestion",
+   "linha": 143,
+   "linhas": 41,
+   "cc": 7,
+   "cognitiva": 7,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/documents/index-status.ts",
+   "pacote": "shared/documents",
+   "funcao": "indexNotices",
+   "linha": 26,
+   "linhas": 44,
+   "cc": 8,
+   "cognitiva": 7,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/shell/shell.component.ts",
+   "pacote": "shell",
+   "funcao": "createAssistant",
+   "linha": 170,
+   "linhas": 33,
+   "cc": 7,
+   "cognitiva": 7,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/core/auth/oidc-client.ts",
+   "pacote": "core/auth",
+   "funcao": "completeLogin",
+   "linha": 81,
+   "linhas": 22,
+   "cc": 7,
+   "cognitiva": 6,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/chat/chat-stream.ts",
+   "pacote": "shared/chat",
+   "funcao": "toEvent",
+   "linha": 73,
+   "linhas": 21,
+   "cc": 10,
+   "cognitiva": 6,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/documents/document-lifecycle.ts",
+   "pacote": "shared/documents",
+   "funcao": "describeApiError",
+   "linha": 103,
+   "linhas": 14,
+   "cc": 8,
+   "cognitiva": 6,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/store/nexus.effects.ts",
+   "pacote": "store",
+   "funcao": "<anonima>",
+   "linha": 242,
+   "linhas": 54,
+   "cc": 1,
+   "cognitiva": 6,
+   "tipo": "ArrowFunction"
+  },
+  {
+   "arquivo": "src/app/store/nexus.reducer.ts",
+   "pacote": "store",
+   "funcao": "<anonima>",
+   "linha": 337,
+   "linhas": 31,
+   "cc": 7,
+   "cognitiva": 6,
+   "tipo": "ArrowFunction"
+  }
+ ]
+}
