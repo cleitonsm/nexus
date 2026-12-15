@@ -131,7 +131,7 @@ indexadas antes da Fase 3 não têm o vetor esparso: até `POST /assistants/{id}
 - `JAEGER_UI_PORT` (`16686`), `PROMETHEUS_PORT` (`9090`), `GRAFANA_PORT` (`3000`),
   `GRAFANA_ADMIN_USER`/`GRAFANA_ADMIN_PASSWORD` (`admin`/`admin`, só desenvolvimento).
 - `SONARQUBE_PORT` (`9000`, só em `127.0.0.1`) e `SONAR_TOKEN` (sem valor no `.env.example`): perfil
-  `qualidade` (SPEC-020, ADR 0016). O token de análise é criado na interface do SonarQube e exportado
+  `qualidade` (SPEC-020, ADR 0016). O token, do tipo *User Token* (o de análise roda o scanner, mas não lê a API de medidas), é criado na interface do SonarQube e exportado
   no terminal antes de `scripts/metrics/sonar.sh`; o Compose também o lê do `.env`, se estiver lá.
 - `BACKUP_PATH` (`./backups`), `BACKUP_RETENTION_DAYS` (`7`) e `BACKUP_INTERVAL_SECONDS`
   (`86400`): pasta dos backups no computador, retenção e intervalo do serviço `backup` (D5/D9).

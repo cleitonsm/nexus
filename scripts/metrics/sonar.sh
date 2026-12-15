@@ -5,7 +5,9 @@
 #
 # Sobe o perfil "qualidade", espera o servidor, analisa backend e frontend, espera
 # o processamento e grava as medidas em <pasta>/sonar.json. O token e criado uma
-# vez na interface (http://127.0.0.1:9000 > My Account > Security) e nunca vai
+# vez na interface (http://127.0.0.1:9000 > My Account > Security), do tipo User
+# Token: o Global Analysis Token roda o scanner, mas nao le /api/ce nem
+# /api/measures (403). O token nunca vai
 # para o git; este script nao le o .env.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -28,6 +30,15 @@ esperar() {  # esperar <descricao> <segundos> <comando...>
     sleep 5
   done
 }
+token_le_api() {  # 0 se o token le a API do projeto; senao explica e sai
+  local code
+  code=$(curl -s -o /dev/null -w '%{http_code}' -u "${SONAR_TOKEN}:" "$API/ce/component?component=nexus")
+  case "$code" in
+    200) return 0 ;;
+    401|403) echo "ERRO: o token nao le a API do SonarQube (HTTP $code). Gere um User Token em My Account > Security; o Global Analysis Token so roda o scanner." >&2; exit 1 ;;
+    *) echo "ERRO: /api/ce/component respondeu HTTP $code." >&2; exit 1 ;;
+  esac
+}
 servidor_pronto() { curl -s "$API/system/status" | grep -q '"status":"UP"'; }
 fila_vazia() {
   local r
@@ -43,6 +54,7 @@ echo "2/4 Analisando backend e frontend..."
 docker compose --profile qualidade run --rm sonar-scanner
 
 echo "3/4 Esperando o processamento da analise..."
+token_le_api
 esperar "o processamento da analise" 300 fila_vazia
 if curl -s -u "${SONAR_TOKEN}:" "$API/ce/component?component=nexus" | grep -q '"status":"FAILED"'; then
   echo "ERRO: a analise falhou no servidor. Veja Administration > Projects > Background Tasks." >&2

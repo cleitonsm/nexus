@@ -67,7 +67,7 @@ if (-not $env:SONAR_TOKEN) {
     $msg = @(
         "SONAR_TOKEN nao definido: etapas 3 e 4 nao rodaram.",
         "1. Abra http://127.0.0.1:$port, entre com admin/admin e troque a senha.",
-        "2. My Account > Security > Generate Tokens (tipo Global Analysis Token).",
+        "2. My Account > Security > Generate Tokens, tipo User Token (o de analise nao le a API de medidas).",
         "3. No PowerShell: `$env:SONAR_TOKEN = '<token>' e rode este script de novo."
     )
     $msg | Out-File -Encoding utf8 (Join-Path $out "03-token-pendente.txt")
@@ -82,7 +82,8 @@ if (-not $env:SONAR_TOKEN) {
     Invoke-Step "4. Nenhum token versionado" "04-token-fora-do-git.log" {
         # Tokens do SonarQube comecam com squ_, sqa_ ou sqp_.
         $hits = git grep -n -I -E "sq[uap]_[0-9a-f]{20,}" -- . 2>$null
-        if ($hits) { "token encontrado em arquivo versionado:"; $hits; $global:LASTEXITCODE = 1 } else { "nenhum token em arquivo versionado" }
+        # git grep sai com 1 quando nao acha nada: o resultado vem de $hits, nao do codigo de saida.
+        if ($hits) { "token encontrado em arquivo versionado:"; $hits; $global:LASTEXITCODE = 1 } else { "nenhum token em arquivo versionado"; $global:LASTEXITCODE = 0 }
     }
 }
 
