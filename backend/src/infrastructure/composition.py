@@ -54,6 +54,7 @@ from src.infrastructure.embeddings import (
     SentenceTransformerEmbeddingGateway,
     SentenceTransformerTokenCounter,
 )
+from src.infrastructure.langgraph import LangGraphWorkflowEngine
 from src.infrastructure.llm import HttpChatCompletionsLLM
 from src.infrastructure.observability import (
     MetricsRegistry,
@@ -345,6 +346,12 @@ def usage_settings(model: str | None = None) -> UsageSettings:
 def build_metrics() -> MetricsRegistry:
     """Um registro por processo, exposto em ``/metrics``."""
     return MetricsRegistry()
+
+
+@lru_cache(maxsize=1)
+def build_workflow_engine() -> LangGraphWorkflowEngine:
+    """SPEC-021: orquestrador do chat e da inferencia, atras da porta do dominio."""
+    return LangGraphWorkflowEngine()
 
 
 @lru_cache(maxsize=1)
