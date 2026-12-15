@@ -138,3 +138,14 @@ Requisitos do MVP revisados por esta evolução:
 | RF-61 | O sistema deve permitir ao usuário avaliar cada resposta como útil ou não útil, com comentário opcional. |
 | RF-62 | O sistema deve executar a avaliação de qualidade na integração contínua e bloquear mudanças que causem regressão acima da tolerância configurada. |
 | RF-63 | O sistema deve oferecer rotina de backup do PostgreSQL e de snapshot do Qdrant, com procedimento de restauração documentado. |
+
+## Manutenibilidade contínua (SPEC-020)
+
+Os RF-64 a RF-124 estão nas próprias SPECs 008 a 019 (índice em `specs/README.md`).
+
+| ID     | Descrição |
+|--------|-----------|
+| RF-125 | A cada PR, o CI mede complexidade, MI, violações de camada, duplicação, cobertura de domínio e aplicação e a mutação dos módulos alterados, e publica a medição como artefato. |
+| RF-126 | O PR recebe um comentário, escrito pelo próprio job e sem IA, com a variação em relação ao último resultado da `main`. |
+| RF-127 | A cada release, um relatório de manutenibilidade versionado em `docs/qa/relatorios/manutenibilidade/`. |
+| RF-128 | O perfil `qualidade` do Compose sobe o SonarQube local e grava a dívida técnica (SQALE) e a duplicação no relatório da release. |

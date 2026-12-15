@@ -1,0 +1,13 @@
+{
+ "dominio_mais_aplicacao_pct": 96.0,
+ "por_camada": {
+  "api": 1.7,
+  "application": 96.5,
+  "cli": 7.2,
+  "domain": 94.8,
+  "infrastructure": 41.4
+ },
+ "testes_executados": 1138,
+ "falhas": 0,
+ "erros": 0
+}

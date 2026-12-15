@@ -27,7 +27,9 @@ CC_COMMENT, COG_COMMENT, CC_BLOCK = 10, 15, 20
 COVERAGE_MIN = 80.0  # RNF-30: domínio + aplicação
 COVERAGE_DROP_COMMENT = 1.0  # queda em pontos percentuais que vale comentar
 MI_LOW = 10.0  # faixa baixa do radon (escala 0-100)
-DUP_RISE_COMMENT = 0.5  # pontos percentuais de duplicação a mais que vale comentar
+DUP_RISE_COMMENT = 0.5
+MUTATION_DROP_COMMENT = 2.0  # pontos; queda maior entre releases vira comentário
+RELEASE_MUTATION = {"src/domain/": "mutacao-dominio.json", "src/application/": "mutacao-aplicacao.json"}  # pontos percentuais de duplicação a mais que vale comentar
 # Metas de mutação da SPEC-024 / skill developing-nexus-code; no CI só informam (D3).
 MUTATION_GOAL = {"src/domain/": 85.0, "src/application/": 80.0}
 MARKER = "<!-- nexus-maintainability -->"
@@ -133,6 +135,20 @@ def compare(base_dir: Path, new_dir: Path, *, strict: bool = False) -> Result:
         if goal is not None and score is not None and score < goal:
             r.comments.append(f"mutação abaixo da meta: `{arq}` {score}% (meta {goal:.0f}%); "
                               "veja os sobreviventes no artefato `mutacao.json`")
+    # Release: um arquivo por camada (skill measuring-nexus-maintainability, seção 4).
+    for prefix, nome in RELEASE_MUTATION.items():
+        score = _json(Path(new_dir) / nome).get("score")
+        if score is None:
+            continue
+        goal = MUTATION_GOAL[prefix]
+        before = _json(Path(base_dir) / nome).get("score")
+        r.mutation.append(f"`{prefix}`: {score}% (antes {before}%; meta {goal:.0f}%)" if before is not None
+                          else f"`{prefix}`: {score}% (meta {goal:.0f}%; sem medição anterior)")
+        if score < goal:
+            r.comments.append(f"mutação abaixo da meta: `{prefix}` {score}% (meta {goal:.0f}%); "
+                              f"sobreviventes em `{nome}`")
+        if before is not None and before - score > MUTATION_DROP_COMMENT:
+            r.comments.append(f"mutação caiu: `{prefix}` de {before}% para {score}%")
     if b["dup"] is not None and n["dup"] is not None and n["dup"] - b["dup"] > DUP_RISE_COMMENT:
         r.comments.append(f"duplicação do backend subiu de {b['dup']}% para {n['dup']}%")
     return r
@@ -145,7 +161,7 @@ def markdown(r: Result, base_name: str) -> str:
     if r.coverage is not None:
         out += [f"Cobertura de domínio + aplicação: **{r.coverage:.1f}%** (mínimo {COVERAGE_MIN:.0f}%).", ""]
     for title, items in (("Bloqueia o merge", r.blocking), ("Comentários", r.comments),
-                         ("Avisos", r.warnings), ("Mutação dos módulos alterados", r.mutation),
+                         ("Avisos", r.warnings), ("Mutação", r.mutation),
                          ("Melhoras", r.improvements),
                          ("Exceções conhecidas (presentes na linha de base)", r.known)):
         if items:

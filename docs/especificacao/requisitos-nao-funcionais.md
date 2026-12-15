@@ -125,3 +125,11 @@ Requisitos do MVP revisados por esta evolução:
 | RNF-34 | O formulário de login do Keycloak deve manter os ids `username`, `password` e `kc-login` (SPEC-011). |
 | RNF-35 | A tela de login deve ter contraste WCAG 2.1 AA (4,5:1 em texto; 3:1 em bordas de campo e foco) e foco visível pelo teclado (SPEC-011). |
 | RNF-36 | A tela de login deve funcionar de 360 px de largura até desktop, sem rolagem horizontal (SPEC-011). |
+
+## Manutenibilidade contínua (SPEC-020)
+
+Os RNF-37 a RNF-41 estão na SPEC-018.
+
+| ID     | Descrição |
+|--------|-----------|
+| RNF-42 | O job `maintainability` leva no máximo 10 minutos e usa só a biblioteca padrão do Python e o TypeScript do projeto. |

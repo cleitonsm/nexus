@@ -192,6 +192,31 @@ class MutationTest(CompareTestCase):
                 self.assertEqual(any(arquivo in item for item in result.comments), commented)
                 self.assertTrue(any(arquivo in item for item in result.mutation))
 
+    def test_release_compares_mutation_by_layer(self) -> None:
+        """CT-165: na release (mutacao-dominio.json e mutacao-aplicacao.json), o score de cada camada
+        aparece com o anterior; abaixo da meta só comenta; queda maior que 2 pontos também comenta."""
+        def write_layers(folder: Path, dominio: float, aplicacao: float) -> None:
+            for nome, score in (("mutacao-dominio.json", dominio), ("mutacao-aplicacao.json", aplicacao)):
+                (folder / nome).write_text(json.dumps({"score": score, "mutantes_possiveis": 100}), encoding="utf-8")
+        cases = (  # (base domínio, base aplicação, novo domínio, novo aplicação, comentários esperados)
+            (85.0, 80.0, 85.0, 80.0, 0),
+            (85.0, 80.0, 84.9, 80.0, 1),
+            (78.8, 72.5, 78.8, 72.5, 2),   # abaixo da meta, sem queda
+            (90.0, 85.0, 87.9, 85.0, 1),   # queda de 2,1 pontos
+            (90.0, 85.0, 88.0, 85.0, 0),   # queda de 2,0: tolerada
+        )
+        for i, (bd, ba, nd, na, expected) in enumerate(cases):
+            with self.subTest(base=(bd, ba), novo=(nd, na)):
+                base = write_measurement(self.root / f"base-{i}")
+                new = write_measurement(self.root / f"novo-{i}")
+                write_layers(base, bd, ba)
+                write_layers(new, nd, na)
+                result = compare.compare(base, new, strict=True)
+                self.assertFalse(result.blocked)
+                self.assertEqual(len([c for c in result.comments if "mutação" in c]), expected, result.comments)
+                self.assertTrue(any("src/domain/" in m and f"{nd}%" in m and f"{bd}%" in m for m in result.mutation))
+                self.assertTrue(any("src/application/" in m and f"{na}%" in m for m in result.mutation))
+
     def test_without_mutation_file_there_is_no_mutation_section(self) -> None:
         """CT-163 (D3): sem módulo alterado, não há seção de mutação."""
         result = self.run_compare({}, {})
