@@ -66,9 +66,9 @@ Cenário: função acima do limite só comenta
 - `scripts/metrics/collect.sh` ganha `--json-unico` (consolida em `metricas.json`) e `scripts/metrics/compare.py` (novo) compara dois `metricas.json` e sai com código ≠ 0 só nas regressões da D1.
 - O job roda depois do `backend`, com `actions/download-artifact` da linha de base; na `main`, grava a nova linha de base.
 - A cobertura usa `covmap.py` com o `langgraph` real instalado (no CI, o `requirements.txt` completo já está).
-- Mutação (D3): o job lista os arquivos de `backend/src/domain` e `backend/src/application` alterados no PR e roda `mutate.py --alvo` neles, com `timeout` de 10 min; o resultado entra no comentário, sem bloquear.
+- Mutação (D3): o job lista os arquivos de `backend/src/domain` e `backend/src/application` alterados no PR e roda `mutate.py --alvo` neles, com `timeout` de 5 min (dentro do teto da D3, para o job caber nos 10 min do RNF-42); o score por arquivo, contra as metas de 85% (domínio) e 80% (aplicação), entra no comentário, sem bloquear.
 - Comentário (D6): um passo com `actions/github-script` e o `GITHUB_TOKEN` (`pull-requests: write`) publica a tabela gerada pelo `compare.py --markdown`; a marca `<!-- nexus-maintainability -->` identifica o comentário, que é editado a cada push em vez de duplicado.
-- SonarQube (D2): serviços `sonarqube` (`sonarqube:26.11.0.134175-community`, porta `127.0.0.1:9000`) e `sonar-scanner` no perfil `qualidade`; `sonar-project.properties` na raiz; `scripts/metrics/sonar.sh` roda a análise e grava `sonar.json` na pasta do relatório. Token em `SONAR_TOKEN`, só no `.env`.
+- SonarQube (D2): serviços `sonarqube` (`sonarqube:26.11.0.134175-community`, porta `127.0.0.1:9000`, sem as verificações de inicialização do Elasticsearch embutido) e `sonar-scanner` (`sonarsource/sonar-scanner-cli:12.1.0.3225_8.0.1`) no perfil `qualidade`; `sonar-project.properties` na raiz; `scripts/metrics/sonar.sh` roda a análise e grava `sonar.json` na pasta do relatório. Token em `SONAR_TOKEN`, só no `.env`.
 
 ## Impacto arquitetural
 

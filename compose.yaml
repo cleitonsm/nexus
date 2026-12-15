@@ -247,6 +247,36 @@ services:
       qdrant:
         condition: service_healthy
 
+  # --- SPEC-020 D2 / ADR 0016: qualidade de codigo, desligada por padrao --
+  # Servidor:  docker compose --profile qualidade up -d sonarqube
+  # Analise:   SONAR_TOKEN=<token> scripts/metrics/sonar.sh <pasta-do-relatorio>
+  # Sem o perfil, nada disto sobe. Nunca roda no CI.
+  sonarqube:
+    image: sonarqube:26.11.0.134175-community
+    profiles: ["qualidade"]
+    environment:
+      # Instancia local de analise, nao de producao: dispensa o vm.max_map_count
+      # do Elasticsearch embutido no host do Docker.
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+    ports:
+      - "127.0.0.1:${SONARQUBE_PORT:-9000}:9000"
+    volumes:
+      - sonarqube_data:/opt/sonarqube/data
+      - sonarqube_extensions:/opt/sonarqube/extensions
+      - sonarqube_logs:/opt/sonarqube/logs
+
+  sonar-scanner:
+    image: sonarsource/sonar-scanner-cli:12.1.0.3225_8.0.1
+    profiles: ["qualidade"]
+    environment:
+      SONAR_HOST_URL: http://sonarqube:9000
+      SONAR_TOKEN: ${SONAR_TOKEN:-}
+    # Codigo so para leitura; o scanner trabalha em /tmp (sonar-project.properties).
+    volumes:
+      - ./:/usr/src:ro
+    depends_on:
+      - sonarqube
+
 volumes:
   postgres_data:
   qdrant_data:
@@ -254,3 +284,6 @@ volumes:
   documents_data:
   prometheus_data:
   grafana_data:
+  sonarqube_data:
+  sonarqube_extensions:
+  sonarqube_logs:

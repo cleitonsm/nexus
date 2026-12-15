@@ -11,11 +11,11 @@
 |---|---|---|
 | P0 Decisões | Entregue: D1 a D6 como recomendado (2026-12-15); ADR 0016 aceita | `verificar_spec.py --fase aprovada` OK |
 | P1 Comparação | Entregue em 2026-12-15: `scripts/metrics/compare.py` (regras da D1, saída 1 no bloqueio, `--markdown` com a marca do comentário, `--estrito` para o uso local); `covmap.py --resumo` grava `cobertura.json`; o script da skill `measuring-nexus-maintainability` passou a usar o `compare.py` (uma só implementação das regras) | CT-159 a CT-162: 10 testes em `test_metrics_compare.py`; suíte unitária 1130 OK |
-| P2 Job e comentário | Próximo | CT-163, CT-164 |
-| P3 Mutação no job | Pendente | CT-163 |
-| P4 Perfil `qualidade` | Pendente | CT-200 |
-| P5 Relatório da release | Pendente | CT-165 |
-| P6 Verificação | Pendente | — |
+| P2 Job e comentário | Implementado em 2026-12-15: job `maintainability` (PR e `main`), linha de base do artefato `metricas-main` com reserva no relatório versionado, comentário com a marca editado a cada push, bloqueio só pela D1 | CT-163 e CT-164 no PR (F7) |
+| P3 Mutação no job | Implementado em 2026-12-15: arquivos alterados de `domain`/`application`, 5 min, seção de mutação e comentário abaixo da meta (2 testes novos) | CT-163 no PR (F7) |
+| P4 Perfil `qualidade` | Implementado em 2026-12-15: `sonarqube` e `sonar-scanner` com versões fixas, `sonar-project.properties`, `sonar.sh`, `SONARQUBE_PORT`; `compose config` com o perfil no CI | CT-200 no computador do autor (F7) |
+| P5 Relatório da release | Implementado em 2026-12-15: seção 4 da skill `measuring-nexus-maintainability`, checklist de operação e README | CT-165 no computador do autor (F7) |
+| P6 Verificação | Em andamento | — |
 | P7 Validação | Pendente | todos |
 | P8 Documentação | Pendente | `verificar_spec.py --fase implementada` |
 | P9 PR e merge | Pendente | CI |

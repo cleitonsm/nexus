@@ -27,6 +27,8 @@ COVERAGE_MIN = 80.0  # RNF-30: domínio + aplicação
 COVERAGE_DROP_COMMENT = 1.0  # queda em pontos percentuais que vale comentar
 MI_LOW = 10.0  # faixa baixa do radon (escala 0-100)
 DUP_RISE_COMMENT = 0.5  # pontos percentuais de duplicação a mais que vale comentar
+# Metas de mutação da SPEC-024 / skill developing-nexus-code; no CI só informam (D3).
+MUTATION_GOAL = {"src/domain/": 85.0, "src/application/": 80.0}
 MARKER = "<!-- nexus-maintainability -->"
 
 
@@ -37,6 +39,7 @@ class Result:
     warnings: list[str] = field(default_factory=list)
     known: list[str] = field(default_factory=list)
     improvements: list[str] = field(default_factory=list)
+    mutation: list[str] = field(default_factory=list)
     coverage: float | None = None
 
     @property
@@ -121,6 +124,14 @@ def compare(base_dir: Path, new_dir: Path, *, strict: bool = False) -> Result:
     for arq, mi in sorted(n["mods"].items()):
         if mi < MI_LOW and b["mods"].get(arq, 100.0) >= MI_LOW:
             r.comments.append(f"módulo entrou na faixa baixa de MI: `{arq}` ({mi:.1f})")
+    for arq, info in sorted(_json(Path(new_dir) / "mutacao.json").get("por_arquivo", {}).items()):
+        goal = next((g for prefix, g in MUTATION_GOAL.items() if arq.startswith(prefix)), None)
+        score = info.get("score")
+        r.mutation.append(f"`{arq}`: {score}% de {info.get('mutantes', '?')} mutantes"
+                          + (f" (meta {goal:.0f}%)" if goal else ""))
+        if goal is not None and score is not None and score < goal:
+            r.comments.append(f"mutação abaixo da meta: `{arq}` {score}% (meta {goal:.0f}%); "
+                              "veja os sobreviventes no artefato `mutacao.json`")
     if b["dup"] is not None and n["dup"] is not None and n["dup"] - b["dup"] > DUP_RISE_COMMENT:
         r.comments.append(f"duplicação do backend subiu de {b['dup']}% para {n['dup']}%")
     return r
@@ -133,7 +144,8 @@ def markdown(r: Result, base_name: str) -> str:
     if r.coverage is not None:
         out += [f"Cobertura de domínio + aplicação: **{r.coverage:.1f}%** (mínimo {COVERAGE_MIN:.0f}%).", ""]
     for title, items in (("Bloqueia o merge", r.blocking), ("Comentários", r.comments),
-                         ("Avisos", r.warnings), ("Melhoras", r.improvements),
+                         ("Avisos", r.warnings), ("Mutação dos módulos alterados", r.mutation),
+                         ("Melhoras", r.improvements),
                          ("Exceções conhecidas (presentes na linha de base)", r.known)):
         if items:
             out += [f"### {title}", ""] + [f"- {i}" for i in items] + [""]

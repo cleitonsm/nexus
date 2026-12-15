@@ -148,6 +148,31 @@ class FunctionComplexityTest(CompareTestCase):
         self.assertEqual(result.comments, [])
 
 
+class MutationTest(CompareTestCase):
+    def write_mutation(self, folder: Path, per_file: dict) -> None:
+        data = {"por_arquivo": {f: {"mutantes": 20, "score": score} for f, score in per_file.items()}}
+        (folder / "mutacao.json").write_text(json.dumps(data), encoding="utf-8")
+
+    def test_mutation_below_goal_only_comments(self) -> None:
+        """CT-163 (D3): score abaixo da meta (85% domínio, 80% aplicação) comenta e nunca bloqueia."""
+        cases = (("src/domain/usage.py", 84.9, True), ("src/domain/usage.py", 85.0, False),
+                 ("src/application/services/usage.py", 79.9, True), ("src/application/services/usage.py", 80.0, False))
+        for arquivo, score, commented in cases:
+            with self.subTest(arquivo=arquivo, score=score):
+                base = write_measurement(self.root / "base")
+                new = write_measurement(self.root / f"novo-{score}")
+                self.write_mutation(new, {arquivo: score})
+                result = compare.compare(base, new, strict=True)
+                self.assertFalse(result.blocked)
+                self.assertEqual(any(arquivo in item for item in result.comments), commented)
+                self.assertTrue(any(arquivo in item for item in result.mutation))
+
+    def test_without_mutation_file_there_is_no_mutation_section(self) -> None:
+        """CT-163 (D3): sem módulo alterado, não há seção de mutação."""
+        result = self.run_compare({}, {})
+        self.assertEqual(result.mutation, [])
+
+
 class CommandLineTest(CompareTestCase):
     def test_exit_code_and_markdown(self) -> None:
         """CT-159 e CT-162: a linha de comando sai com 1 no bloqueio e grava o comentário em Markdown."""

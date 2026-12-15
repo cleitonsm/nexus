@@ -91,13 +91,13 @@ jobs:
       - name: Compose valido, com os perfis opcionais
         run: |
           docker compose config -q
-          docker compose --profile observabilidade --profile backup config -q
+          docker compose --profile observabilidade --profile backup --profile qualidade config -q
       - name: Scripts de backup (sintaxe POSIX) e de validacao (bash)
         run: |
           for script in scripts/backup.sh scripts/restore.sh scripts/backup-loop.sh scripts/backup-common.sh; do
             sh -n "$script"
           done
-          for script in scripts/validation/*.sh scripts/quality-gate.sh; do
+          for script in scripts/validation/*.sh scripts/quality-gate.sh scripts/metrics/*.sh; do
             bash -n "$script"
           done
 
@@ -131,3 +131,110 @@ jobs:
         run: |
           export PATH="/usr/lib/postgresql/16/bin:$PATH"
           bash scripts/validation/backup-scripts-check.sh
+
+  # SPEC-020: manutenibilidade a cada PR (comparada com o ultimo resultado da main,
+  # D4) e na main (vira a linha de base). Bloqueia so as regressoes objetivas (D1);
+  # o resto vira comentario no PR, escrito pelo proprio job, sem IA (D6).
+  maintainability:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: write
+    env:
+      DATABASE_URL: postgresql+psycopg://nexus:nexus@localhost:5432/nexus
+      HF_HUB_OFFLINE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # churn, hotspots e o diff do PR precisam do historico
+      - name: Pasta da medicao
+        run: echo "OUT=$RUNNER_TEMP/metricas" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: OCR local e dependencias (como no job backend)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-por tesseract-ocr-eng
+          python -m pip install --upgrade pip
+          pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r backend/requirements.txt
+          (cd frontend && npm ci)
+      - name: Medicao estatica e de processo
+        run: scripts/metrics/collect.sh "$OUT/novo" || echo "::warning::medicao incompleta; o comentario mostra o que faltou"
+      - name: Cobertura de linhas por camada
+        working-directory: backend
+        run: python ../scripts/metrics/covmap.py "$RUNNER_TEMP/covmap.json" --resumo "$OUT/novo/cobertura.json"
+      - name: Mutacao dos modulos alterados (D3, informativa, ate 5 min)
+        if: github.event_name == 'pull_request'
+        working-directory: backend
+        run: |
+          alvos=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" -- src/domain src/application \
+            | grep '\.py$' | grep -v '__init__\.py$' | sed 's|^backend/||' | paste -sd, - || true)
+          if [ -z "$alvos" ]; then echo "Nenhum modulo de domain/application alterado."; exit 0; fi
+          echo "Alvos: $alvos"
+          timeout 300 python ../scripts/metrics/mutate.py "$RUNNER_TEMP/covmap.json" "$OUT/novo/mutacao.json" --alvo "$alvos" \
+            || echo "::warning::mutacao nao terminou em 5 min; resultado parcial omitido"
+      - name: Linha de base (ultimo resultado da main, D4)
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --branch main --event push \
+            --status success --limit 1 --json databaseId --jq '.[0].databaseId' || true)
+          if [ -n "$run_id" ] && gh run download "$run_id" --repo "$GITHUB_REPOSITORY" -n metricas-main -D "$OUT/base"; then
+            echo "Linha de base: run $run_id da main"
+          else
+            ultimo=$(ls -d docs/qa/relatorios/manutenibilidade/*/ | sort | tail -1)
+            cp -r "$ultimo" "$OUT/base"
+            echo "::warning::sem resultado da main; linha de base = relatorio versionado $ultimo"
+          fi
+      - name: Comparacao (D1)
+        id: compare
+        if: github.event_name == 'pull_request'
+        run: |
+          set +e
+          python scripts/metrics/compare.py "$OUT/base" "$OUT/novo" --markdown "$OUT/comentario.md"
+          echo "codigo=$?" >> "$GITHUB_OUTPUT"
+      - name: Comentario no PR (D6, sem IA)
+        if: github.event_name == 'pull_request' && always() && steps.compare.outcome == 'success'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = `${process.env.OUT}/comentario.md`;
+            if (!fs.existsSync(path)) { core.warning('comparacao sem comentario'); return; }
+            const body = fs.readFileSync(path, 'utf8');
+            const marker = '<!-- nexus-maintainability -->';
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const mine = comments.find(c => c.body && c.body.includes(marker));
+            if (mine) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
+      - name: Artefato da medicao
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.event_name == 'pull_request' && format('metricas-pr-{0}', github.event.number) || 'metricas-main' }}
+          path: ${{ env.OUT }}/novo
+          retention-days: 90
+      - name: Bloqueio pelas regras da D1
+        if: github.event_name == 'pull_request'
+        run: |
+          if [ "${{ steps.compare.outputs.codigo }}" = "1" ]; then
+            echo "::error::regressao de manutenibilidade (veja o comentario do PR)"; exit 1
+          fi

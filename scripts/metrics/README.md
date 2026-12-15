@@ -11,8 +11,10 @@ Resultados em `docs/qa/relatorios/manutenibilidade/<data>-<commit>/`. O passo a 
 | `py_dup.py` | duplicação do backend (≥ 50 tokens e ≥ 5 linhas, padrão do jscpd) | idem |
 | `ts_static.cjs` | CC e cognitiva por função, Martin (I) por pasta, regras do frontend e duplicação | idem |
 | `process.py` | PRs, camadas tocadas por SPEC, churn, hotspots e acoplamento temporal (git) | idem; ~2 min na pasta do Windows |
-| `covmap.py` | cobertura de linhas por módulo de teste (`sys.monitoring`) | Python 3.12+ |
-| `mutate.py` | mutation testing de uma camada, com seleção de testes pela cobertura | Python 3.12+ |
+| `compare.py` | compara uma medição com a linha de base pelas regras da SPEC-020 (D1): saída 1 no bloqueio; `--markdown` gera o comentário do PR; `--estrito` para o uso local | Python 3.10+ |
+| `covmap.py` | cobertura de linhas por módulo de teste (`sys.monitoring`); `--resumo` grava `cobertura.json` por camada | Python 3.12+ |
+| `mutate.py` | mutation testing de uma camada ou de arquivos (`--alvo a,b`), com seleção de testes pela cobertura | Python 3.12+ |
+| `sonar.sh` | dívida técnica (SQALE) e duplicação pelo SonarQube local do perfil `qualidade` (ADR 0016); grava `sonar.json` | bash + Docker, com `SONAR_TOKEN` exportado |
 | `dinamico.ps1` | cobertura de ramos (coverage.py) e cobertura do frontend (Vitest) no Docker | PowerShell no computador do autor |
 | `stub_langgraph/` | substituto mínimo do `langgraph.graph`, **só** para `covmap.py` e `mutate.py` num ambiente sem o pacote | nunca no `PYTHONPATH` da aplicação |
 
