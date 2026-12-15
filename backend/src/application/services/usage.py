@@ -139,3 +139,22 @@ class UsageGovernance:
             {**labels, "currency": pricing.currency},
         )
         return record
+
+
+# TESTE DESCARTAVEL da SPEC-020 (PR de validacao do bloqueio; nao mesclar).
+import sqlalchemy  # noqa: E402,F401
+
+
+def _validacao_spec020(a, b, c, d, e, f):
+    if a and b or c:
+        if d:
+            for x in range(3):
+                if x and e:
+                    while f:
+                        if a or b:
+                            return 1
+                        elif c and d:
+                            return 2
+                        else:
+                            return 3
+    return 0
