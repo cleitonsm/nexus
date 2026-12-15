@@ -1,7 +1,7 @@
 """Mutation testing de uma camada do backend (padrao: src/domain), so com a biblioteca padrao.
 
 Uso (de dentro de backend/):
-  python3 mutate.py <covmap.json> <saida.json> [--alvo src/domain] [--amostra N]
+  python3 mutate.py <covmap.json> <saida.json> [--alvo src/domain|arquivo.py[,outro.py]] [--amostra N]
                     [--semente S] [--workers W]
 
 Operadores (os classicos do mutmut/PIT, aplicados um por mutante):
@@ -193,8 +193,18 @@ def main():
     workers = int(args[args.index("--workers") + 1]) if "--workers" in args else 2
 
     alvo = args[args.index("--alvo") + 1] if "--alvo" in args else "src/domain"
-    targets = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / alvo).rglob("*.py")
-                     if p.name != "__init__.py" and "__pycache__" not in p.parts)
+    alvos = [a for a in alvo.split(",") if a]
+    targets = []
+    for a in alvos:  # pasta ou arquivo; varios separados por virgula
+        base = ROOT / a
+        if base.is_file():
+            targets.append(base.relative_to(ROOT).as_posix())
+        elif base.is_dir():
+            targets += [p.relative_to(ROOT).as_posix() for p in base.rglob("*.py")
+                        if p.name != "__init__.py" and "__pycache__" not in p.parts]
+        else:
+            raise SystemExit(f"--alvo {a} nao existe a partir de {ROOT} (rode de dentro de backend/)")
+    targets = sorted(set(targets))
     mutants = []
     trees = {}
     for f in targets:

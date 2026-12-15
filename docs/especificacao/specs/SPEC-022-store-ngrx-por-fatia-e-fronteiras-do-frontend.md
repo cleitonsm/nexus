@@ -30,6 +30,8 @@ Dividir a fatia `nexus.*` por assunto, sem mudar nenhuma tela, e zerar as viola�
 | D2 | `nexus-api.service.ts` | dividir por assunto, como as fatias; manter um só | **Dividir**, para a mudança de uma fatia tocar um serviço só | |
 | D3 | Onde ficam os tipos e funções hoje em `shared/assistants` e `shared/chat` usados pelo `core` | mover para `shared/models`; mover para `core` | **`shared/models`**, a exceção que a regra já permite | |
 
+**Custo × benefício das recomendações**: D1 (a) cinco fatias por assunto, entregues uma por PR, reduzem o conflito entre branches; (b) uma por tela duplicaria estado entre telas que usam os mesmos dados. D2: dividir o serviço soma arquivos, mas faz a mudança de uma fatia tocar um serviço só. D3: mover os tipos para `shared/models` custa poucas linhas e usa a exceção que a regra já prevê.
+
 ## Requisitos
 
 - RNF-45: nenhuma fatia do NgRx passa de 400 linhas por arquivo; `core` não importa `shared` exceto `shared/models`; nenhuma função do frontend passa de complexidade ciclomática 10 ou cognitiva 15.
@@ -55,9 +57,15 @@ Cenário: telas preservadas
 - Os seletores usados pelos componentes continuam exportados com o mesmo nome por um `store/index.ts`, para a troca não tocar nos componentes de uma vez.
 - `save` da tela de credenciais vira funções puras em `shared/llm/llm-config.ts`.
 
+## Impacto arquitetural
+
+Nenhum no backend. Atualiza `docs/arquitetura/frontend-angular-ngrx.md` e o C4 do frontend com as fatias novas; nenhuma ADR.
+
 ## Checklist transversal
 
 Papéis: a matriz administrador / curador / usuário × assistente comum / de sistema dos seletores de visibilidade continua igual (CT-181). Mensagens e textos não mudam.
+
+- Segurança: as telas continuam protegidas pelo `roleGuard` e o token segue só no fluxo de autenticação; nenhum segredo no frontend; `npm audit --omit=dev` sem vulnerabilidade alta nova (CT-182).
 
 ## Estratégia de testes
 

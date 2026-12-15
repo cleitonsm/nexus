@@ -1,7 +1,7 @@
 # SPEC-019 — Continuação da SPEC-012: norma fora da base, redação substituída e ADCT
 
 **ID**: SPEC-20261211-019
-**Status**: **Aprovada** em 2026-12-11 por Cleiton Medeiros — D1 a D3 escolhidas pelo autor
+**Status**: **Implementada e validada** em 2026-12-11 — validada no Docker ([relatório](../../qa/relatorios/2026-12-11-spec-019/LEIAME.md)); bases de leis reindexadas em 2026-12-13 (PR #30). Histórico: **Aprovada** em 2026-12-11 por Cleiton Medeiros — D1 a D3 escolhidas pelo autor
 (as opções recomendadas para as pendências D11 a D13 da SPEC-012). **Implementada** em
 2026-12-11 — validada no Docker ([relatório](../../qa/relatorios/2026-12-11-spec-019/LEIAME.md)):
 CT-153 a CT-156 no container, CT-158 sem regressão de recuperação, CT-157 aprovado com a

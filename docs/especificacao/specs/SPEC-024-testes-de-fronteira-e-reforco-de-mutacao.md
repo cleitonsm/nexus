@@ -30,6 +30,8 @@ Matar os mutantes sobreviventes que representam comportamento real e registrar o
 | D1 | Meta | domínio ≥ 85% e aplicação ≥ 80%; domínio ≥ 90% e aplicação ≥ 85% | **85% e 80%**: perto do teto prático, dado que parte dos mutantes de constante é equivalente | |
 | D2 | Mutantes equivalentes | lista com justificativa em `docs/qa/relatorios/<data>-spec-024/equivalentes.md`; ignorar | **Lista com justificativa**, revisada pelo autor | |
 
+**Custo × benefício das recomendações**: D1 85% e 80% é alcançável com cerca de 5 h; 90% e 85% exigiria matar mutantes equivalentes ou de pouco valor, com custo alto. D2: a lista de equivalentes custa uma revisão curta do autor e evita testes artificiais.
+
 ## Requisitos
 
 - RNF-47: mutation score ≥ 85% em `src/domain` e ≥ 80% em `src/application`, medido com `scripts/metrics/mutate.py`, sem contar os equivalentes listados (D2); todo limite ou constante de regra tem teste no valor exato, um abaixo e um acima.
@@ -54,9 +56,15 @@ Cenário: fronteiras cobertas
 - Um arquivo de teste por arquivo de produção do item 3, ou casos novos no teste existente; `subTest` para as fronteiras.
 - Ordem: do arquivo com mais sobreviventes para o com menos (`document_summary.py` 53, `usage.py` 31, `entities.py` 31, `summarize_document.py` 24, `chat_with_assistant.py` 29).
 
+## Impacto arquitetural
+
+Nenhum: só testes.
+
 ## Checklist transversal
 
 Auditoria: `audit.py` e `audit_and_session.py` ganham testes do resumo legível dos eventos (a causa da correção da SPEC-017).
+
+- Segurança: testes de fronteira de limites de uso e de tamanho reforçam a proteção contra abuso; nenhum código de produção muda.
 
 ## Estratégia de testes
 

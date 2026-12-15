@@ -14,7 +14,13 @@ const path = require("path");
 
 const root = path.resolve(process.argv[2]);
 const out = path.resolve(process.argv[3]);
-const ts = require(path.join(root, "node_modules", "typescript"));
+let ts;
+try {
+  ts = require(path.join(root, "node_modules", "typescript"));
+} catch (e) {
+  console.error(`TypeScript nao encontrado em ${path.join(root, "node_modules")}. Rode "npm ci" em ${root} e meça de novo.`);
+  process.exit(3);
+}
 fs.mkdirSync(out, { recursive: true });
 
 function walk(dir, acc = []) {

@@ -30,6 +30,8 @@ Tirar o LangGraph da camada de aplicação sem mudar nenhum comportamento observ
 | D3 | Meta da decomposição | WMC ≤ 50 e MI ≥ 20 em `chat_with_assistant.py`; só tirar o LangGraph | **WMC ≤ 50 e MI ≥ 20**, movendo cada nó para um serviço | |
 | D4 | ADR | ADR 0016 nova; emenda na ADR 0002 | **Emenda na ADR 0002** (a regra de camadas não muda; ganha a porta) | |
 
+**Custo × benefício das recomendações**: D1 (a) é uma porta pequena, que cobre os quatro grafos com o menor código novo; (b) dá contratos mais explícitos, ao custo de uma porta e um adaptador por fluxo. D2: o dublê sequencial mantém os testes unitários rápidos e sem dependência; o adaptador real fica coberto pelo CT-167. D3: a meta de WMC e MI soma cerca de 2 a 3 h à SPEC, mas é o que tira o chat da lista de hotspots. D4: a emenda evita um documento novo para uma regra que não muda.
+
 ## Requisitos
 
 - RNF-43: `src/application` não importa `langgraph`; o orquestrador do chat e da inferência é usado só pela porta da D1, e a troca do orquestrador muda apenas `infrastructure` e `composition.py` (fecha a ressalva do RNF-11).
@@ -64,11 +66,13 @@ Cenário: streaming preservado
 
 ## Impacto arquitetural
 
-Emenda na ADR 0002 (D4). A skill `desenvolvedor-nexus` deixa de descrever a exceção do `langgraph`.
+Emenda na ADR 0002 (D4). A skill `developing-nexus-code` e o `architecture-guard` deixam de listar a exceção do `langgraph`.
 
 ## Checklist transversal
 
 Observabilidade: os spans `chat.<nó>` continuam iguais (CT-171). Auditoria, papéis, mensagens e variáveis de ambiente não mudam.
+
+- Segurança: filtros por `user_groups`, `active` e `PersonalScope`, a `AccessPolicy` e a detecção de prompt injection (`domain/prompt_injection.py`) continuam nos mesmos pontos do fluxo (CT-169 e CT-170).
 
 ## Estratégia de testes
 

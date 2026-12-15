@@ -86,6 +86,8 @@ jobs:
           grep -q '"loginTheme": "nexus"' infra/keycloak/nexus-realm.json
           grep -qx 'parent=keycloak.v2' infra/keycloak/themes/nexus/login/theme.properties
           test -f infra/keycloak/themes/nexus/login/resources/css/nexus.css
+      - name: Skills do Claude Code validas e espelhadas no Cursor
+        run: python3 scripts/validation/check_skills.py
       - name: Compose valido, com os perfis opcionais
         run: |
           docker compose config -q

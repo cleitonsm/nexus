@@ -21,7 +21,7 @@ estão em dois lugares:
 
 ## Causas do retrabalho e prática adotada
 
-| Entrega corrigida | Causa | Prática adotada (skill `desenvolvedor-nexus`, `/spec-to-code`, modelo de PR) |
+| Entrega corrigida | Causa | Prática adotada (skills `conducting-nexus-specs` e `developing-nexus-code`, modelo de PR) |
 |---|---|---|
 | SPEC-001 a 009 | concorrência nos modelos locais só apareceu na campanha de desempenho | recurso compartilhado tem teste com threads concorrentes antes do merge |
 | SPEC-012 | o extrator não conhecia "§ 4º-A" nem "Art. 29 -A." | catálogo de variantes de entrada na SPEC e um `subTest` por variante |
@@ -32,17 +32,17 @@ estão em dois lugares:
 
 ## O que já foi ajustado (PR deste plano)
 
-- `.claude/skills/desenvolvedor-nexus/SKILL.md` (e a cópia em `.cursor/`, que estava desatualizada
-  desde a SPEC-013): seções "Qualidade e manutenibilidade" (limites de complexidade, hotspots,
-  camadas, duplicação, testes de fronteira, mutação, cobertura), "Prevenção de retrabalho" e
-  "Definição de pronto"; a descrição do LangGraph deixa de tratá-lo como padrão.
-- `.claude/skills/spec-to-code/SKILL.md`: passo de conferência da SPEC contra o retrabalho
-  conhecido, testes de fronteira, métricas e mutação na verificação e validação completa antes do
-  merge.
-- `.claude/agents/architecture-guard.md`: regras 9 (métricas) e 10 (testes de fronteira).
-- `.github/pull_request_template.md` (novo): definição de pronto e checklist transversal.
-- `CLAUDE.md`: comando de métricas e a regra do merge com a definição de pronto.
-- `scripts/metrics/` e o relatório de 2026-12-15 versionados como linha de base.
+As skills do projeto foram reorganizadas pelo guia de boas práticas de Agent Skills (nomes no gerúndio e consistentes, descrição em terceira pessoa com o que faz e quando usar, `SKILL.md` curto com referências a um nível, checklists copiáveis, ciclos verificar → corrigir → repetir, scripts utilitários e cenários de avaliação):
+
+| Skill | Antes | Papel |
+|---|---|---|
+| `conducting-nexus-specs` | `spec-to-code` | dona do processo, do pedido à release (fases F0 a F10, com portões), com modelos de SPEC, plano e relatório, a definição de pronto e os scripts `proximos_ids.py` e `verificar_spec.py` |
+| `developing-nexus-code` | `desenvolvedor-nexus` | regras de implementação e limites de qualidade; a arquitetura em `reference/arquitetura.md` |
+| `measuring-nexus-maintainability` | nova | comandos de medição e mutação e `comparar_com_linha_de_base.py` (sai com 1 na regressão) |
+| `creating-nexus-migrations` | `new-migration` | migrações Alembic |
+| `generating-nexus-integration-tests` | `prompts-testes-integracao` | prompts de testes de integração |
+
+Também: `.cursor/skills/` passa a espelhar `.claude/skills/` (o CI confere); `architecture-guard` com regras de métricas e de testes de fronteira; `.github/pull_request_template.md` novo; `CLAUDE.md` com o processo e a regra do merge; `scripts/metrics/` e o relatório de 2026-12-15 versionados como linha de base. O verificador de SPEC achou o status desatualizado da SPEC-019 (corrigido). O processo também foi conferido contra as 18 áreas do SWEBOK 4.0 (`conducting-nexus-specs/reference/swebok.md`): entraram o item Segurança no checklist transversal, o custo × benefício nas decisões, a checagem de qualidade dos requisitos, o modelo de ADR, a classificação da manutenção na entrada e o checklist de operação da release.
 
 ## Etapas
 
