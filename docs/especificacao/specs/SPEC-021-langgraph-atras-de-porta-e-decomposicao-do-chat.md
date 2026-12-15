@@ -1,7 +1,7 @@
 # SPEC-021 — LangGraph atrás de uma porta e decomposição do chat
 
 **ID**: SPEC-20261215-021
-**Status**: **Rascunho** — aguarda as decisões D1 a D4 do autor.
+**Status**: **Aprovada** em 2026-12-15 por Cleiton Medeiros — D1 a D4 escolhidas pelo autor (as recomendações).
 **Origem**: ressalva do RNF-11 na validação final (rc8/rc9), risco R23, issue #60 (Ciclo 2) e medição de manutenibilidade de 2026-12-15 ([resumo](../../qa/relatorios/manutenibilidade/2026-12-15-7af9e11/resumo.md)); [plano de melhoria](../../plano-de-melhoria-manutenibilidade.md), etapa 4.
 **Elaborado com apoio de IA generativa, pendente de revisão do autor**
 
@@ -25,10 +25,10 @@ Tirar o LangGraph da camada de aplicação sem mudar nenhum comportamento observ
 
 | # | Questão | Opções | Recomendação | Escolha |
 |---|---|---|---|---|
-| D1 | Forma da porta | (a) `WorkflowEngine` genérico (nós, arestas, arestas condicionais, `invoke`), espelhando o uso atual; (b) uma porta por fluxo (`ChatFlow`, `InferenceFlow`) | **(a)**: o uso atual é só `add_node`, `add_edge`, `add_conditional_edges`, `set_entry_point`, `compile` e `invoke`; um contrato pequeno cobre os três grafos do chat e o da inferência | |
-| D2 | Onde fica a implementação de teste | dublê em `tests/unit/chat_doubles.py` que executa o grafo em sequência; usar o LangGraph real nos unitários | **Dublê sequencial nos unitários** e o adaptador real nos testes de integração | |
-| D3 | Meta da decomposição | WMC ≤ 50 e MI ≥ 20 em `chat_with_assistant.py`; só tirar o LangGraph | **WMC ≤ 50 e MI ≥ 20**, movendo cada nó para um serviço | |
-| D4 | ADR | ADR 0016 nova; emenda na ADR 0002 | **Emenda na ADR 0002** (a regra de camadas não muda; ganha a porta) | |
+| D1 | Forma da porta | (a) `WorkflowEngine` genérico (nós, arestas, arestas condicionais, `invoke`), espelhando o uso atual; (b) uma porta por fluxo (`ChatFlow`, `InferenceFlow`) | **(a)**: o uso atual é só `add_node`, `add_edge`, `add_conditional_edges`, `set_entry_point`, `compile` e `invoke`; um contrato pequeno cobre os três grafos do chat e o da inferência | (a) `WorkflowEngine` genérico (2026-12-15) |
+| D2 | Onde fica a implementação de teste | dublê em `tests/unit/chat_doubles.py` que executa o grafo em sequência; usar o LangGraph real nos unitários | **Dublê sequencial nos unitários** e o adaptador real nos testes de integração | Dublê sequencial nos unitários; adaptador real na integração (2026-12-15) |
+| D3 | Meta da decomposição | WMC ≤ 50 e MI ≥ 20 em `chat_with_assistant.py`; só tirar o LangGraph | **WMC ≤ 50 e MI ≥ 20**, movendo cada nó para um serviço | WMC ≤ 50 e MI ≥ 20 (2026-12-15) |
+| D4 | ADR | ADR 0017 nova; emenda na ADR 0002 | **Emenda na ADR 0002** (a regra de camadas não muda; ganha a porta) | Emenda na ADR 0002 (2026-12-15) |
 
 **Custo × benefício das recomendações**: D1 (a) é uma porta pequena, que cobre os quatro grafos com o menor código novo; (b) dá contratos mais explícitos, ao custo de uma porta e um adaptador por fluxo. D2: o dublê sequencial mantém os testes unitários rápidos e sem dependência; o adaptador real fica coberto pelo CT-167. D3: a meta de WMC e MI soma cerca de 2 a 3 h à SPEC, mas é o que tira o chat da lista de hotspots. D4: a emenda evita um documento novo para uma regra que não muda.
 
@@ -96,4 +96,4 @@ Observabilidade: os spans `chat.<nó>` continuam iguais (CT-171). Auditoria, pap
 
 ## Estimativa
 
-10 CTs → 0,36 × 10 × 1,75 ≈ 6,3 h; com a mudança de arquitetura, porte **G** (7 a 10 h).
+10 CTs → 0,36 × 10 × 1,75 ≈ 6,3 h; porte **M** pela regra (7 a 10 CTs, sem migração). A meta da D3, se escolhida, tende a levar ao teto da faixa (cerca de 7 h), porque move os 12 nós para serviços.
