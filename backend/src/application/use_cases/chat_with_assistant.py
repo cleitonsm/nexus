@@ -7,8 +7,6 @@ import time
 from typing import TypedDict
 from uuid import uuid4
 
-from langgraph.graph import END, StateGraph  # type: ignore[import-untyped]
-
 from src.application.dto import ChatStreamEvent, ChatTurnResult, MessageDTO
 from src.application.services import (
     DEFAULT_ANSWER_INSTRUCTION,
@@ -26,6 +24,7 @@ from src.application.services import (
     trim_history,
 )
 from src.domain import (
+    END,
     Assistant,
     AssistantId,
     AssistantRepository,
@@ -50,6 +49,8 @@ from src.domain import (
     TokenUsage,
     Tracer,
     UsageLimitExceededError,
+    WorkflowEngine,
+    WorkflowGraph,
     detect_prompt_injection,
 )
 
@@ -154,6 +155,7 @@ class ChatWithAssistantUseCase:
         metrics: MetricsRecorder | None = None,
         runtime_resolver: AssistantRuntimeResolver | None = None,
         summarizer: SummarizerChat | None = None,
+        workflow_engine: WorkflowEngine,
     ) -> None:
         self._access = access_control
         self._summarizer = summarizer
@@ -173,6 +175,8 @@ class ChatWithAssistantUseCase:
         self._token_counter = token_counter
         self._ranked_so_far: list[SearchResult] = []
         self._usage_so_far = TokenUsage()
+        # SPEC-021: os grafos sao montados pela porta do dominio (RNF-43).
+        self._workflow = workflow_engine
         self._graph = self._build_graph()
         self._prepare_graph = self._build_prepare_graph()
         self._finalize_graph = self._build_finalize_graph()
@@ -596,7 +600,7 @@ class ChatWithAssistantUseCase:
 
     def _build_graph(self):
         """Grafo completo, da pergunta a gravacao (rota sem streaming)."""
-        graph = StateGraph(ChatState)
+        graph = self._workflow.new_graph(ChatState)
         self._add_preparation(graph)
         self._add_node(graph, "generate_answer", self._generate_answer)
         self._add_finalization(graph)
@@ -615,7 +619,7 @@ class ChatWithAssistantUseCase:
 
     def _build_prepare_graph(self):
         """Streaming, parte 1: ate o contexto montado, ou o fallback decidido."""
-        graph = StateGraph(ChatState)
+        graph = self._workflow.new_graph(ChatState)
         self._add_preparation(graph)
         graph.set_entry_point("load_conversation_history")
         graph.add_conditional_edges(
@@ -628,7 +632,7 @@ class ChatWithAssistantUseCase:
 
     def _build_finalize_graph(self):
         """Streaming, parte 2: validacao das citacoes, fallback e gravacao."""
-        graph = StateGraph(ChatState)
+        graph = self._workflow.new_graph(ChatState)
         self._add_finalization(graph)
         graph.add_node("finalize_answer", _unchanged)
         graph.set_entry_point("finalize_answer")
@@ -642,7 +646,7 @@ class ChatWithAssistantUseCase:
         )
         return graph.compile()
 
-    def _add_preparation(self, graph) -> None:
+    def _add_preparation(self, graph: WorkflowGraph) -> None:
         for name, node in (
             ("load_conversation_history", self._load_conversation_history),
             ("persist_user_message", self._persist_user_message),
@@ -661,7 +665,7 @@ class ChatWithAssistantUseCase:
         graph.add_edge("structural_context", "rerank_context")
         graph.add_edge("rerank_context", "evaluate_context")
 
-    def _add_finalization(self, graph) -> None:
+    def _add_finalization(self, graph: WorkflowGraph) -> None:
         for name, node in (
             ("validate_citations", self._validate_citations),
             ("fallback_answer", self._fallback_answer),
@@ -679,7 +683,7 @@ class ChatWithAssistantUseCase:
         graph.add_edge("fallback_answer", "persist_assistant_message")
         graph.add_edge("persist_assistant_message", END)
 
-    def _add_node(self, graph, name: str, node: ChatNode) -> None:
+    def _add_node(self, graph: WorkflowGraph, name: str, node: ChatNode) -> None:
         """RF-56: cada no do grafo vira um trecho do rastreamento."""
         tracer = self._tracer
 

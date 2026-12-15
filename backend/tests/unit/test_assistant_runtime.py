@@ -24,6 +24,7 @@ from test_chat_flow import (
     InMemoryConversationRepository,
 )
 
+from workflow_doubles import SequentialWorkflowEngine
 from src.application.services import (
     GroundedAnswerGenerator,
     LLMSource,
@@ -236,6 +237,7 @@ class _ChatRuntimeBase(unittest.TestCase):
             )
 
         use_case = ChatWithAssistantUseCase(
+            workflow_engine=SequentialWorkflowEngine(),
             assistant_repository=Assistants(),
             conversation_repository=InMemoryConversationRepository(),
             context_retriever=build_retriever(store, settings=RetrievalSettings(min_score=0.99)),
@@ -350,6 +352,7 @@ class ChatRuntimeEdgeCasesTestCase(_ChatRuntimeBase):
             )
 
         return ChatWithAssistantUseCase(
+            workflow_engine=SequentialWorkflowEngine(),
             assistant_repository=Assistants(),
             conversation_repository=InMemoryConversationRepository(),
             context_retriever=build_retriever(store),

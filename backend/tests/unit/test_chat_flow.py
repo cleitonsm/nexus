@@ -14,6 +14,7 @@ from chat_doubles import (
     build_retriever,
     hit,
 )
+from workflow_doubles import SequentialWorkflowEngine
 from src.application.services import (
     CITATION_INSTRUCTION,
     REWRITE_INSTRUCTION,
@@ -112,6 +113,7 @@ class Scenario:
         self.access = AccessFixture()
         self.access.link_assistant(ASSISTANT, GROUP)
         self.use_case = ChatWithAssistantUseCase(
+            workflow_engine=SequentialWorkflowEngine(),
             assistant_repository=InMemoryAssistantRepository(initial_prompt),
             conversation_repository=self.conversations,
             context_retriever=build_retriever(
@@ -456,6 +458,7 @@ class RewriteFailureTestCase(unittest.TestCase):
         scenario = Scenario(results=results)
         scenario.llm = FailingRewriteLLM(error)
         scenario.use_case = ChatWithAssistantUseCase(
+            workflow_engine=SequentialWorkflowEngine(),
             assistant_repository=InMemoryAssistantRepository(),
             conversation_repository=scenario.conversations,
             context_retriever=build_retriever(scenario.vector_store),

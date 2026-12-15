@@ -23,6 +23,7 @@ from ingestion_doubles import (
     current_documents,
     find_current_by_hash,
 )
+from workflow_doubles import SequentialWorkflowEngine
 from src.application.services import (
     AuditTrail,
     DocumentIndexer,
@@ -833,6 +834,7 @@ class ChatAccessTestCase(AccessTestCase):
         )
         self.llm = ScriptedLLM("Resposta [1].")
         self.use_case = ChatWithAssistantUseCase(
+            workflow_engine=SequentialWorkflowEngine(),
             assistant_repository=self.assistants,
             conversation_repository=self.conversations,
             context_retriever=build_retriever(self.store),
@@ -900,6 +902,7 @@ class ChatAccessTestCase(AccessTestCase):
     def test_question_without_context_is_audited_as_fallback(self) -> None:
         self.store = ScriptedVectorStore([[]])
         self.use_case = ChatWithAssistantUseCase(
+            workflow_engine=SequentialWorkflowEngine(),
             assistant_repository=self.assistants,
             conversation_repository=self.conversations,
             context_retriever=build_retriever(self.store),
@@ -915,6 +918,7 @@ class ChatAccessTestCase(AccessTestCase):
 
     def test_failed_question_is_audited_with_the_retrieved_documents(self) -> None:
         self.use_case = ChatWithAssistantUseCase(
+            workflow_engine=SequentialWorkflowEngine(),
             assistant_repository=self.assistants,
             conversation_repository=self.conversations,
             context_retriever=build_retriever(self.store),

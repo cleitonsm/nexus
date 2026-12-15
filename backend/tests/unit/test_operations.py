@@ -18,6 +18,7 @@ from operations_doubles import (
 )
 from test_chat_flow import ASSISTANT, CONVERSATION, FALLBACK, OWNER, Scenario
 
+from workflow_doubles import SequentialWorkflowEngine
 from src.application.services import (
     GroundedAnswerGenerator,
     UsageGovernance,
@@ -206,6 +207,7 @@ class ChatScenario(Scenario):
         self.tracer = RecordingTracer()
         self.metrics = RecordingMetrics()
         self.use_case = ChatWithAssistantUseCase(
+            workflow_engine=SequentialWorkflowEngine(),
             assistant_repository=self.use_case._assistant_repository,
             conversation_repository=self.conversations,
             context_retriever=self.use_case._retriever,
