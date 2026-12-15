@@ -193,10 +193,11 @@ jobs:
           run_id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --branch main --event push \
             --status success --limit 1 --json databaseId --jq '.[0].databaseId' || true)
           if [ -n "$run_id" ] && gh run download "$run_id" --repo "$GITHUB_REPOSITORY" -n metricas-main -D "$OUT/base"; then
-            echo "Linha de base: run $run_id da main"
+            echo "ROTULO_BASE=último resultado da main (run $run_id)" >> "$GITHUB_ENV"
           else
             ultimo=$(ls -d docs/qa/relatorios/manutenibilidade/*/ | sort | tail -1)
             cp -r "$ultimo" "$OUT/base"
+            echo "ROTULO_BASE=relatório versionado $(basename "$ultimo") (a main ainda não tem resultado deste job)" >> "$GITHUB_ENV"
             echo "::warning::sem resultado da main; linha de base = relatorio versionado $ultimo"
           fi
       - name: Comparacao (D1)
@@ -204,7 +205,7 @@ jobs:
         if: github.event_name == 'pull_request'
         run: |
           set +e
-          python scripts/metrics/compare.py "$OUT/base" "$OUT/novo" --markdown "$OUT/comentario.md"
+          python scripts/metrics/compare.py "$OUT/base" "$OUT/novo" --markdown "$OUT/comentario.md" --rotulo-base "$ROTULO_BASE"
           echo "codigo=$?" >> "$GITHUB_OUTPUT"
       - name: Comentario no PR (D6, sem IA)
         if: github.event_name == 'pull_request' && always() && steps.compare.outcome == 'success'

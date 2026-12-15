@@ -105,8 +105,6 @@ def compare(d: Path, new_dir: Path, r: Path) -> int:
     sys.modules[spec.name] = cmp
     spec.loader.exec_module(cmp)
     res = cmp.compare(d, new_dir, strict=True)
-    if not (new_dir / "processo.json").exists():
-        res.warnings.append("processo e hotspots não foram medidos (processo.json ausente)")
     if res.coverage is None:
         res.warnings = [w for w in res.warnings if "cobertura" not in w]  # cobertura é passo à parte (seção 3)
     print(f"Linha de base: {d.name}  |  medição nova: {new_dir}")

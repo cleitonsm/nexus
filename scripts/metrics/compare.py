@@ -1,6 +1,7 @@
 """Compara uma medição de manutenibilidade com a linha de base (SPEC-020).
 
-Uso: python3 scripts/metrics/compare.py <pasta-linha-de-base> <pasta-nova> [--markdown arquivo] [--estrito]
+Uso: python3 scripts/metrics/compare.py <pasta-linha-de-base> <pasta-nova> [--markdown arquivo]
+       [--rotulo-base "texto"] [--estrito]
 
 As pastas são as que scripts/metrics/collect.sh grava; a cobertura vem de
 `cobertura.json` (covmap.py --resumo). Regras da D1 da SPEC-020:
@@ -91,9 +92,9 @@ def _worst(old, new):
 def compare(base_dir: Path, new_dir: Path, *, strict: bool = False) -> Result:
     b, n = load(base_dir), load(new_dir)
     r = Result(coverage=n["coverage"])
-    for part in ("backend", "frontend"):
+    for part, what in (("backend", "backend"), ("frontend", "frontend"), ("processo", "processo (churn e hotspots)")):
         if not n["parts"][part]:
-            r.warnings.append(f"{part} não foi medido nesta execução: a comparação dessa parte não vale")
+            r.warnings.append(f"{what} não foi medido nesta execução: a comparação dessa parte não vale")
     for o, d in sorted(n["viol"] - b["viol"]):
         r.blocking.append(f"violação de camada nova: `{o}` → `{d}`")
     for o, d in sorted(n["viol"] & b["viol"]):
@@ -157,10 +158,14 @@ def markdown(r: Result, base_name: str) -> str:
 def main(argv: list[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
     strict = "--estrito" in args
-    md_path = None
+    md_path, label = None, None
     if "--markdown" in args:
         i = args.index("--markdown")
         md_path = Path(args[i + 1])
+        del args[i:i + 2]
+    if "--rotulo-base" in args:  # origem real da linha de base (run da main ou relatório)
+        i = args.index("--rotulo-base")
+        label = args[i + 1]
         del args[i:i + 2]
     args = [a for a in args if a != "--estrito"]
     if len(args) != 2:
@@ -172,7 +177,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{folder} não é uma pasta de medição (falta backend-estatico.json). Gere com scripts/metrics/collect.sh.")
             return 2
     r = compare(base, new, strict=strict)
-    text = markdown(r, base.name)
+    text = markdown(r, label or base.name)
     if md_path:
         md_path.write_text(text, encoding="utf-8")
     print(text)

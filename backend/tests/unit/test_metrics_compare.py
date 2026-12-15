@@ -148,6 +148,31 @@ class FunctionComplexityTest(CompareTestCase):
         self.assertEqual(result.comments, [])
 
 
+class ReportTest(CompareTestCase):
+    def test_missing_process_measurement_is_a_warning(self) -> None:
+        """CT-163 (achado do PR #74): processo não medido aparece como aviso no comentário."""
+        result = self.run_compare({}, {})
+        self.assertTrue(any("processo" in item for item in result.warnings))
+
+    def test_process_measured_has_no_warning(self) -> None:
+        """CT-163: com processo.json na medição nova, não há aviso de processo."""
+        base = write_measurement(self.root / "base")
+        new = write_measurement(self.root / "novo")
+        (new / "processo.json").write_text("{}", encoding="utf-8")
+        result = compare.compare(base, new)
+        self.assertFalse(any("processo" in item for item in result.warnings))
+
+    def test_baseline_label_in_markdown(self) -> None:
+        """CT-164 (achado do PR #74): o comentário mostra a origem real da linha de base."""
+        base = write_measurement(self.root / "base")
+        new = write_measurement(self.root / "novo")
+        md = self.root / "c.md"
+        with redirect_stdout(io.StringIO()):
+            compare.main([str(base), str(new), "--markdown", str(md),
+                          "--rotulo-base", "relatório versionado 2026-12-15-7af9e11"])
+        self.assertIn("relatório versionado 2026-12-15-7af9e11", md.read_text(encoding="utf-8"))
+
+
 class MutationTest(CompareTestCase):
     def write_mutation(self, folder: Path, per_file: dict) -> None:
         data = {"por_arquivo": {f: {"mutantes": 20, "score": score} for f, score in per_file.items()}}
