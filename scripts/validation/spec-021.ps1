@@ -16,9 +16,12 @@
 #   powershell -ExecutionPolicy Bypass -File scripts\validation\spec-021.ps1
 #   ... -Skip build,unit,langgraph,eval,e2e     pula etapas
 #   ... -Tag "-rodada2"                         grava em outra pasta
+#   ... -Datasets nexus-docs                    avalia so os conjuntos indicados
 param(
     [string[]]$Skip = @(),
-    [string]$Tag = ""
+    [string]$Tag = "",
+    # Conjuntos da avaliacao (CT-174); uma segunda rodada pode repetir so um.
+    [string[]]$Datasets = @("nexus-docs", "nexus-docs-ampliado", "normativo-ficticio")
 )
 $ErrorActionPreference = "Continue"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
@@ -54,6 +57,18 @@ $branch = (git rev-parse --abbrev-ref HEAD) 2>$null
 "commit: $commit`nbranch: $branch`ndata: $(Get-Date -Format s)`n" | Out-File -Encoding utf8 (Join-Path $out "00-ambiente.txt")
 docker compose ps *>&1 | Out-File -Append -Encoding utf8 (Join-Path $out "00-ambiente.txt")
 
+# A porta do backend precisa estar livre, senao o container novo nao sobe
+# e o resto da validacao roda contra o que estiver escutando ali.
+$port = if ($env:BACKEND_PORT) { $env:BACKEND_PORT } else { "8000" }
+$busy = Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue |
+    Where-Object { (Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue).ProcessName -notmatch "docker|com.docker|wslrelay|vpnkit" }
+if ($busy) {
+    $owner = Get-Process -Id $busy[0].OwningProcess -ErrorAction SilentlyContinue
+    "porta $port ocupada por $($owner.ProcessName) (PID $($busy[0].OwningProcess)); feche esse processo e rode de novo" |
+        Tee-Object -FilePath (Join-Path $out "00-porta-ocupada.txt") | Out-Host
+    exit 1
+}
+
 if ($Skip -notcontains "build") {
     Invoke-Step "Reconstrucao de backend e worker" "00-build.log" {
         docker compose up -d --build --wait backend worker
@@ -73,7 +88,7 @@ if ($Skip -notcontains "langgraph") {
 }
 
 if ($Skip -notcontains "eval") {
-    foreach ($dataset in @("nexus-docs", "nexus-docs-ampliado", "normativo-ficticio")) {
+    foreach ($dataset in $Datasets) {
         Invoke-Step "CT-174 avaliacao $dataset" "03-avaliacao-$dataset.log" {
             powershell -NoProfile -ExecutionPolicy Bypass -File scripts\eval.ps1 $dataset
         }
