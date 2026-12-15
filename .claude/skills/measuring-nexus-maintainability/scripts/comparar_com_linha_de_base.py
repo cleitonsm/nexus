@@ -14,6 +14,7 @@ Linha de base = a pasta mais recente em docs/qa/relatorios/manutenibilidade/ (no
 from __future__ import annotations
 
 import csv
+import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -93,36 +94,30 @@ def show_baseline(d: Path, b, arquivos):
     return 0
 
 
-def compare(d: Path, b, new_dir: Path):
+def compare(d: Path, new_dir: Path, r: Path) -> int:
+    """Compara pela implementação única do CI (scripts/metrics/compare.py), no modo
+    estrito da definição de pronto: função nova ou alterada acima de 10 (ciclomática)
+    ou 15 (cognitiva) também conta como regressão."""
     if not (new_dir / "backend-estatico.json").exists():
         sys.exit(f"{new_dir} não tem backend-estatico.json. Gere com: scripts/metrics/collect.sh {new_dir}")
-    n = load(new_dir)
-    reg, warn = [], []
-    for name, what in (("frontend-estatico.json", "frontend"), ("backend-duplicacao.json", "duplicação"),
-                       ("processo.json", "processo e hotspots")):
-        if not (new_dir / name).exists():
-            warn.append(f"{what} não foi medido ({name} ausente): a comparação dessa parte não vale")
-    for o, dst in sorted(n["viol"] - b["viol"]):
-        reg.append(f"violação de camada nova: {o} -> {dst}")
-    for k, v in sorted(n["funcs"].items()):
-        old = b["funcs"].get(k)
-        if above(v) and (old is None or not above(old)):
-            reg.append(f"função passou dos limites: {k[0]}::{k[1]} (ciclomática {v[0]}, cognitiva {v[1]})")
-        elif above(v) and old and (v[0] > old[0] or v[1] > old[1]):
-            reg.append(f"função acima dos limites cresceu: {k[0]}::{k[1]} ({old[0]}/{old[1]} -> {v[0]}/{v[1]})")
-    for m, mi in n["mods"].items():
-        if mi < MI_MIN and b["mods"].get(m, 100) >= MI_MIN:
-            warn.append(f"módulo entrou na faixa baixa de MI: {m} ({mi})")
-    d0, d1 = b["dup"].get("duplicacao_pct", 0), n["dup"].get("duplicacao_pct", 0)
-    if d1 > d0 + 0.5:
-        warn.append(f"duplicação do backend subiu: {d0}% -> {d1}%")
+    spec = importlib.util.spec_from_file_location("metrics_compare", r / "scripts" / "metrics" / "compare.py")
+    cmp = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = cmp
+    spec.loader.exec_module(cmp)
+    res = cmp.compare(d, new_dir, strict=True)
+    if not (new_dir / "processo.json").exists():
+        res.warnings.append("processo e hotspots não foram medidos (processo.json ausente)")
+    if res.coverage is None:
+        res.warnings = [w for w in res.warnings if "cobertura" not in w]  # cobertura é passo à parte (seção 3)
     print(f"Linha de base: {d.name}  |  medição nova: {new_dir}")
-    for w in warn:
+    for w in res.warnings:
         print(f"AVISO: {w}")
-    for r in reg:
-        print(f"REGRESSÃO: {r}")
-    if reg:
-        print(f"{len(reg)} regressão(ões). Extraia funções ou mova a dependência para trás de uma porta, meça de novo e repita.")
+    for c in res.comments:
+        print(f"COMENTÁRIO: {c}")
+    for b in res.blocking:
+        print(f"REGRESSÃO: {b}")
+    if res.blocked:
+        print(f"{len(res.blocking)} regressão(ões). Extraia funções ou mova a dependência para trás de uma porta, meça de novo e repita.")
         return 1
     print("Sem regressão em relação à linha de base.")
     return 0
@@ -136,7 +131,7 @@ def main() -> int:
     if "--arquivos" in args:
         return show_baseline(d, b, args[args.index("--arquivos") + 1].split(","))
     if args:
-        return compare(d, b, Path(args[0]))
+        return compare(d, Path(args[0]), r)
     return show_baseline(d, b, [])
 
 

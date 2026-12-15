@@ -11,6 +11,7 @@ from __future__ import annotations
 import csv
 import importlib.util
 import io
+import sys
 import json
 import tempfile
 import unittest
@@ -28,6 +29,7 @@ def _load_compare():
                 raise ImportError(f"{cand} não existe")
             spec = importlib.util.spec_from_file_location("metrics_compare", cand)
             module = importlib.util.module_from_spec(spec)
+            sys.modules[spec.name] = module  # dataclass precisa do módulo registrado
             spec.loader.exec_module(module)
             return module
     # Só o container sem o volume de scripts/ chega aqui (mesmo padrão de test_perf_tools).
@@ -116,11 +118,12 @@ class FunctionComplexityTest(CompareTestCase):
 
     def test_new_function_cyclomatic_boundaries(self) -> None:
         """CT-162: função nova com ciclomática > 20 bloqueia; de 11 a 20 só comenta; até 10, nada."""
-        cases = ((21, True, True), (20, False, True), (11, False, True), (10, False, False))
+        cases = ((21, True, False), (20, False, True), (11, False, True), (10, False, False))
         for cc, blocked, commented in cases:
             with self.subTest(cc=cc):
                 result = self.run_compare({}, {"functions": [(self.MOD, "nova", cc, 1)]})
                 self.assertEqual(result.blocked, blocked)
+                self.assertEqual(any("nova" in item for item in result.blocking), blocked)
                 self.assertEqual(any("nova" in item for item in result.comments), commented)
 
     def test_cognitive_boundary_only_comments(self) -> None:
