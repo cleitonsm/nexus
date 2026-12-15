@@ -399,6 +399,8 @@ class ChatRuntimeEdgeCasesTestCase(_ChatRuntimeBase):
         self.ask(use_case, top_k=10)
         self.assertEqual(use_case._top_n(10), 3)
         self.assertEqual(use_case._top_n(2), 2)
+        self.assertEqual(use_case._top_n(None), 3)  # sem teto, vale o do assistente
+        self.assertEqual(use_case._top_n(0), 1)  # nunca menos de um trecho
 
     def test_questions_in_sequence_do_not_share_configuration(self) -> None:
         current = {

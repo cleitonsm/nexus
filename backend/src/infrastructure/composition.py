@@ -32,6 +32,7 @@ from src.domain import (
     LLMProvider,
     SparseEncodingParameters,
     UsageLimits,
+    WorkflowEngine,
 )
 from src.infrastructure.auth import (
     KeycloakGroupDirectory,
@@ -54,7 +55,6 @@ from src.infrastructure.embeddings import (
     SentenceTransformerEmbeddingGateway,
     SentenceTransformerTokenCounter,
 )
-from src.infrastructure.langgraph import LangGraphWorkflowEngine
 from src.infrastructure.llm import HttpChatCompletionsLLM
 from src.infrastructure.observability import (
     MetricsRegistry,
@@ -349,8 +349,14 @@ def build_metrics() -> MetricsRegistry:
 
 
 @lru_cache(maxsize=1)
-def build_workflow_engine() -> LangGraphWorkflowEngine:
-    """SPEC-021: orquestrador do chat e da inferencia, atras da porta do dominio."""
+def build_workflow_engine() -> WorkflowEngine:
+    """SPEC-021: orquestrador do chat e da inferencia, atras da porta do dominio.
+
+    Import local: quem so le configuracao de ``composition`` (testes unitarios,
+    D2) nao passa a depender do ``langgraph``.
+    """
+    from src.infrastructure.langgraph import LangGraphWorkflowEngine
+
     return LangGraphWorkflowEngine()
 
 

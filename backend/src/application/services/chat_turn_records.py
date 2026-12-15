@@ -25,6 +25,7 @@ from .access_control import AccessControl
 from .chat_state import ChatState, ChatTurn
 from .usage import UsageGovernance
 
+# Mesmo logger do caso de uso: os eventos chat.* nao mudam de origem (SPEC-021).
 logger = logging.getLogger("src.application.use_cases.chat_with_assistant")
 
 

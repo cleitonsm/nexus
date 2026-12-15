@@ -17,6 +17,7 @@ from .chat_turn_records import ChatTurnRecorder
 from .document_summary import tailored_summary
 from .summarizer_chat import SummarizerChat, SummarizerPlan
 
+# Mesmo logger do caso de uso: os eventos chat.* nao mudam de origem (SPEC-021).
 logger = logging.getLogger("src.application.use_cases.chat_with_assistant")
 
 
@@ -51,7 +52,7 @@ class SummarizerTurn:
 
     def finish(self, state: ChatState, *, mode: str) -> ChatTurnResult:
         plan = state["summarizer_plan"]
-        assert plan is not None
+        assert plan is not None and self._summarizer is not None
         state = self._retrieval.persist_user_message(state)
         try:
             answer, citations, usage = self._direct_answer(plan, state["question"])

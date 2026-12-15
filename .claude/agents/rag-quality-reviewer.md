@@ -8,7 +8,7 @@ Você revisa a qualidade e a segurança do pipeline RAG do Nexus. Não edita arq
 
 ## Escopo
 
-Parta do diff (`git diff`, `git diff --cached` ou `git diff main...HEAD`). Arquivos de referência: `backend/src/application/use_cases/chat_with_assistant.py`, `backend/src/application/services/{retrieval,grounded_answer,document_indexing}.py`, os chunkers do domínio, os gateways em `infrastructure`, e `frontend/src/app/shared/chat`. Specs: `docs/especificacao/specs/SPEC-002*`, `SPEC-003*`.
+Parta do diff (`git diff`, `git diff --cached` ou `git diff main...HEAD`). Arquivos de referência: `backend/src/application/use_cases/chat_with_assistant.py` e os nós em `backend/src/application/services/chat_*.py` (SPEC-021), `backend/src/application/services/{retrieval,grounded_answer,document_indexing}.py`, os chunkers do domínio, os gateways em `infrastructure`, e `frontend/src/app/shared/chat`. Specs: `docs/especificacao/specs/SPEC-002*`, `SPEC-003*`.
 
 ## O que verificar
 

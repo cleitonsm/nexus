@@ -60,6 +60,18 @@ class InferAssistantTest(unittest.TestCase):
         self.assertIn('"id": "b2"', call["prompt"])
         self.assertIn("Seja breve", call["prompt"])
         self.assertEqual((call["context_chunks"], call["conversation_history"]), ([], []))
+        self.assertIn("Jur\\u00eddico", call["prompt"])  # catálogo em ASCII escapado
+
+    def test_input_and_output_are_immutable(self) -> None:
+        import dataclasses
+
+        from src.application.use_cases.infer_assistant import InferAssistantOutput
+
+        data = InferAssistantInput(question="q", assistants=[])
+        with self.assertRaises(dataclasses.FrozenInstanceError):
+            data.question = "x"  # type: ignore[misc]
+        with self.assertRaises(dataclasses.FrozenInstanceError):
+            InferAssistantOutput(assistant_id=None).assistant_id = "a1"  # type: ignore[misc]
 
     def test_empty_question_is_rejected(self) -> None:
         for question in ("", "   "):

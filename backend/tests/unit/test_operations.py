@@ -443,9 +443,12 @@ class ChatStreamTestCase(unittest.TestCase):
         list(scenario.stream("Quanto duram as ferias?"))
         (record,) = scenario.records.records
         self.assertEqual(record.usage, TokenUsage(300, 40))
-        self.assertIn(
-            "nexus_chat_time_to_first_token_seconds",
-            [name for name, _ in scenario.metrics.observations],
+        # Uma observacao so, no primeiro pedaco (a resposta chega em varios).
+        self.assertEqual(
+            [name for name, _ in scenario.metrics.observations].count(
+                "nexus_chat_time_to_first_token_seconds"
+            ),
+            1,
         )
 
     def test_answer_without_valid_citation_is_replaced_by_the_fallback(self) -> None:

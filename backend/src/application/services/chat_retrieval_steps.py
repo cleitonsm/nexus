@@ -21,6 +21,7 @@ from src.domain import (
 from .chat_state import ChatState, ChatTurn
 from .grounded_answer import trim_history
 
+# Mesmo logger do caso de uso: os eventos chat.* nao mudam de origem (SPEC-021).
 logger = logging.getLogger("src.application.use_cases.chat_with_assistant")
 
 

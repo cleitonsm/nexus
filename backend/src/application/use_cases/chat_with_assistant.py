@@ -80,15 +80,18 @@ class ChatWithAssistantUseCase:
     SPEC-013: com ``runtime_resolver``, cada pergunta usa a credencial, o modelo
     e os parametros de recuperacao do assistente (RN-40, RN-41); sem ele, os
     gateways e parametros injetados (testes e chamadas antigas). A configuracao
-    da pergunta fica na instancia: use uma instancia por pergunta (as rotas ja
-    fazem isso) e consuma um ``start_stream`` antes de iniciar outro.
+    da pergunta fica na instancia (no ``ChatTurn``, lido pelos nos): use uma
+    instancia por pergunta (as rotas ja fazem isso) e consuma um ``start_stream``
+    antes de iniciar outro.
+
+    SPEC-021: os nos sao servicos de ``application/services/chat_*.py`` e os
+    grafos sao montados pela porta ``WorkflowEngine`` do dominio.
 
     SPEC-004: a conversa precisa ser de quem pergunta (RN-24), o assistente
     precisa estar ao alcance dos seus grupos (RF-42) e a busca so devolve
     documentos que esses grupos podem ler (RF-43). Cada pergunta fica na
     auditoria com os documentos recuperados, sem texto algum (RF-45).
     """
-
 
     def __init__(
         self,

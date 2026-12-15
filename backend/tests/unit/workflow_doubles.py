@@ -57,6 +57,14 @@ class _SequentialGraph:
     def compile(self) -> _CompiledSequence:
         if self._entry is None or self._entry not in self._nodes:
             raise ValueError("grafo sem ponto de entrada válido")
+        # Mais estrito que preciso: ambiguidade que o LangGraph resolveria em paralelo.
+        both = set(self._edges) & set(self._branches)
+        if both:
+            raise ValueError(f"nó com aresta simples e condicional: {sorted(both)}")
+        unknown = {t for t in self._edges.values() if t != END and t not in self._nodes}
+        unknown |= {t for _, m in self._branches.values() for t in m.values() if t != END and t not in self._nodes}
+        if unknown:
+            raise ValueError(f"aresta para nó inexistente: {sorted(unknown)}")
         return _CompiledSequence(self._entry, dict(self._nodes), dict(self._edges), dict(self._branches))
 
 

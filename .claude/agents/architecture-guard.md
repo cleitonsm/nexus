@@ -13,7 +13,7 @@ Comece pelo diff (`git diff` e `git diff --cached`; se vazio, `git diff main...H
 ## Regras a verificar
 
 1. **Fronteira do domínio (ADR 0002).** `src/domain` não importa `fastapi`, `sqlalchemy`, `qdrant_client`, `langgraph`, `sentence_transformers`, `psycopg`, `httpx` nem SDK de LLM. Entidades são `dataclass(frozen=True, slots=True)`; invariantes levantam `DomainValidationError`; portas são `Protocol`.
-2. **Direção das dependências.** `api` → `application` → `domain`. `application` não importa `infrastructure` nem `api`. A composição fica só em `infrastructure/composition.py`.
+2. **Direção das dependências.** `api` → `application` → `domain`. `application` não importa `infrastructure`, `api` nem `langgraph` (o grafo é montado pela porta `WorkflowEngine`; SPEC-021, sem exceção). A composição fica só em `infrastructure/composition.py`.
 3. **Rotas finas.** Rota só traduz HTTP: valida schema Pydantic, chama o caso de uso, converte DTO. Regra de negócio na rota é problema. Todo router usa `get_current_user`, exceto `/health` e `/metrics`.
 4. **Acesso (ADR 0008).** Todo caso de uso chamado por rota recebe `AuthenticatedUser` e consulta a `AccessPolicy`. Conversas são privadas, inclusive para administradores. Ações administrativas geram registro na trilha de auditoria append-only.
 5. **Qdrant (ADR 0003/0006).** Toda busca exige `user_groups` e filtra `active ≠ false`; consultas usam o alias `assistant_{id}`, nunca o nome versionado da collection.

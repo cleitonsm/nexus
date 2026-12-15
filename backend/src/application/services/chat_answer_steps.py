@@ -26,6 +26,7 @@ from .chat_state import ChatState, ChatTurn
 from .grounded_answer import fit_context, fit_structural_context
 from .retrieval import StructuralContext
 
+# Mesmo logger do caso de uso: os eventos chat.* nao mudam de origem (SPEC-021).
 logger = logging.getLogger("src.application.use_cases.chat_with_assistant")
 
 
