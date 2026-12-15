@@ -24,7 +24,7 @@ Copie e marque:
 2. **Arquivo** `NNNN_<sufixo>.py`, no padrão das anteriores:
    - docstring em português com o motivo, a SPEC de origem, `Revision ID: NNNN_<sufixo>` e `Revises: <anterior>`;
    - `from __future__ import annotations`, `import sqlalchemy as sa`, `from alembic import op`;
-   - `revision`, `down_revision`, `branch_labels = None`, `depends_on = None`;
+   - `revision = "NNNN_<sufixo>"`, `down_revision = "<id completo da anterior>"`, `branch_labels = None`, `depends_on = None`;
    - `upgrade()` e `downgrade()` completos e simétricos. Coluna nova `NOT NULL` em tabela com dados precisa de `server_default`.
 3. **Sincronizar** `backend/src/infrastructure/database/models.py` e os repositórios ou mapeamentos afetados.
 4. **Conferir** que a entidade ou o DTO existe e que a SPEC descreve a mudança.

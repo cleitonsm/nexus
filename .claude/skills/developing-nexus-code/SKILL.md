@@ -9,10 +9,11 @@ Implementação é a fase F5 do processo; a skill `conducting-nexus-specs` cuida
 
 ## Regras que não se negociam
 
+- **RAG fiel à base:** cada assistente representa uma área e responde só com trechos da própria base, filtrados pelos grupos do usuário. Sem evidência suficiente (nota mínima do reranker), a resposta é o fallback explícito de limite de conhecimento, **sem chamar o LLM**.
 - **Camadas (ADR 0002):** `api` → `application` → `domain`; `infrastructure` implementa as portas do domínio e a composição fica em `infrastructure/composition.py`. `domain` não importa FastAPI, SQLAlchemy, Qdrant, LangGraph, sentence-transformers, httpx nem SDK de LLM. `application` não importa `infrastructure` nem `api`. A única exceção registrada é o `langgraph` em `chat_with_assistant.py` e `infer_assistant.py` (RNF-11); não crie outra.
 - **Acesso (ADR 0008):** todo caso de uso chamado por rota recebe o `AuthenticatedUser` e consulta a `AccessPolicy`; conversas são privadas, inclusive para administradores; ação administrativa ou de curadoria gera evento de auditoria.
-- **Qdrant (ADR 0003/0006):** toda busca passa `user_groups` e filtra `active ≠ false` pelo alias `assistant_{id}`; na collection do resumidor, também `PersonalScope` (ADR 0014), falhando fechado sem ele. Todo trecho gravado leva `assistant_id`, `document_id`, `chunk_index`, seção, página, modelo, `allowed_groups` e `active`.
-- **Segredos:** nunca leia nem grave `.env`, chave, token ou documento real. Chave de LLM só como ciphertext, decifrada em memória na chamada; nunca volta em resposta, log, auditoria, `repr` ou erro 422. Logs e spans sem texto integral de documento.
+- **Qdrant (ADR 0003/0006):** toda busca passa `user_groups` e filtra `active ≠ false` pelo alias `assistant_{id}`; na collection do resumidor, também `PersonalScope` (ADR 0014), falhando fechado sem ele. Todo trecho gravado leva `assistant_id`, `document_id`, `chunk_index`, `source_name`, `content_hash`, seção, página, modelo, `allowed_groups` e `active`.
+- **Segredos:** nunca leia nem grave `.env`, chave, token ou documento real; dados de exemplo são fictícios. Chave de LLM (SPEC-013) só como ciphertext, decifrada em memória na chamada; endpoint, UI, log, auditoria, `repr` e erro 422 nunca a devolvem (só `key_configured`); trocar o destino (URL) de uma credencial exige chave nova. Logs e spans sem texto integral de documento.
 - **Esquema (ADR 0011):** mudança de esquema só por migração nova (`creating-nexus-migrations`); migração existente nunca é editada.
 - **Sem dependência nova** sem decisão registrada numa SPEC ou ADR.
 
@@ -21,8 +22,8 @@ Implementação é a fase F5 do processo; a skill `conducting-nexus-specs` cuida
 1. Leia a SPEC, o plano e os CTs do pacote. Os testes do pacote já devem existir e falhar (fase F4).
 2. Regra de negócio no domínio ou no caso de uso; a rota só traduz HTTP (schema Pydantic → caso de uso → DTO; erro como `{detail, code}` de `api/error_codes.py`).
 3. Caso de uso: `Input` em dataclass frozen, método `execute`, retorno em DTO. Domínio: `dataclass(frozen=True, slots=True)`, `Protocol` para portas e `DomainValidationError` para invariantes.
-4. Reutilize as portas e os dublês existentes (`chat_doubles.py`, `access_doubles.py`, `ingestion_doubles.py`, `operations_doubles.py`); adaptador novo implementa o `Protocol` existente.
-5. Frontend: componente só apresenta e despacha action; HTTP no serviço e nos effects; funcionalidade nova ganha fatia NgRx própria (padrão de `llm-config.*` e `summarizer.*`).
+4. Reutilize as portas existentes (`AssistantRepository`, `DocumentRepository`, `ConversationRepository`, `EmbeddingGateway`, `VectorStoreGateway`, `LLMGateway`, `IngestionJobQueue`, `AuditLogRepository`, `Tracer`) e os dublês (`chat_doubles.py`, `access_doubles.py`, `ingestion_doubles.py`, `operations_doubles.py`); adaptador novo implementa o `Protocol` existente.
+5. Frontend: componente só apresenta e despacha action; HTTP fica em `core/services/nexus-api.service.ts` (ou no serviço da fatia) e nos effects; funcionalidade nova ganha fatia NgRx própria (padrão de `llm-config.*` e `summarizer.*`).
 6. Variável de ambiente nova vai para `.env.example` e `docs/infraestrutura/variaveis-ambiente.md`.
 7. Type hints, funções pequenas, sem `print`. Testes com `unittest` (backend) e Vitest (frontend), sem framework novo.
 8. Rode os testes do pacote até ficarem verdes e faça um commit `feat(spec-0NN): ...` por pacote.

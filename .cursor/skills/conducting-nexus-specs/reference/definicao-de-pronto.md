@@ -32,7 +32,7 @@ Cada linha veio de uma entrega corrigida depois do merge. A SPEC e o PR mostram 
 | O extrator não conhecia "§ 4º-A" nem "Art. 29 -A." | SPEC-012 | Catálogo de variantes de entrada na SPEC e um `subTest` por variante, com dado fictício no formato do real |
 | Resumo do evento de auditoria ausente | SPEC-017 | Checklist transversal na SPEC, com um CT para cada item marcado |
 | Card de LLM visível em assistente de sistema | SPEC-018 | Matriz papel × tipo de assistente nos testes de visibilidade |
-| Workflow só rodou depois do merge | Nexus DevOps | Workflow novo ou alterado roda na própria branch |
+| Workflow só rodou depois do merge | Nexus DevOps | Workflow novo ou alterado roda na própria branch (gatilho `pull_request` ou `workflow_dispatch`) |
 | Merge antes da validação manual e E2E | todas as acima | Esta definição de pronto |
 
 Quando uma entrega nova precisar de correção depois do merge, acrescente a linha correspondente aqui na fase F10 (aprendizado), com a causa e a prática.
