@@ -49,7 +49,7 @@ Os seis foram corrigidos antes do merge: é o processo funcionando.
 | Linhas de código (backend + frontend) | 33 226 |
 | Complexidade ciclomática / cognitiva (soma) | 4899 / 2610 |
 
-É o ponto de partida da série do SonarQube: o relatório da próxima release o compara com este. Os 6 bugs e 10 smells ficam para triagem na SPEC-022 (dívida técnica), não nesta SPEC.
+É o ponto de partida da série do SonarQube: o relatório da próxima release o compara com este. Os 6 bugs e 10 smells ficam para triagem no plano de melhoria (#69): os do backend na SPEC-023 (hotspots) e os do frontend na SPEC-022 (store e fronteiras), conforme o arquivo de cada um. Não são desta SPEC.
 
 ## Pendências
 
