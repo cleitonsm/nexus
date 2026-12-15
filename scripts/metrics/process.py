@@ -79,6 +79,9 @@ def numstat(repo, rev_range=None, commit=None):
 
 def main(repo, out):
     repo, out = Path(repo), Path(out)
+    if git(repo, "rev-parse", "--is-shallow-repository").strip() == "true":
+        sys.exit("Historico raso (clone com --depth): o churn e os PRs ficariam errados. "
+                 "Rode 'git fetch --unshallow' ou meca numa copia com o historico completo.")
     # ---------------- PRs
     merges = git(repo, "log", "--merges", "--first-parent", "main",
                  "--format=%H|%aI|%s").strip().splitlines()

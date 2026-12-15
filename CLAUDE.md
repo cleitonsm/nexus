@@ -2,7 +2,7 @@
 
 Plataforma RAG corporativa: cada assistente responde só com trechos da própria base, filtrados pelos grupos do usuário. Monólito modular (ADR 0001): backend FastAPI em Clean Architecture, worker de ingestão, frontend Angular 20 + NgRx, PostgreSQL 16, Qdrant e Keycloak via `compose.yaml`.
 
-Para implementar qualquer coisa, siga a skill **`desenvolvedor-nexus`** (`.claude/skills/desenvolvedor-nexus/SKILL.md`): arquitetura, tecnologias por camada e limites.
+Toda mudança segue o processo da skill **`conduzindo-specs-nexus`**: do pedido à release, com um portão em cada fase. Na implementação, a skill **`desenvolvendo-no-nexus`** traz as regras de camadas, acesso, segurança e qualidade, e a arquitetura em detalhe.
 
 ## Comandos
 
@@ -24,12 +24,12 @@ Para implementar qualquer coisa, siga a skill **`desenvolvedor-nexus`** (`.claud
 - Toda busca no Qdrant filtra `user_groups` e `active`; todo caso de uso de rota consulta a `AccessPolicy`. Na collection do resumidor, a busca também exige dono e conversa (`PersonalScope`, ADR 0014) e falha fechada sem eles.
 - Mudança de esquema = nova migração numerada; migração existente nunca é editada.
 - Nunca ler nem gravar `.env`, segredo, token ou documento real. Dados de exemplo são fictícios.
-- Merge só com a definição de pronto cumprida: todos os CTs da SPEC, inclusive E2E e manuais, aprovados antes do merge (skill `desenvolvedor-nexus` e `.github/pull_request_template.md`).
+- Merge só com a definição de pronto cumprida: todos os CTs da SPEC, inclusive E2E e manuais, aprovados antes do merge (`.claude/skills/conduzindo-specs-nexus/reference/definicao-de-pronto.md` e `.github/pull_request_template.md`).
 
 ## Automações do projeto
 
 - Hooks (`.claude/settings.json`): `guard.py` bloqueia `.env` e edição de migração existente; `ruff_check.py` roda o ruff do CI após editar `.py`.
-- Skills: `/spec-to-code <SPEC>` (fluxo SDD completo), `/new-migration <nome>` e `/prompts-testes-integracao <cenarios|erros|dados> <alvo>` (prompts de GenAI para testes de integração).
+- Skills (`.claude/skills/`, espelhadas em `.cursor/skills/`): `conduzindo-specs-nexus` (processo SDD de ponta a ponta), `desenvolvendo-no-nexus` (implementação), `medindo-manutenibilidade-nexus` (métricas e comparação com a linha de base), `criando-migracoes-nexus <sufixo>` (migração Alembic) e `gerando-testes-de-integracao-nexus <cenarios|erros|dados> <alvo>` (prompts de GenAI para testes de integração).
 - Subagentes: `architecture-guard` (fronteiras e ADRs) e `rag-quality-reviewer` (pipeline RAG).
 - MCP (`.mcp.json`): `context7` (documentação atual), `playwright` (navegador), `postgres` (somente leitura no banco local; ver `.claude/mcp/README.md`).
 - Nexus DevOps, GenAI no CI/CD (ADR 0015, proposta): `.github/workflows/nexus-devops.yml`, agente em `scripts/nexus_devops/` e guia em `docs/infraestrutura/nexus-devops.md`. A IA só comenta; nunca bloqueia o pipeline.

@@ -55,6 +55,10 @@ Cenário: comportamento preservado
 - `domain/ports/{persistence,retrieval,llm,ingestion,operations}.py`; `domain/interfaces.py` passa a só reexportar.
 - Funções complexas: extrair passos nomeados (por exemplo, em `_summarize`: planejar lotes, resumir lote, consolidar, registrar auditoria).
 
+## Impacto arquitetural
+
+Nenhuma regra de camada muda. Atualiza `docs/arquitetura/clean-architecture-backend.md` e o C4 do backend com os módulos novos de `domain/ports/` e `repositories/`; nenhuma ADR.
+
 ## Checklist transversal
 
 Auditoria: os eventos do resumidor continuam iguais (CT-190). Observabilidade, papéis e mensagens não mudam.

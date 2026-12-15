@@ -2,11 +2,11 @@
 
 Scripts do plano de medição de manutenibilidade (TCC). Usam só a biblioteca padrão do Python e o
 TypeScript que já está em `frontend/node_modules`: nenhuma dependência nova no projeto.
-Resultados em `docs/qa/relatorios/manutenibilidade/<data>-<commit>/`.
+Resultados em `docs/qa/relatorios/manutenibilidade/<data>-<commit>/`. O passo a passo de uso (quando medir, comparar com a linha de base, metas) está na skill `medindo-manutenibilidade-nexus`.
 
 | Script | O que mede | Onde roda |
 |---|---|---|
-| `collect.sh` | chama os quatro abaixo | qualquer shell com Python 3.10+ e Node 22 |
+| `collect.sh` | chama os quatro abaixo; etapa que falha é avisada e as outras seguem (saída 1) | qualquer shell com Python 3.10+ e Node 22 |
 | `py_static.py` | CC (McCabe, regras do radon), cognitiva (SonarSource), MI (fórmula do radon), CK (WMC, DIT, NOC, CBO, LCOM4), Martin (Ca, Ce, I, A, D) e violações de camada | idem |
 | `py_dup.py` | duplicação do backend (≥ 50 tokens e ≥ 5 linhas, padrão do jscpd) | idem |
 | `ts_static.cjs` | CC e cognitiva por função, Martin (I) por pasta, regras do frontend e duplicação | idem |

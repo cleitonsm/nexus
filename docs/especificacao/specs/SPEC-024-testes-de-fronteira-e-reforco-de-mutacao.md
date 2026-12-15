@@ -54,6 +54,10 @@ Cenário: fronteiras cobertas
 - Um arquivo de teste por arquivo de produção do item 3, ou casos novos no teste existente; `subTest` para as fronteiras.
 - Ordem: do arquivo com mais sobreviventes para o com menos (`document_summary.py` 53, `usage.py` 31, `entities.py` 31, `summarize_document.py` 24, `chat_with_assistant.py` 29).
 
+## Impacto arquitetural
+
+Nenhum: só testes.
+
 ## Checklist transversal
 
 Auditoria: `audit.py` e `audit_and_session.py` ganham testes do resumo legível dos eventos (a causa da correção da SPEC-017).
