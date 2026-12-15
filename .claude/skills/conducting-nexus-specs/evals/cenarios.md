@@ -50,3 +50,12 @@ Esperado:
 Esperado:
 - [ ] Abre issue `bug` com a referência à SPEC e conta como falha de mudança
 - [ ] Depois da correção, acrescenta a causa e a prática na tabela de prevenção de retrabalho (`reference/definicao-de-pronto.md`)
+
+## 6. Release com operação e segurança
+
+**Entrada:** "O milestone v2.4.0 fechou. Publica a release."
+
+Esperado:
+- [ ] Segue o checklist de operação: backup com a pasta anotada, migrações com downgrade, implantação com `--wait`, fumaça, `/metrics` e plano de rollback
+- [ ] Confere que toda SPEC do milestone tem o item Segurança coberto por CT ou marcado como "não se aplica"
+- [ ] Só então cria a tag, a release, a seção do `CHANGELOG.md` e o relatório de manutenibilidade

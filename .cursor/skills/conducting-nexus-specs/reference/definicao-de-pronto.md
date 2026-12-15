@@ -9,6 +9,7 @@ Fonte única destas regras para as skills do Nexus, o modelo de PR (`.github/pul
 - [ ] CI verde; se tocou o pipeline RAG, avaliação sem regressão além de 0,02 (SPEC-001)
 - [ ] Métricas sem regressão (`measuring-nexus-maintainability`): nenhuma violação de camada nova e nenhuma função nova ou alterada acima dos limites
 - [ ] Mutação dos módulos de `domain` e `application` alterados na meta (≥ 85% e ≥ 80%)
+- [ ] Item Segurança do checklist transversal coberto por CT ou marcado como "não se aplica"
 - [ ] Revisão do subagente `architecture-guard` (backend) ou `rag-quality-reviewer` (pipeline RAG) sem item bloqueante
 - [ ] SPEC com status "Implementada e validada", índice e documentos atualizados (`verificar_spec.py --fase implementada` OK)
 - [ ] Checklist do modelo de PR preenchido; PR com `Closes #NN`

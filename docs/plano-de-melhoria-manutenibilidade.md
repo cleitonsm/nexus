@@ -42,7 +42,7 @@ As skills do projeto foram reorganizadas pelo guia de boas práticas de Agent Sk
 | `creating-nexus-migrations` | `new-migration` | migrações Alembic |
 | `generating-nexus-integration-tests` | `prompts-testes-integracao` | prompts de testes de integração |
 
-Também: `.cursor/skills/` passa a espelhar `.claude/skills/` (o CI confere); `architecture-guard` com regras de métricas e de testes de fronteira; `.github/pull_request_template.md` novo; `CLAUDE.md` com o processo e a regra do merge; `scripts/metrics/` e o relatório de 2026-12-15 versionados como linha de base. O verificador de SPEC achou o status desatualizado da SPEC-019 (corrigido).
+Também: `.cursor/skills/` passa a espelhar `.claude/skills/` (o CI confere); `architecture-guard` com regras de métricas e de testes de fronteira; `.github/pull_request_template.md` novo; `CLAUDE.md` com o processo e a regra do merge; `scripts/metrics/` e o relatório de 2026-12-15 versionados como linha de base. O verificador de SPEC achou o status desatualizado da SPEC-019 (corrigido). O processo também foi conferido contra as 18 áreas do SWEBOK 4.0 (`conducting-nexus-specs/reference/swebok.md`): entraram o item Segurança no checklist transversal, o custo × benefício nas decisões, a checagem de qualidade dos requisitos, o modelo de ADR, a classificação da manutenção na entrada e o checklist de operação da release.
 
 ## Etapas
 

@@ -31,6 +31,8 @@ Medir as métricas do plano a cada PR e a cada release, comentar a variação no
 | D4 | Linha de base da comparação | último relatório da `main`; release anterior | **Último relatório da `main`**, gravado pelo job no merge | |
 | D5 | Instalar coverage e mutmut no CI | `requirements-dev.txt` (dependência de desenvolvimento nova); só os scripts próprios | **Só os scripts próprios** (`covmap.py`, `mutate.py`): nenhuma dependência nova | |
 
+**Custo × benefício das recomendações**: D1 (b) bloqueia só o que não tem falso positivo conhecido, com custo zero de manutenção; (c) bloquearia PRs por faixas ainda não calibradas. D2: o SonarQube traz SQALE e regras prontas, mas soma um serviço pesado à pilha local e uma ferramenta a manter; por isso só no perfil opcional. D3: a mutação nos módulos alterados soma até 10 min por PR, contra mais de 20 min para as duas camadas inteiras. D4 e D5 não têm custo: usam o que já existe.
+
 ## Requisitos
 
 - RF-125: a cada PR, o CI mede complexidade ciclomática e cognitiva, MI, violações de camada (backend e frontend), duplicação, cobertura de linhas de domínio e aplicação e, conforme D3, a mutação dos módulos alterados, e publica `metricas.json` como artefato.
@@ -73,6 +75,7 @@ Nenhum no produto. ADR 0016 só se D2 adotar o SonarQube.
 - Variáveis de ambiente: nenhuma nova.
 - Auditoria, papéis e mensagens ao usuário: não se aplicam (nada muda no produto).
 - Workflow novo: roda na própria branch antes do merge (CT-163).
+- Segurança: o job não usa segredo além do `GITHUB_TOKEN` do próprio Actions; o comentário e o artefato não levam segredo nem texto de documento; nenhuma dependência nova.
 
 ## Estratégia de testes
 

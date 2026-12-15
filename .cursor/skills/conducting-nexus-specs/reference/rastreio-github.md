@@ -45,6 +45,7 @@ Depois do merge:
 
 ## 4. Release
 
+- Antes: o [checklist de operação](operacao-release.md) cumprido.
 - Tag e release pela tela `releases/new?tag=<versão>&target=<sha>` (conferir o Target), com a seção do `CHANGELOG.md` e o esforço da release.
 - Relatório de manutenibilidade da release com a skill `measuring-nexus-maintainability`.
 - Wiki: Releases e Esforço e Planejamento (horas por release e recálculo do parâmetro por CT).

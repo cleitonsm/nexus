@@ -28,13 +28,15 @@ Use sempre este modelo para SPEC nova. `scripts/verificar_spec.py` confere as se
 
 | # | Questão | Opções | Recomendação | Escolha |
 |---|---|---|---|---|
-| D1 | <tamanho, limite, formato, fallback, comportamento visível> | <(a) ...; (b) ...> | **<opção>**, porque <motivo com dado> | |
+| D1 | <tamanho, limite, formato, fallback, comportamento visível> | <(a) ...; (b) ...> | **<opção>**, porque <motivo com dado>; custo × benefício: <esforço, risco e custo de cada opção> | |
 
 ## Requisitos
 
 - RF-NNN: <comportamento verificável>.
 - RNF-NN: <qualidade mensurável, com número>.
 - RN-NN: <regra de negócio>, se houver.
+
+Cada requisito é claro (um só sentido), testável (tem CT), necessário (liga com o objetivo) e rastreável (número único). Evite "rápido", "fácil", "adequado" sem número.
 
 ## Critérios de aceite
 
@@ -53,16 +55,17 @@ Cenário: <caso de erro ou de acesso negado>
 
 ## Design
 
-<Camadas e arquivos: domínio, caso de uso, infraestrutura, rota, fatia NgRx, componente. Portas existentes reutilizadas. Migração nova, se houver (`creating-nexus-migrations`).>
+<Camadas e arquivos: domínio, caso de uso, infraestrutura, rota, fatia NgRx, componente. Uma responsabilidade por classe ou função; dependências entram pelas portas do domínio. Portas existentes reutilizadas. Migração nova, se houver (`creating-nexus-migrations`).>
 
 ## Impacto arquitetural
 
-<ADR nova ou emenda; documentos de arquitetura e C4 a atualizar; "Nenhum" quando for o caso.>
+<ADR nova ou emenda ([modelo de ADR](modelo-adr.md)); documentos de arquitetura e C4 a atualizar; "Nenhum" quando for o caso.>
 
 ## Checklist transversal
 
 Marque o que se aplica e cite o CT que cobre. Item que não se aplica fica escrito como "não se aplica".
 
+- Segurança: autorização pela `AccessPolicy`, entrada não confiável (upload, texto do usuário, prompt injection), segredos, filtros do Qdrant e vulnerabilidades de dependências novas — CT-
 - Auditoria: evento e resumo legível na tela de auditoria — CT-
 - Papéis: matriz administrador / curador / usuário × assistente comum / de sistema — CT-
 - Mensagens ao usuário e tradução (código de erro → texto) — CT-
@@ -87,7 +90,7 @@ Todo limite ou constante de regra tem um CT com o valor exato, um abaixo e um ac
 
 ## Riscos
 
-- <risco> — <mitigação>.
+- <risco> — <mitigação>. Risco que vale para o projeto inteiro entra também em `docs/gestao-riscos/01-identificacao-riscos.md` (R-NN).
 
 ## Estimativa
 

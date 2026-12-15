@@ -49,14 +49,14 @@ Andamento da SPEC-0NN:
 - [ ] F7 Validação: todos os CTs, inclusive E2E e manuais; relatório gravado
 - [ ] F8 PR: modelo preenchido, Closes #NN, CI verde
 - [ ] F9 Fechamento: SPEC Implementada e validada, documentos, issue com horas
-- [ ] F10 Release e aprendizado: release, métricas da release, lições na tabela
+- [ ] F10 Release e aprendizado: operação, release, métricas da release, lições na tabela
 ```
 
-**F0 Entrada.** Classifique o pedido: comportamento novo ou alterado → SPEC; defeito → issue `bug` e, se mudar regra, SPEC; refatoração com metas mensuráveis → SPEC; só documentação → PR `docs/` direto. Crie o cartão ([rastreio](reference/rastreio-github.md#1-cartão-da-spec)). Portão: cartão existe ou o autor dispensou.
+**F0 Entrada.** Classifique o pedido pelo tipo de manutenção do SWEBOK e registre-o no cartão: perfectiva (comportamento novo ou alterado) → SPEC; corretiva (defeito) → issue `bug` e, se mudar regra, SPEC; adaptativa (ambiente, dependência, versão) → SPEC se mudar comportamento, senão PR `chore/`; preventiva (refatoração com metas mensuráveis) → SPEC; só documentação → PR `docs/` direto. Crie o cartão ([rastreio](reference/rastreio-github.md#1-cartão-da-spec)). Portão: cartão existe ou o autor dispensou.
 
-**F1 Rascunho.** Rode `python3 .claude/skills/conducting-nexus-specs/scripts/proximos_ids.py` e escreva a SPEC pelo [modelo](reference/modelo-spec.md). Leia o código atual antes de escrever o contexto, com arquivos e números. Preencha o checklist transversal; para parser, o catálogo de variantes; para tela com regra de visibilidade, a matriz de papéis. Portão: `python3 .claude/skills/conducting-nexus-specs/scripts/verificar_spec.py <SPEC>` sem erro. Com erro, corrija e rode de novo.
+**F1 Rascunho.** Rode `python3 .claude/skills/conducting-nexus-specs/scripts/proximos_ids.py` e escreva a SPEC pelo [modelo](reference/modelo-spec.md). Leia o código atual antes de escrever o contexto, com arquivos e números. Cada requisito tem de ser claro, testável (tem CT), necessário e rastreável. Preencha o checklist transversal, inclusive Segurança; para parser, o catálogo de variantes; para tela com regra de visibilidade, a matriz de papéis. Decisão que cruza SPECs ou traz dependência nova ganha uma ADR **Proposta** ([modelo de ADR](reference/modelo-adr.md)). Portão: `python3 .claude/skills/conducting-nexus-specs/scripts/verificar_spec.py <SPEC>` sem erro. Com erro, corrija e rode de novo.
 
-**F2 Decisões.** Apresente ao autor cada decisão com as opções, a recomendação e o impacto, e **pare**. Registre a escolha na coluna "Escolha", com a data e o responsável no status ("Aprovada em AAAA-MM-DD por ..."). Inclua a linha no índice `docs/especificacao/specs/README.md`. Portão: `verificar_spec.py <SPEC> --fase aprovada` sem erro.
+**F2 Decisões.** Apresente ao autor cada decisão com as opções, a recomendação e o impacto, e **pare**. Cada recomendação traz o custo × benefício das opções. Registre a escolha na coluna "Escolha", com a data e o responsável no status ("Aprovada em AAAA-MM-DD por ..."); a ADR da SPEC, se houver, passa a **Aceita**. Inclua a linha no índice `docs/especificacao/specs/README.md`. Portão: `verificar_spec.py <SPEC> --fase aprovada` sem erro.
 
 **F3 Planejamento.** Porte M ou G, ou com migração: escreva o plano pelo [modelo de plano](reference/modelo-plano.md). Atualize o cartão com as horas estimadas, o porte, o milestone e o quadro; crie a branch `feat/spec-0NN-<titulo>`. Marque os hotspots que a SPEC toca (`measuring-nexus-maintainability`, consulta da linha de base). Portão: plano (ou SPEC P) com pacotes e CTs; cartão com estimativa.
 
@@ -78,7 +78,7 @@ Portão: tudo verde e nenhum item bloqueante.
 
 **F9 Fechamento.** Atualize a SPEC, o índice, a estratégia de testes, os requisitos, a arquitetura, a skill e o `CHANGELOG.md` ([rastreio](reference/rastreio-github.md#3-fechamento)). Portão: `verificar_spec.py <SPEC> --fase implementada` sem erro, merge feito e issue com as horas realizadas.
 
-**F10 Release e aprendizado.** Com o milestone completo: release, relatório de manutenibilidade da release comparado com o anterior e wiki. Se alguma entrega precisou de correção depois do merge, acrescente a causa e a prática na tabela de [prevenção de retrabalho](reference/definicao-de-pronto.md#prevenção-de-retrabalho). Portão: release publicada e relatório versionado.
+**F10 Release e aprendizado.** Com o milestone completo, siga o [checklist de operação](reference/operacao-release.md): backup, migrações, implantação com healthchecks, fumaça, observabilidade e rollback anotado. Depois, release, relatório de manutenibilidade comparado com o anterior e wiki. Se alguma entrega precisou de correção depois do merge, acrescente a causa e a prática na tabela de [prevenção de retrabalho](reference/definicao-de-pronto.md#prevenção-de-retrabalho). Portão: operação registrada, release publicada e relatório versionado.
 
 ## Referências
 
@@ -87,5 +87,8 @@ Portão: tudo verde e nenhum item bloqueante.
 - [reference/modelo-relatorio-validacao.md](reference/modelo-relatorio-validacao.md): modelo do `LEIAME.md` de validação
 - [reference/definicao-de-pronto.md](reference/definicao-de-pronto.md): definição de pronto, exceção e prevenção de retrabalho
 - [reference/rastreio-github.md](reference/rastreio-github.md): issue, quadro, PR, CHANGELOG, wiki e release
+- [reference/modelo-adr.md](reference/modelo-adr.md): quando e como escrever uma ADR
+- [reference/operacao-release.md](reference/operacao-release.md): checklist de implantação, fumaça, observabilidade e rollback
+- [reference/swebok.md](reference/swebok.md): áreas do SWEBOK 4.0 mapeadas para as fases e os artefatos
 - `scripts/proximos_ids.py`: execute para obter os próximos números livres
 - `scripts/verificar_spec.py`: execute para conferir a SPEC na fase (`--fase rascunho|aprovada|implementada`)

@@ -29,6 +29,8 @@ Dividir os dois arquivos hotspot por assunto e trazer as funções acima dos lim
 | D2 | Divisão de `interfaces.py` | `domain/ports/` com um módulo por assunto (persistência, busca, LLM, ingestão, operação), reexportados por `domain/interfaces.py`; manter | **`domain/ports/`** com reexportação, para nenhum import existente quebrar | |
 | D3 | Alcance da extração | as 25 funções com ciclomática > 10; só as 2 com cognitiva > 25 | **As 25**, uma por commit, cada uma com seus testes antes | |
 
+**Custo × benefício das recomendações**: D1 por agregado gera cinco módulos coesos, contra oito pequenos de um por repositório. D2: a reexportação por `domain/interfaces.py` não quebra nenhum import existente, o que deixa a mudança sem risco para as outras branches. D3: extrair as 25 funções soma cerca de 2 h em relação às duas mais graves, mas zera a meta de uma vez.
+
 ## Requisitos
 
 - RNF-46: nenhum módulo do backend com MI < 10; nenhuma função com complexidade ciclomática > 10 ou cognitiva > 15; duplicação de cada camada ≤ 3%; nenhum import existente quebra.
@@ -62,6 +64,8 @@ Nenhuma regra de camada muda. Atualiza `docs/arquitetura/clean-architecture-back
 ## Checklist transversal
 
 Auditoria: os eventos do resumidor continuam iguais (CT-190). Observabilidade, papéis e mensagens não mudam.
+
+- Segurança: as consultas SQL não mudam (continuam parametrizadas) e os filtros de acesso dos repositórios ficam nos mesmos métodos (CT-186).
 
 ## Estratégia de testes
 

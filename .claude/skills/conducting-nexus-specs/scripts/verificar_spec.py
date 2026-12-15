@@ -111,6 +111,18 @@ def main() -> int:
         avisos.append("Menciona papéis/visibilidade sem a matriz papel × tipo de assistente.")
     if re.search(r"\b(concorr|thread|cache|modelo local|simult)", tx) and "concorr" not in testes.lower():
         avisos.append("Menciona recurso compartilhado sem CT de concorrência.")
+    checklist = section(text, "checklist transversal")
+    if checklist and "segurança" not in checklist.lower() and "seguranca" not in norm(checklist):
+        avisos.append("Checklist transversal sem o item Segurança (acesso, entrada não confiável, "
+                      "prompt injection, segredos, dependências). Marque ou escreva 'não se aplica'.")
+    reqs = section(text, "requisitos")
+    vagos = sorted({w for w in re.findall(r"\b(rápid[oa]s?|fácil|fáceis|adequad[oa]s?|amigável|eficiente|robust[oa])\b",
+                                          reqs, re.I)})
+    if vagos:
+        avisos.append(f"Requisito com termo vago sem número ({', '.join(vagos)}): torne-o mensurável e testável.")
+    dec = section(text, "decisoes")
+    if dec and re.search(r"\|\s*D\d+", dec) and "custo" not in dec.lower() and "esforço" not in dec.lower():
+        avisos.append("Decisões sem custo × benefício das opções (esforço, risco ou custo) na recomendação.")
 
     if fase in ("aprovada", "implementada"):
         if not re.search(r"(Aprovada|Implementada).*\d{4}-\d{2}-\d{2}", status):

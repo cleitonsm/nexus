@@ -18,6 +18,7 @@ Fonte: `.claude/skills/conducting-nexus-specs/reference/definicao-de-pronto.md` 
 
 ## Checklist transversal (marque o que se aplica e cite o CT)
 
+- [ ] Segurança: acesso, entrada não confiável, prompt injection, segredos e dependências
 - [ ] Auditoria: evento e resumo legível
 - [ ] Papéis: matriz administrador / curador / usuário × assistente comum / de sistema
 - [ ] Mensagens ao usuário e tradução
