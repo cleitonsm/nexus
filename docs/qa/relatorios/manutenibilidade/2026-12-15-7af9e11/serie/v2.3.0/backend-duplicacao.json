@@ -1,0 +1,99 @@
+{
+ "duplicacao_linhas": 547,
+ "sloc_tokens": 24982,
+ "duplicacao_pct": 2.19,
+ "por_camada": {
+  "(raiz)": {
+   "linhas": 0,
+   "sloc": 0,
+   "pct": 0
+  },
+  "api": {
+   "linhas": 217,
+   "sloc": 3777,
+   "pct": 5.75
+  },
+  "application": {
+   "linhas": 58,
+   "sloc": 8487,
+   "pct": 0.68
+  },
+  "cli": {
+   "linhas": 11,
+   "sloc": 1087,
+   "pct": 1.01
+  },
+  "domain": {
+   "linhas": 11,
+   "sloc": 4009,
+   "pct": 0.27
+  },
+  "infrastructure": {
+   "linhas": 250,
+   "sloc": 7622,
+   "pct": 3.28
+  }
+ },
+ "por_arquivo": [
+  [
+   "src/api/routes/conversations.py",
+   136
+  ],
+  [
+   "src/infrastructure/database/models.py",
+   64
+  ],
+  [
+   "src/infrastructure/database/alembic/versions/0011_drop_global_llm_settings.py",
+   48
+  ],
+  [
+   "src/infrastructure/database/alembic/versions/0010_llm_credentials.py",
+   47
+  ],
+  [
+   "src/infrastructure/observability/instrumented.py",
+   32
+  ],
+  [
+   "src/application/use_cases/configure_assistant.py",
+   26
+  ],
+  [
+   "src/infrastructure/llm/http_chat_llm.py",
+   21
+  ],
+  [
+   "src/application/dto/operations_dto.py",
+   20
+  ],
+  [
+   "src/infrastructure/database/alembic/versions/0001_baseline.py",
+   18
+  ],
+  [
+   "src/api/routes/assistant_settings.py",
+   16
+  ],
+  [
+   "src/api/schemas/llm_credentials.py",
+   16
+  ],
+  [
+   "src/api/routes/documents.py",
+   14
+  ],
+  [
+   "src/api/routes/index.py",
+   14
+  ],
+  [
+   "src/api/dependencies.py",
+   11
+  ],
+  [
+   "src/cli/worker.py",
+   11
+  ]
+ ]
+}

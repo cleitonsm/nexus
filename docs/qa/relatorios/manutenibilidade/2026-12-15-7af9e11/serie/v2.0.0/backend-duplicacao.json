@@ -1,0 +1,99 @@
+{
+ "duplicacao_linhas": 317,
+ "sloc_tokens": 17346,
+ "duplicacao_pct": 1.83,
+ "por_camada": {
+  "(raiz)": {
+   "linhas": 0,
+   "sloc": 0,
+   "pct": 0
+  },
+  "api": {
+   "linhas": 142,
+   "sloc": 2832,
+   "pct": 5.01
+  },
+  "application": {
+   "linhas": 32,
+   "sloc": 5530,
+   "pct": 0.58
+  },
+  "cli": {
+   "linhas": 0,
+   "sloc": 902,
+   "pct": 0.0
+  },
+  "domain": {
+   "linhas": 10,
+   "sloc": 2199,
+   "pct": 0.45
+  },
+  "infrastructure": {
+   "linhas": 133,
+   "sloc": 5883,
+   "pct": 2.26
+  }
+ },
+ "por_arquivo": [
+  [
+   "src/api/routes/conversations.py",
+   104
+  ],
+  [
+   "src/infrastructure/database/models.py",
+   44
+  ],
+  [
+   "src/infrastructure/observability/instrumented.py",
+   31
+  ],
+  [
+   "src/infrastructure/llm/http_chat_llm.py",
+   21
+  ],
+  [
+   "src/application/dto/operations_dto.py",
+   20
+  ],
+  [
+   "src/infrastructure/database/alembic/versions/0001_baseline.py",
+   18
+  ],
+  [
+   "src/api/routes/documents.py",
+   14
+  ],
+  [
+   "src/api/routes/index.py",
+   14
+  ],
+  [
+   "src/domain/interfaces.py",
+   10
+  ],
+  [
+   "src/infrastructure/vector_store/qdrant_store.py",
+   10
+  ],
+  [
+   "src/infrastructure/database/alembic/versions/0002_semantic_retrieval.py",
+   9
+  ],
+  [
+   "src/application/use_cases/ingest_document.py",
+   6
+  ],
+  [
+   "src/application/use_cases/manage_documents.py",
+   6
+  ],
+  [
+   "src/api/routes/admin.py",
+   5
+  ],
+  [
+   "src/api/routes/feedback.py",
+   5
+  ]
+ ]
+}

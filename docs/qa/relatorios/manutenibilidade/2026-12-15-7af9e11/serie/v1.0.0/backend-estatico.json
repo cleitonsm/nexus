@@ -1,0 +1,1252 @@
+{
+ "total": {
+  "modulos": 49,
+  "funcoes": 156,
+  "sloc": 2926,
+  "cc": {
+   "n": 156,
+   "media": 2.14,
+   "mediana": 2.0,
+   "p90": 4.0,
+   "max": 11
+  },
+  "cc_acima_10": 1,
+  "cc_acima_20": 0,
+  "cognitiva_acima_15": 0,
+  "mi_media_ponderada": 45.32,
+  "violacoes": 1
+ },
+ "por_camada": {
+  "domain": {
+   "modulos": 5,
+   "funcoes": 41,
+   "sloc": 294,
+   "loc": 380,
+   "cc": {
+    "n": 41,
+    "media": 1.37,
+    "mediana": 1,
+    "p90": 2,
+    "max": 5
+   },
+   "cc_acima_10": 0,
+   "cc_acima_20": 0,
+   "cognitiva": {
+    "n": 41,
+    "media": 0.37,
+    "mediana": 0,
+    "p90": 1,
+    "max": 4
+   },
+   "cognitiva_acima_15": 0,
+   "cognitiva_acima_25": 0,
+   "mi_media_ponderada": 47.03,
+   "mi_min": 41.96,
+   "mi_faixa": {
+    "A(>=20)": 5,
+    "B(10-19)": 0,
+    "C(<10)": 0
+   },
+   "ck_classes": 10,
+   "wmc": {
+    "n": 10,
+    "media": 3.2,
+    "mediana": 3.0,
+    "p90": 5.1,
+    "max": 6
+   },
+   "cbo": {
+    "n": 10,
+    "media": 4.6,
+    "mediana": 5.0,
+    "p90": 7.1,
+    "max": 8
+   },
+   "lcom4": {
+    "n": 10,
+    "media": 2.3,
+    "mediana": 1.5,
+    "p90": 4.2,
+    "max": 6
+   },
+   "dit": {
+    "n": 10,
+    "media": 0.7,
+    "mediana": 1.0,
+    "p90": 1.0,
+    "max": 1
+   },
+   "lcom4_acima_1": 5
+  },
+  "application": {
+   "modulos": 13,
+   "funcoes": 35,
+   "sloc": 668,
+   "loc": 786,
+   "cc": {
+    "n": 35,
+    "media": 1.77,
+    "mediana": 1,
+    "p90": 3.6,
+    "max": 7
+   },
+   "cc_acima_10": 0,
+   "cc_acima_20": 0,
+   "cognitiva": {
+    "n": 35,
+    "media": 0.89,
+    "mediana": 0,
+    "p90": 3.0,
+    "max": 7
+   },
+   "cognitiva_acima_15": 0,
+   "cognitiva_acima_25": 0,
+   "mi_media_ponderada": 48.72,
+   "mi_min": 37.72,
+   "mi_faixa": {
+    "A(>=20)": 13,
+    "B(10-19)": 0,
+    "C(<10)": 0
+   },
+   "ck_classes": 14,
+   "wmc": {
+    "n": 14,
+    "media": 3.86,
+    "mediana": 3.0,
+    "p90": 6.5,
+    "max": 20
+   },
+   "cbo": {
+    "n": 14,
+    "media": 4.93,
+    "mediana": 3.5,
+    "p90": 9.8,
+    "max": 15
+   },
+   "lcom4": {
+    "n": 14,
+    "media": 0.79,
+    "mediana": 1.0,
+    "p90": 1.0,
+    "max": 2
+   },
+   "dit": {
+    "n": 14,
+    "media": 0.07,
+    "mediana": 0.0,
+    "p90": 0.0,
+    "max": 1
+   },
+   "lcom4_acima_1": 1
+  },
+  "infrastructure": {
+   "modulos": 17,
+   "funcoes": 48,
+   "sloc": 949,
+   "loc": 1106,
+   "cc": {
+    "n": 48,
+    "media": 2.81,
+    "mediana": 2.0,
+    "p90": 5.3,
+    "max": 11
+   },
+   "cc_acima_10": 1,
+   "cc_acima_20": 0,
+   "cognitiva": {
+    "n": 48,
+    "media": 2.08,
+    "mediana": 1.0,
+    "p90": 4.3,
+    "max": 15
+   },
+   "cognitiva_acima_15": 0,
+   "cognitiva_acima_25": 0,
+   "mi_media_ponderada": 41.08,
+   "mi_min": 25.7,
+   "mi_faixa": {
+    "A(>=20)": 17,
+    "B(10-19)": 0,
+    "C(<10)": 0
+   },
+   "ck_classes": 9,
+   "wmc": {
+    "n": 9,
+    "media": 9.44,
+    "mediana": 9,
+    "p90": 16.4,
+    "max": 18
+   },
+   "cbo": {
+    "n": 9,
+    "media": 2.67,
+    "mediana": 3,
+    "p90": 4.4,
+    "max": 6
+   },
+   "lcom4": {
+    "n": 9,
+    "media": 1.0,
+    "mediana": 1,
+    "p90": 1.0,
+    "max": 1
+   },
+   "dit": {
+    "n": 9,
+    "media": 0.44,
+    "mediana": 0,
+    "p90": 2.0,
+    "max": 2
+   },
+   "lcom4_acima_1": 0
+  },
+  "api": {
+   "modulos": 13,
+   "funcoes": 32,
+   "sloc": 1015,
+   "loc": 1169,
+   "cc": {
+    "n": 32,
+    "media": 2.53,
+    "mediana": 2.0,
+    "p90": 4.0,
+    "max": 7
+   },
+   "cc_acima_10": 0,
+   "cc_acima_20": 0,
+   "cognitiva": {
+    "n": 32,
+    "media": 1.53,
+    "mediana": 1.0,
+    "p90": 3.0,
+    "max": 6
+   },
+   "cognitiva_acima_15": 0,
+   "cognitiva_acima_25": 0,
+   "mi_media_ponderada": 46.57,
+   "mi_min": 34.45,
+   "mi_faixa": {
+    "A(>=20)": 13,
+    "B(10-19)": 0,
+    "C(<10)": 0
+   },
+   "ck_classes": 1,
+   "wmc": {
+    "n": 1,
+    "media": 1.0,
+    "mediana": 1,
+    "p90": 1,
+    "max": 1
+   },
+   "cbo": {
+    "n": 1,
+    "media": 2.0,
+    "mediana": 2,
+    "p90": 2,
+    "max": 2
+   },
+   "lcom4": {
+    "n": 1,
+    "media": 1.0,
+    "mediana": 1,
+    "p90": 1,
+    "max": 1
+   },
+   "dit": {
+    "n": 1,
+    "media": 2.0,
+    "mediana": 2,
+    "p90": 2,
+    "max": 2
+   },
+   "lcom4_acima_1": 0
+  },
+  "cli": {
+   "modulos": 0,
+   "funcoes": 0,
+   "sloc": 0,
+   "loc": 0,
+   "cc": {
+    "n": 0,
+    "media": 0,
+    "mediana": 0,
+    "p90": 0,
+    "max": 0
+   },
+   "cc_acima_10": 0,
+   "cc_acima_20": 0,
+   "cognitiva": {
+    "n": 0,
+    "media": 0,
+    "mediana": 0,
+    "p90": 0,
+    "max": 0
+   },
+   "cognitiva_acima_15": 0,
+   "cognitiva_acima_25": 0,
+   "mi_media_ponderada": 0,
+   "mi_min": 0,
+   "mi_faixa": {
+    "A(>=20)": 0,
+    "B(10-19)": 0,
+    "C(<10)": 0
+   },
+   "ck_classes": 0,
+   "wmc": {
+    "n": 0,
+    "media": 0,
+    "mediana": 0,
+    "p90": 0,
+    "max": 0
+   },
+   "cbo": {
+    "n": 0,
+    "media": 0,
+    "mediana": 0,
+    "p90": 0,
+    "max": 0
+   },
+   "lcom4": {
+    "n": 0,
+    "media": 0,
+    "mediana": 0,
+    "p90": 0,
+    "max": 0
+   },
+   "dit": {
+    "n": 0,
+    "media": 0,
+    "mediana": 0,
+    "p90": 0,
+    "max": 0
+   },
+   "lcom4_acima_1": 0
+  }
+ },
+ "martin_camadas": [
+  {
+   "pacote": "src.api",
+   "modulos": 13,
+   "classes": 16,
+   "abstratas": 0,
+   "ca": 0,
+   "ce": 27,
+   "I": 1.0,
+   "A": 0.0,
+   "D": 0.0
+  },
+  {
+   "pacote": "src.application",
+   "modulos": 13,
+   "classes": 26,
+   "abstratas": 1,
+   "ca": 5,
+   "ce": 4,
+   "I": 0.444,
+   "A": 0.038,
+   "D": 0.517
+  },
+  {
+   "pacote": "src.domain",
+   "modulos": 5,
+   "classes": 22,
+   "abstratas": 7,
+   "ca": 18,
+   "ce": 0,
+   "I": 0.0,
+   "A": 0.318,
+   "D": 0.682
+  },
+  {
+   "pacote": "src.infrastructure",
+   "modulos": 17,
+   "classes": 18,
+   "abstratas": 0,
+   "ca": 6,
+   "ce": 4,
+   "I": 0.4,
+   "A": 0.0,
+   "D": 0.6
+  }
+ ],
+ "martin_subpacotes": [
+  {
+   "pacote": "src.api",
+   "modulos": 1,
+   "classes": 0,
+   "abstratas": 0,
+   "ca": 0,
+   "ce": 0,
+   "I": 0,
+   "A": 0,
+   "D": 1
+  },
+  {
+   "pacote": "src.api.dependencies",
+   "modulos": 1,
+   "classes": 1,
+   "abstratas": 0,
+   "ca": 4,
+   "ce": 16,
+   "I": 0.8,
+   "A": 0.0,
+   "D": 0.2
+  },
+  {
+   "pacote": "src.api.main",
+   "modulos": 1,
+   "classes": 0,
+   "abstratas": 0,
+   "ca": 0,
+   "ce": 8,
+   "I": 1.0,
+   "A": 0,
+   "D": 0.0
+  },
+  {
+   "pacote": "src.api.routes",
+   "modulos": 5,
+   "classes": 0,
+   "abstratas": 0,
+   "ca": 1,
+   "ce": 31,
+   "I": 0.969,
+   "A": 0,
+   "D": 0.031
+  },
+  {
+   "pacote": "src.api.schemas",
+   "modulos": 5,
+   "classes": 15,
+   "abstratas": 0,
+   "ca": 4,
+   "ce": 0,
+   "I": 0.0,
+   "A": 0.0,
+   "D": 1.0
+  },
+  {
+   "pacote": "src.application",
+   "modulos": 1,
+   "classes": 0,
+   "abstratas": 0,
+   "ca": 0,
+   "ce": 0,
+   "I": 0,
+   "A": 0,
+   "D": 1
+  },
+  {
+   "pacote": "src.application.dto",
+   "modulos": 4,
+   "classes": 7,
+   "abstratas": 0,
+   "ca": 6,
+   "ce": 2,
+   "I": 0.25,
+   "A": 0.0,
+   "D": 0.75
+  },
+  {
+   "pacote": "src.application.use_cases",
+   "modulos": 8,
+   "classes": 19,
+   "abstratas": 1,
+   "ca": 5,
+   "ce": 8,
+   "I": 0.615,
+   "A": 0.053,
+   "D": 0.332
+  },
+  {
+   "pacote": "src.domain",
+   "modulos": 1,
+   "classes": 0,
+   "abstratas": 0,
+   "ca": 18,
+   "ce": 4,
+   "I": 0.182,
+   "A": 0,
+   "D": 0.818
+  },
+  {
+   "pacote": "src.domain.entities",
+   "modulos": 1,
+   "classes": 5,
+   "abstratas": 0,
+   "ca": 14,
+   "ce": 2,
+   "I": 0.125,
+   "A": 0.0,
+   "D": 0.875
+  },
+  {
+   "pacote": "src.domain.errors",
+   "modulos": 1,
+   "classes": 1,
+   "abstratas": 0,
+   "ca": 6,
+   "ce": 0,
+   "I": 0.0,
+   "A": 0.0,
+   "D": 1.0
+  },
+  {
+   "pacote": "src.domain.interfaces",
+   "modulos": 1,
+   "classes": 9,
+   "abstratas": 7,
+   "ca": 14,
+   "ce": 2,
+   "I": 0.125,
+   "A": 0.778,
+   "D": 0.097
+  },
+  {
+   "pacote": "src.domain.value_objects",
+   "modulos": 1,
+   "classes": 7,
+   "abstratas": 0,
+   "ca": 13,
+   "ce": 1,
+   "I": 0.071,
+   "A": 0.0,
+   "D": 0.929
+  },
+  {
+   "pacote": "src.infrastructure",
+   "modulos": 1,
+   "classes": 0,
+   "abstratas": 0,
+   "ca": 0,
+   "ce": 0,
+   "I": 0,
+   "A": 0,
+   "D": 1
+  },
+  {
+   "pacote": "src.infrastructure.database",
+   "modulos": 5,
+   "classes": 10,
+   "abstratas": 0,
+   "ca": 6,
+   "ce": 3,
+   "I": 0.333,
+   "A": 0.0,
+   "D": 0.667
+  },
+  {
+   "pacote": "src.infrastructure.documents",
+   "modulos": 2,
+   "classes": 0,
+   "abstratas": 0,
+   "ca": 1,
+   "ce": 0,
+   "I": 0.0,
+   "A": 0,
+   "D": 1.0
+  },
+  {
+   "pacote": "src.infrastructure.embeddings",
+   "modulos": 2,
+   "classes": 1,
+   "abstratas": 0,
+   "ca": 2,
+   "ce": 0,
+   "I": 0.0,
+   "A": 0.0,
+   "D": 1.0
+  },
+  {
+   "pacote": "src.infrastructure.llm",
+   "modulos": 3,
+   "classes": 4,
+   "abstratas": 0,
+   "ca": 2,
+   "ce": 3,
+   "I": 0.6,
+   "A": 0.0,
+   "D": 0.4
+  },
+  {
+   "pacote": "src.infrastructure.secrets",
+   "modulos": 2,
+   "classes": 2,
+   "abstratas": 0,
+   "ca": 2,
+   "ce": 0,
+   "I": 0.0,
+   "A": 0.0,
+   "D": 1.0
+  },
+  {
+   "pacote": "src.infrastructure.vector_store",
+   "modulos": 2,
+   "classes": 1,
+   "abstratas": 0,
+   "ca": 2,
+   "ce": 3,
+   "I": 0.6,
+   "A": 0.0,
+   "D": 0.4
+  }
+ ],
+ "violacoes": [
+  {
+   "tipo": "biblioteca",
+   "origem": "src.application.use_cases.chat_with_assistant",
+   "destino": "langgraph",
+   "regra": "application -> langgraph"
+  }
+ ],
+ "top_cc": [
+  {
+   "modulo": "src.infrastructure.documents.text_extraction",
+   "camada": "infrastructure",
+   "funcao": "resolve_document_type",
+   "linha": 47,
+   "linhas": 34,
+   "cc": 11,
+   "cognitiva": 15
+  },
+  {
+   "modulo": "src.infrastructure.llm.http_chat_llm",
+   "camada": "infrastructure",
+   "funcao": "generate",
+   "linha": 68,
+   "linhas": 134,
+   "cc": 8,
+   "cognitiva": 7
+  },
+  {
+   "modulo": "src.infrastructure.vector_store.qdrant_store",
+   "camada": "infrastructure",
+   "funcao": "search",
+   "linha": 60,
+   "linhas": 44,
+   "cc": 8,
+   "cognitiva": 8
+  },
+  {
+   "modulo": "src.api.routes.documents",
+   "camada": "api",
+   "funcao": "ingest_document",
+   "linha": 75,
+   "linhas": 99,
+   "cc": 7,
+   "cognitiva": 6
+  },
+  {
+   "modulo": "src.application.use_cases.ingest_document",
+   "camada": "application",
+   "funcao": "execute",
+   "linha": 44,
+   "linhas": 52,
+   "cc": 7,
+   "cognitiva": 7
+  },
+  {
+   "modulo": "src.api.routes.documents",
+   "camada": "api",
+   "funcao": "_parse_metadata_field",
+   "linha": 176,
+   "linhas": 12,
+   "cc": 6,
+   "cognitiva": 5
+  },
+  {
+   "modulo": "src.application.use_cases.ingest_document",
+   "camada": "application",
+   "funcao": "_chunk_text",
+   "linha": 98,
+   "linhas": 24,
+   "cc": 6,
+   "cognitiva": 7
+  },
+  {
+   "modulo": "src.infrastructure.documents.text_extraction",
+   "camada": "infrastructure",
+   "funcao": "_run_libreoffice_convert",
+   "linha": 164,
+   "linhas": 27,
+   "cc": 6,
+   "cognitiva": 5
+  },
+  {
+   "modulo": "src.infrastructure.embeddings.local_embedding",
+   "camada": "infrastructure",
+   "funcao": "_embed_single",
+   "linha": 20,
+   "linhas": 13,
+   "cc": 6,
+   "cognitiva": 6
+  },
+  {
+   "modulo": "src.api.routes.conversations",
+   "camada": "api",
+   "funcao": "chat_with_assistant",
+   "linha": 214,
+   "linhas": 69,
+   "cc": 5,
+   "cognitiva": 4
+  },
+  {
+   "modulo": "src.domain.entities",
+   "camada": "domain",
+   "funcao": "__post_init__",
+   "linha": 36,
+   "linhas": 9,
+   "cc": 5,
+   "cognitiva": 4
+  },
+  {
+   "modulo": "src.infrastructure.llm.fake_llm",
+   "camada": "infrastructure",
+   "funcao": "generate",
+   "linha": 7,
+   "linhas": 14,
+   "cc": 5,
+   "cognitiva": 4
+  },
+  {
+   "modulo": "src.api.main",
+   "camada": "api",
+   "funcao": "_ensure_incremental_columns",
+   "linha": 98,
+   "linhas": 14,
+   "cc": 4,
+   "cognitiva": 3
+  },
+  {
+   "modulo": "src.api.routes.assistants",
+   "camada": "api",
+   "funcao": "list_assistant_conversations",
+   "linha": 117,
+   "linhas": 38,
+   "cc": 4,
+   "cognitiva": 3
+  },
+  {
+   "modulo": "src.api.routes.conversations",
+   "camada": "api",
+   "funcao": "create_conversation",
+   "linha": 54,
+   "linhas": 41,
+   "cc": 4,
+   "cognitiva": 3
+  }
+ ],
+ "top_cognitiva": [
+  {
+   "modulo": "src.infrastructure.documents.text_extraction",
+   "camada": "infrastructure",
+   "funcao": "resolve_document_type",
+   "linha": 47,
+   "linhas": 34,
+   "cc": 11,
+   "cognitiva": 15
+  },
+  {
+   "modulo": "src.infrastructure.vector_store.qdrant_store",
+   "camada": "infrastructure",
+   "funcao": "search",
+   "linha": 60,
+   "linhas": 44,
+   "cc": 8,
+   "cognitiva": 8
+  },
+  {
+   "modulo": "src.application.use_cases.ingest_document",
+   "camada": "application",
+   "funcao": "_chunk_text",
+   "linha": 98,
+   "linhas": 24,
+   "cc": 6,
+   "cognitiva": 7
+  },
+  {
+   "modulo": "src.application.use_cases.ingest_document",
+   "camada": "application",
+   "funcao": "execute",
+   "linha": 44,
+   "linhas": 52,
+   "cc": 7,
+   "cognitiva": 7
+  },
+  {
+   "modulo": "src.infrastructure.llm.http_chat_llm",
+   "camada": "infrastructure",
+   "funcao": "generate",
+   "linha": 68,
+   "linhas": 134,
+   "cc": 8,
+   "cognitiva": 7
+  },
+  {
+   "modulo": "src.api.routes.documents",
+   "camada": "api",
+   "funcao": "ingest_document",
+   "linha": 75,
+   "linhas": 99,
+   "cc": 7,
+   "cognitiva": 6
+  },
+  {
+   "modulo": "src.infrastructure.embeddings.local_embedding",
+   "camada": "infrastructure",
+   "funcao": "_embed_single",
+   "linha": 20,
+   "linhas": 13,
+   "cc": 6,
+   "cognitiva": 6
+  },
+  {
+   "modulo": "src.api.routes.documents",
+   "camada": "api",
+   "funcao": "_parse_metadata_field",
+   "linha": 176,
+   "linhas": 12,
+   "cc": 6,
+   "cognitiva": 5
+  },
+  {
+   "modulo": "src.infrastructure.documents.text_extraction",
+   "camada": "infrastructure",
+   "funcao": "_run_libreoffice_convert",
+   "linha": 164,
+   "linhas": 27,
+   "cc": 6,
+   "cognitiva": 5
+  },
+  {
+   "modulo": "src.api.routes.conversations",
+   "camada": "api",
+   "funcao": "chat_with_assistant",
+   "linha": 214,
+   "linhas": 69,
+   "cc": 5,
+   "cognitiva": 4
+  },
+  {
+   "modulo": "src.domain.entities",
+   "camada": "domain",
+   "funcao": "__post_init__",
+   "linha": 36,
+   "linhas": 9,
+   "cc": 5,
+   "cognitiva": 4
+  },
+  {
+   "modulo": "src.infrastructure.documents.text_extraction",
+   "camada": "infrastructure",
+   "funcao": "_extract_doc_text",
+   "linha": 116,
+   "linhas": 18,
+   "cc": 4,
+   "cognitiva": 4
+  },
+  {
+   "modulo": "src.infrastructure.llm.fake_llm",
+   "camada": "infrastructure",
+   "funcao": "generate",
+   "linha": 7,
+   "linhas": 14,
+   "cc": 5,
+   "cognitiva": 4
+  },
+  {
+   "modulo": "src.api.main",
+   "camada": "api",
+   "funcao": "_ensure_incremental_columns",
+   "linha": 98,
+   "linhas": 14,
+   "cc": 4,
+   "cognitiva": 3
+  },
+  {
+   "modulo": "src.api.routes.assistants",
+   "camada": "api",
+   "funcao": "list_assistant_conversations",
+   "linha": 117,
+   "linhas": 38,
+   "cc": 4,
+   "cognitiva": 3
+  }
+ ],
+ "piores_mi": [
+  {
+   "modulo": "src.infrastructure.database.repositories",
+   "arquivo": "src/infrastructure/database/repositories.py",
+   "camada": "infrastructure",
+   "mi": 25.7,
+   "halstead_volume": 225.2,
+   "cc_total": 38,
+   "loc": 293,
+   "sloc": 261,
+   "comments": 0,
+   "multi": 0,
+   "blank": 32
+  },
+  {
+   "modulo": "src.infrastructure.documents.text_extraction",
+   "arquivo": "src/infrastructure/documents/text_extraction.py",
+   "camada": "infrastructure",
+   "mi": 27.25,
+   "halstead_volume": 461.8,
+   "cc_total": 40,
+   "loc": 200,
+   "sloc": 171,
+   "comments": 0,
+   "multi": 0,
+   "blank": 29
+  },
+  {
+   "modulo": "src.api.routes.conversations",
+   "arquivo": "src/api/routes/conversations.py",
+   "camada": "api",
+   "mi": 34.45,
+   "halstead_volume": 28.4,
+   "cc_total": 20,
+   "loc": 282,
+   "sloc": 260,
+   "comments": 0,
+   "multi": 0,
+   "blank": 22
+  },
+  {
+   "modulo": "src.application.use_cases.ingest_document",
+   "arquivo": "src/application/use_cases/ingest_document.py",
+   "camada": "application",
+   "mi": 37.72,
+   "halstead_volume": 201.2,
+   "cc_total": 14,
+   "loc": 121,
+   "sloc": 107,
+   "comments": 0,
+   "multi": 0,
+   "blank": 14
+  },
+  {
+   "modulo": "src.application.use_cases.chat_with_assistant",
+   "arquivo": "src/application/use_cases/chat_with_assistant.py",
+   "camada": "application",
+   "mi": 38.44,
+   "halstead_volume": 100.1,
+   "cc_total": 22,
+   "loc": 312,
+   "sloc": 279,
+   "comments": 6,
+   "multi": 0,
+   "blank": 27
+  },
+  {
+   "modulo": "src.infrastructure.vector_store.qdrant_store",
+   "arquivo": "src/infrastructure/vector_store/qdrant_store.py",
+   "camada": "infrastructure",
+   "mi": 39.07,
+   "halstead_volume": 125.3,
+   "cc_total": 18,
+   "loc": 111,
+   "sloc": 102,
+   "comments": 0,
+   "multi": 0,
+   "blank": 9
+  },
+  {
+   "modulo": "src.domain.entities",
+   "arquivo": "src/domain/entities.py",
+   "camada": "domain",
+   "mi": 41.96,
+   "halstead_volume": 134.0,
+   "cc_total": 13,
+   "loc": 97,
+   "sloc": 79,
+   "comments": 0,
+   "multi": 0,
+   "blank": 18
+  },
+  {
+   "modulo": "src.api.routes.documents",
+   "arquivo": "src/api/routes/documents.py",
+   "camada": "api",
+   "mi": 42.98,
+   "halstead_volume": 167.4,
+   "cc_total": 15,
+   "loc": 187,
+   "sloc": 169,
+   "comments": 4,
+   "multi": 0,
+   "blank": 14
+  },
+  {
+   "modulo": "src.domain.value_objects",
+   "arquivo": "src/domain/value_objects.py",
+   "camada": "domain",
+   "mi": 43.39,
+   "halstead_volume": 53.8,
+   "cc_total": 23,
+   "loc": 112,
+   "sloc": 79,
+   "comments": 0,
+   "multi": 0,
+   "blank": 33
+  },
+  {
+   "modulo": "src.api.routes.assistants",
+   "arquivo": "src/api/routes/assistants.py",
+   "camada": "api",
+   "mi": 44.25,
+   "halstead_volume": 11.6,
+   "cc_total": 11,
+   "loc": 154,
+   "sloc": 140,
+   "comments": 0,
+   "multi": 0,
+   "blank": 14
+  }
+ ],
+ "top_cbo": [
+  {
+   "classe": "src.domain.value_objects.AssistantId",
+   "camada": "domain",
+   "metodos": 2,
+   "wmc": 2,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 16,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": true
+  },
+  {
+   "classe": "src.application.use_cases.chat_with_assistant.ChatWithAssistantUseCase",
+   "camada": "application",
+   "metodos": 11,
+   "wmc": 20,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 15,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": false
+  },
+  {
+   "classe": "src.domain.entities.ChatMessage",
+   "camada": "domain",
+   "metodos": 1,
+   "wmc": 2,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 14,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": true
+  },
+  {
+   "classe": "src.application.use_cases.ingest_document.IngestDocumentUseCase",
+   "camada": "application",
+   "metodos": 2,
+   "wmc": 8,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 11,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": false
+  },
+  {
+   "classe": "src.domain.entities.Document",
+   "camada": "domain",
+   "metodos": 1,
+   "wmc": 3,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 8,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": true
+  },
+  {
+   "classe": "src.domain.entities.Conversation",
+   "camada": "domain",
+   "metodos": 1,
+   "wmc": 2,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 8,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": false
+  },
+  {
+   "classe": "src.application.use_cases.register_conversation.RegisterConversationUseCase",
+   "camada": "application",
+   "metodos": 2,
+   "wmc": 3,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 7,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": false
+  },
+  {
+   "classe": "src.domain.entities.Assistant",
+   "camada": "domain",
+   "metodos": 1,
+   "wmc": 5,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 7,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": true
+  },
+  {
+   "classe": "src.domain.interfaces.ConversationRepository",
+   "camada": "domain",
+   "metodos": 6,
+   "wmc": 6,
+   "dit": 1,
+   "noc": 0,
+   "cbo": 7,
+   "lcom4": 6,
+   "abstrata": true,
+   "so_dados": false
+  },
+  {
+   "classe": "src.domain.value_objects.ConversationId",
+   "camada": "domain",
+   "metodos": 2,
+   "wmc": 2,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 7,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": true
+  }
+ ],
+ "top_wmc": [
+  {
+   "classe": "src.application.use_cases.chat_with_assistant.ChatWithAssistantUseCase",
+   "camada": "application",
+   "metodos": 11,
+   "wmc": 20,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 15,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": false
+  },
+  {
+   "classe": "src.infrastructure.vector_store.qdrant_store.QdrantVectorStoreGateway",
+   "camada": "infrastructure",
+   "metodos": 5,
+   "wmc": 18,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 4,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": false
+  },
+  {
+   "classe": "src.infrastructure.database.repositories.PostgresConversationRepository",
+   "camada": "infrastructure",
+   "metodos": 7,
+   "wmc": 16,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 6,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": false
+  },
+  {
+   "classe": "src.infrastructure.llm.http_chat_llm.HttpChatCompletionsLLM",
+   "camada": "infrastructure",
+   "metodos": 2,
+   "wmc": 12,
+   "dit": 2,
+   "noc": 0,
+   "cbo": 4,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": false
+  },
+  {
+   "classe": "src.infrastructure.embeddings.local_embedding.LocalHashEmbeddingGateway",
+   "camada": "infrastructure",
+   "metodos": 3,
+   "wmc": 10,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 0,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": false
+  },
+  {
+   "classe": "src.infrastructure.database.repositories.PostgresAssistantRepository",
+   "camada": "infrastructure",
+   "metodos": 5,
+   "wmc": 9,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 3,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": false
+  },
+  {
+   "classe": "src.application.use_cases.ingest_document.IngestDocumentUseCase",
+   "camada": "application",
+   "metodos": 2,
+   "wmc": 8,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 11,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": false
+  },
+  {
+   "classe": "src.domain.interfaces.ConversationRepository",
+   "camada": "domain",
+   "metodos": 6,
+   "wmc": 6,
+   "dit": 1,
+   "noc": 0,
+   "cbo": 7,
+   "lcom4": 6,
+   "abstrata": true,
+   "so_dados": false
+  },
+  {
+   "classe": "src.domain.entities.Assistant",
+   "camada": "domain",
+   "metodos": 1,
+   "wmc": 5,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 7,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": true
+  },
+  {
+   "classe": "src.domain.value_objects.CollectionName",
+   "camada": "domain",
+   "metodos": 3,
+   "wmc": 5,
+   "dit": 0,
+   "noc": 0,
+   "cbo": 6,
+   "lcom4": 1,
+   "abstrata": false,
+   "so_dados": false
+  }
+ ]
+}

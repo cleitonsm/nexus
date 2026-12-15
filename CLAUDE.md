@@ -15,6 +15,7 @@ Para implementar qualquer coisa, siga a skill **`desenvolvedor-nexus`** (`.claud
 | Subir a stack | `docker compose up -d --build` |
 | Avaliação do RAG | `scripts/eval.ps1` (PowerShell) ou `scripts/eval.sh` |
 | Portão de qualidade local | `scripts/quality-gate.sh [--fidelidade] [conjunto]` |
+| Métricas de manutenibilidade | `scripts/metrics/collect.sh [pasta]` (mutação e cobertura: `scripts/metrics/README.md`) |
 
 ## Regras que não se negociam
 
@@ -23,6 +24,7 @@ Para implementar qualquer coisa, siga a skill **`desenvolvedor-nexus`** (`.claud
 - Toda busca no Qdrant filtra `user_groups` e `active`; todo caso de uso de rota consulta a `AccessPolicy`. Na collection do resumidor, a busca também exige dono e conversa (`PersonalScope`, ADR 0014) e falha fechada sem eles.
 - Mudança de esquema = nova migração numerada; migração existente nunca é editada.
 - Nunca ler nem gravar `.env`, segredo, token ou documento real. Dados de exemplo são fictícios.
+- Merge só com a definição de pronto cumprida: todos os CTs da SPEC, inclusive E2E e manuais, aprovados antes do merge (skill `desenvolvedor-nexus` e `.github/pull_request_template.md`).
 
 ## Automações do projeto
 

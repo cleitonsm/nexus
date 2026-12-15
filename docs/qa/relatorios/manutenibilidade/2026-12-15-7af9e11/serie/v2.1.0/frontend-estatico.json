@@ -1,0 +1,653 @@
+{
+ "total": {
+  "arquivos_producao": 56,
+  "arquivos_teste": 24,
+  "sloc_producao": 7675,
+  "sloc_teste": 3288,
+  "funcoes": 934,
+  "cc": {
+   "n": 934,
+   "media": 1.57,
+   "mediana": 1,
+   "p90": 3,
+   "max": 20
+  },
+  "cc_acima_10": 1,
+  "cc_acima_20": 0,
+  "cognitiva_acima_15": 1,
+  "duplicacao_linhas": 12,
+  "duplicacao_pct": 0.16,
+  "violacoes": 2,
+  "dependencias_entre_features": 0
+ },
+ "por_grupo": {
+  "app(raiz)": {
+   "funcoes": 1,
+   "sloc": 73,
+   "cc": {
+    "n": 1,
+    "media": 1,
+    "mediana": 1,
+    "p90": 1,
+    "max": 1
+   },
+   "cc_acima_10": 0,
+   "cognitiva": {
+    "n": 1,
+    "media": 0,
+    "mediana": 0,
+    "p90": 0,
+    "max": 0
+   },
+   "cognitiva_acima_15": 0
+  },
+  "core": {
+   "funcoes": 112,
+   "sloc": 1006,
+   "cc": {
+    "n": 112,
+    "media": 1.77,
+    "mediana": 1,
+    "p90": 4,
+    "max": 8
+   },
+   "cc_acima_10": 0,
+   "cognitiva": {
+    "n": 112,
+    "media": 0.94,
+    "mediana": 0,
+    "p90": 3,
+    "max": 12
+   },
+   "cognitiva_acima_15": 0
+  },
+  "features": {
+   "funcoes": 61,
+   "sloc": 778,
+   "cc": {
+    "n": 61,
+    "media": 1.61,
+    "mediana": 1,
+    "p90": 3,
+    "max": 4
+   },
+   "cc_acima_10": 0,
+   "cognitiva": {
+    "n": 61,
+    "media": 0.89,
+    "mediana": 1,
+    "p90": 2,
+    "max": 5
+   },
+   "cognitiva_acima_15": 0
+  },
+  "pages": {
+   "funcoes": 159,
+   "sloc": 1149,
+   "cc": {
+    "n": 159,
+    "media": 1.74,
+    "mediana": 1,
+    "p90": 3,
+    "max": 20
+   },
+   "cc_acima_10": 1,
+   "cognitiva": {
+    "n": 159,
+    "media": 0.81,
+    "mediana": 0,
+    "p90": 2,
+    "max": 16
+   },
+   "cognitiva_acima_15": 1
+  },
+  "shared": {
+   "funcoes": 111,
+   "sloc": 1658,
+   "cc": {
+    "n": 111,
+    "media": 2.65,
+    "mediana": 2,
+    "p90": 5,
+    "max": 10
+   },
+   "cc_acima_10": 0,
+   "cognitiva": {
+    "n": 111,
+    "media": 1.7,
+    "mediana": 1,
+    "p90": 5,
+    "max": 14
+   },
+   "cognitiva_acima_15": 0
+  },
+  "shell": {
+   "funcoes": 45,
+   "sloc": 323,
+   "cc": {
+    "n": 45,
+    "media": 1.71,
+    "mediana": 1,
+    "p90": 3,
+    "max": 7
+   },
+   "cc_acima_10": 0,
+   "cognitiva": {
+    "n": 45,
+    "media": 0.82,
+    "mediana": 0,
+    "p90": 2,
+    "max": 7
+   },
+   "cognitiva_acima_15": 0
+  },
+  "store": {
+   "funcoes": 443,
+   "sloc": 2651,
+   "cc": {
+    "n": 443,
+    "media": 1.18,
+    "mediana": 1,
+    "p90": 2,
+    "max": 7
+   },
+   "cc_acima_10": 0,
+   "cognitiva": {
+    "n": 443,
+    "media": 0.28,
+    "mediana": 0,
+    "p90": 1,
+    "max": 9
+   },
+   "cognitiva_acima_15": 0
+  },
+  "src(raiz)": {
+   "funcoes": 2,
+   "sloc": 37,
+   "cc": {
+    "n": 2,
+    "media": 1,
+    "mediana": 1,
+    "p90": 1,
+    "max": 1
+   },
+   "cc_acima_10": 0,
+   "cognitiva": {
+    "n": 2,
+    "media": 0,
+    "mediana": 0,
+    "p90": 0,
+    "max": 0
+   },
+   "cognitiva_acima_15": 0
+  }
+ },
+ "martin": [
+  {
+   "pacote": "app(raiz)",
+   "arquivos": 2,
+   "ca": 1,
+   "ce": 12,
+   "I": 0.923
+  },
+  {
+   "pacote": "core/auth",
+   "arquivos": 8,
+   "ca": 12,
+   "ce": 2,
+   "I": 0.143
+  },
+  {
+   "pacote": "core/services",
+   "arquivos": 1,
+   "ca": 3,
+   "ce": 4,
+   "I": 0.571
+  },
+  {
+   "pacote": "features/assistants",
+   "arquivos": 3,
+   "ca": 1,
+   "ce": 8,
+   "I": 0.889
+  },
+  {
+   "pacote": "features/home",
+   "arquivos": 1,
+   "ca": 1,
+   "ce": 2,
+   "I": 0.667
+  },
+  {
+   "pacote": "pages",
+   "arquivos": 7,
+   "ca": 1,
+   "ce": 17,
+   "I": 0.944
+  },
+  {
+   "pacote": "shared/assistants",
+   "arquivos": 1,
+   "ca": 5,
+   "ce": 3,
+   "I": 0.375
+  },
+  {
+   "pacote": "shared/chat",
+   "arquivos": 1,
+   "ca": 2,
+   "ce": 2,
+   "I": 0.5
+  },
+  {
+   "pacote": "shared/dialogs",
+   "arquivos": 2,
+   "ca": 1,
+   "ce": 0,
+   "I": 0
+  },
+  {
+   "pacote": "shared/documents",
+   "arquivos": 2,
+   "ca": 5,
+   "ce": 1,
+   "I": 0.167
+  },
+  {
+   "pacote": "shared/groups",
+   "arquivos": 2,
+   "ca": 1,
+   "ce": 1,
+   "I": 0.5
+  },
+  {
+   "pacote": "shared/home",
+   "arquivos": 1,
+   "ca": 3,
+   "ce": 1,
+   "I": 0.25
+  },
+  {
+   "pacote": "shared/icons",
+   "arquivos": 2,
+   "ca": 1,
+   "ce": 0,
+   "I": 0
+  },
+  {
+   "pacote": "shared/llm",
+   "arquivos": 1,
+   "ca": 4,
+   "ce": 1,
+   "I": 0.2
+  },
+  {
+   "pacote": "shared/models",
+   "arquivos": 1,
+   "ca": 24,
+   "ce": 0,
+   "I": 0
+  },
+  {
+   "pacote": "shared/pipes",
+   "arquivos": 2,
+   "ca": 1,
+   "ce": 0,
+   "I": 0
+  },
+  {
+   "pacote": "shared/tooltip",
+   "arquivos": 2,
+   "ca": 1,
+   "ce": 0,
+   "I": 0
+  },
+  {
+   "pacote": "shell",
+   "arquivos": 2,
+   "ca": 1,
+   "ce": 11,
+   "I": 0.917
+  },
+  {
+   "pacote": "src(raiz)",
+   "arquivos": 2,
+   "ca": 0,
+   "ce": 10,
+   "I": 1
+  },
+  {
+   "pacote": "store",
+   "arquivos": 13,
+   "ca": 15,
+   "ce": 11,
+   "I": 0.423
+  }
+ ],
+ "violacoes": [
+  {
+   "regra": "core nao depende de features/pages/shell/shared (exceto modelos)",
+   "origem": "src/app/core/services/nexus-api.service.ts",
+   "destino": "src/app/shared/assistants/assistant-profile.ts"
+  },
+  {
+   "regra": "core nao depende de features/pages/shell/shared (exceto modelos)",
+   "origem": "src/app/core/services/nexus-api.service.ts",
+   "destino": "src/app/shared/chat/chat-stream.ts"
+  }
+ ],
+ "duplicacao_por_arquivo": [
+  [
+   "src/app/pages/feedback-page.component.ts",
+   6
+  ],
+  [
+   "src/app/pages/usage-page.component.ts",
+   6
+  ]
+ ],
+ "top_cc": [
+  {
+   "arquivo": "src/app/pages/llm-credentials-page.component.ts",
+   "pacote": "pages",
+   "funcao": "save",
+   "linha": 192,
+   "linhas": 50,
+   "cc": 20,
+   "cognitiva": 16,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/chat/chat-stream.ts",
+   "pacote": "shared/chat",
+   "funcao": "toEvent",
+   "linha": 73,
+   "linhas": 21,
+   "cc": 10,
+   "cognitiva": 6,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/documents/document-lifecycle.ts",
+   "pacote": "shared/documents",
+   "funcao": "describeApiError",
+   "linha": 103,
+   "linhas": 19,
+   "cc": 10,
+   "cognitiva": 8,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/llm/llm-config.ts",
+   "pacote": "shared/llm",
+   "funcao": "modelsFromRows",
+   "linha": 66,
+   "linhas": 35,
+   "cc": 10,
+   "cognitiva": 14,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/llm/llm-config.ts",
+   "pacote": "shared/llm",
+   "funcao": "parseConflict",
+   "linha": 122,
+   "linhas": 20,
+   "cc": 10,
+   "cognitiva": 7,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/pages/audit-page.component.ts",
+   "pacote": "pages",
+   "funcao": "summary",
+   "linha": 109,
+   "linhas": 23,
+   "cc": 9,
+   "cognitiva": 8,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/chat/chat-stream.ts",
+   "pacote": "shared/chat",
+   "funcao": "parseEventBlock",
+   "linha": 45,
+   "linhas": 27,
+   "cc": 9,
+   "cognitiva": 12,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/home/home-assistants.ts",
+   "pacote": "shared/home",
+   "funcao": "resolveHomeCards",
+   "linha": 29,
+   "linhas": 24,
+   "cc": 9,
+   "cognitiva": 8,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/llm/llm-config.ts",
+   "pacote": "shared/llm",
+   "funcao": "retrievalInputFrom",
+   "linha": 185,
+   "linhas": 31,
+   "cc": 9,
+   "cognitiva": 8,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/core/auth/auth.service.ts",
+   "pacote": "core/auth",
+   "funcao": "renew",
+   "linha": 116,
+   "linhas": 26,
+   "cc": 8,
+   "cognitiva": 12,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/core/auth/oidc-client.ts",
+   "pacote": "core/auth",
+   "funcao": "requestTokens",
+   "linha": 145,
+   "linhas": 27,
+   "cc": 8,
+   "cognitiva": 8,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/documents/index-status.ts",
+   "pacote": "shared/documents",
+   "funcao": "indexNotices",
+   "linha": 26,
+   "linhas": 44,
+   "cc": 8,
+   "cognitiva": 7,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/core/auth/oidc-client.ts",
+   "pacote": "core/auth",
+   "funcao": "completeLogin",
+   "linha": 81,
+   "linhas": 22,
+   "cc": 7,
+   "cognitiva": 6,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/pages/chat-page.component.ts",
+   "pacote": "pages",
+   "funcao": "sendQuestion",
+   "linha": 149,
+   "linhas": 41,
+   "cc": 7,
+   "cognitiva": 7,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/shell/shell.component.ts",
+   "pacote": "shell",
+   "funcao": "createAssistant",
+   "linha": 249,
+   "linhas": 33,
+   "cc": 7,
+   "cognitiva": 7,
+   "tipo": "MethodDeclaration"
+  }
+ ],
+ "top_cognitiva": [
+  {
+   "arquivo": "src/app/pages/llm-credentials-page.component.ts",
+   "pacote": "pages",
+   "funcao": "save",
+   "linha": 192,
+   "linhas": 50,
+   "cc": 20,
+   "cognitiva": 16,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/llm/llm-config.ts",
+   "pacote": "shared/llm",
+   "funcao": "modelsFromRows",
+   "linha": 66,
+   "linhas": 35,
+   "cc": 10,
+   "cognitiva": 14,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/core/auth/auth.service.ts",
+   "pacote": "core/auth",
+   "funcao": "renew",
+   "linha": 116,
+   "linhas": 26,
+   "cc": 8,
+   "cognitiva": 12,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/chat/chat-stream.ts",
+   "pacote": "shared/chat",
+   "funcao": "parseEventBlock",
+   "linha": 45,
+   "linhas": 27,
+   "cc": 9,
+   "cognitiva": 12,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/core/auth/auth.interceptor.ts",
+   "pacote": "core/auth",
+   "funcao": "authInterceptor",
+   "linha": 17,
+   "linhas": 32,
+   "cc": 2,
+   "cognitiva": 10,
+   "tipo": "ArrowFunction"
+  },
+  {
+   "arquivo": "src/app/store/nexus.reducer.ts",
+   "pacote": "store",
+   "funcao": "<anonima>",
+   "linha": 461,
+   "linhas": 26,
+   "cc": 2,
+   "cognitiva": 9,
+   "tipo": "ArrowFunction"
+  },
+  {
+   "arquivo": "src/app/core/auth/oidc-client.ts",
+   "pacote": "core/auth",
+   "funcao": "requestTokens",
+   "linha": 145,
+   "linhas": 27,
+   "cc": 8,
+   "cognitiva": 8,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/pages/audit-page.component.ts",
+   "pacote": "pages",
+   "funcao": "summary",
+   "linha": 109,
+   "linhas": 23,
+   "cc": 9,
+   "cognitiva": 8,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/documents/document-lifecycle.ts",
+   "pacote": "shared/documents",
+   "funcao": "describeApiError",
+   "linha": 103,
+   "linhas": 19,
+   "cc": 10,
+   "cognitiva": 8,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/home/home-assistants.ts",
+   "pacote": "shared/home",
+   "funcao": "resolveHomeCards",
+   "linha": 29,
+   "linhas": 24,
+   "cc": 9,
+   "cognitiva": 8,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/llm/llm-config.ts",
+   "pacote": "shared/llm",
+   "funcao": "retrievalInputFrom",
+   "linha": 185,
+   "linhas": 31,
+   "cc": 9,
+   "cognitiva": 8,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/core/auth/pkce.ts",
+   "pacote": "core/auth",
+   "funcao": "randomString",
+   "linha": 17,
+   "linhas": 15,
+   "cc": 5,
+   "cognitiva": 7,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/pages/chat-page.component.ts",
+   "pacote": "pages",
+   "funcao": "sendQuestion",
+   "linha": 149,
+   "linhas": 41,
+   "cc": 7,
+   "cognitiva": 7,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/documents/index-status.ts",
+   "pacote": "shared/documents",
+   "funcao": "indexNotices",
+   "linha": 26,
+   "linhas": 44,
+   "cc": 8,
+   "cognitiva": 7,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/llm/llm-config.ts",
+   "pacote": "shared/llm",
+   "funcao": "parseConflict",
+   "linha": 122,
+   "linhas": 20,
+   "cc": 10,
+   "cognitiva": 7,
+   "tipo": "FunctionDeclaration"
+  }
+ ]
+}
