@@ -48,3 +48,4 @@ Referência da skill `developing-nexus-code`. Ao mudar rota, porta, fatia NgRx, 
 - 0012: tema de login próprio do Keycloak.
 - 0013: várias credenciais de LLM e configuração por assistente (SPEC-013).
 - 0014: assistente de sistema e documento pessoal (SPEC-018).
+- 0015: GenAI no CI/CD (Nexus DevOps): só o workflow `nexus-devops` tem chave de LLM, e a IA só comenta, nunca bloqueia o pipeline.

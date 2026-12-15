@@ -10,10 +10,13 @@ realizadas; os milestones agrupam as issues por release. As horas seguem o méto
 
 ## [Não lançado]
 
+### Alterado
+
+- ADR 0015 (GenAI no CI/CD, Nexus DevOps) aceita (#54).
+
 Planejado no milestone [v2.4.0](https://github.com/cleitonsm/nexus/milestone/6):
 
 - CT-88: seletor de idioma no login do Keycloak (#53).
-- Decisão sobre a ADR 0015, Nexus DevOps (#54).
 - Citações do resumidor em documento pequeno (#55).
 - Respostas 401/402 do provedor de LLM como falha definitiva (#56).
 - Título das conversas do resumidor nos Recentes (#57).

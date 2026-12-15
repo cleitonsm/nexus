@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposta em 2026-11-17, aguardando aprovação. Não altera a [SPEC-006](../../especificacao/specs/SPEC-006-operacao-e-governanca.md)
+**Aceita** em 2026-12-15 por Cleiton Medeiros, depois das execuções reais do Nexus DevOps (PRs #18 e #22; issue #54). Histórico: proposta em 2026-11-17. Não altera a [SPEC-006](../../especificacao/specs/SPEC-006-operacao-e-governanca.md)
 D4 para o workflow `ci`: ele continua sem chave de LLM. Esta ADR cria uma exceção restrita ao workflow
 `nexus-devops`.
 

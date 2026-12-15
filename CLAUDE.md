@@ -32,4 +32,4 @@ Toda mudança segue o processo da skill **`conducting-nexus-specs`**: do pedido 
 - Skills (`.claude/skills/`, espelhadas em `.cursor/skills/`): `conducting-nexus-specs` (processo SDD de ponta a ponta), `developing-nexus-code` (implementação), `measuring-nexus-maintainability` (métricas e comparação com a linha de base), `creating-nexus-migrations <sufixo>` (migração Alembic) e `generating-nexus-integration-tests <cenarios|erros|dados> <alvo>` (prompts de GenAI para testes de integração).
 - Subagentes: `architecture-guard` (fronteiras e ADRs) e `rag-quality-reviewer` (pipeline RAG).
 - MCP (`.mcp.json`): `context7` (documentação atual), `playwright` (navegador), `postgres` (somente leitura no banco local; ver `.claude/mcp/README.md`).
-- Nexus DevOps, GenAI no CI/CD (ADR 0015, proposta): `.github/workflows/nexus-devops.yml`, agente em `scripts/nexus_devops/` e guia em `docs/infraestrutura/nexus-devops.md`. A IA só comenta; nunca bloqueia o pipeline.
+- Nexus DevOps, GenAI no CI/CD (ADR 0015, aceita): `.github/workflows/nexus-devops.yml`, agente em `scripts/nexus_devops/` e guia em `docs/infraestrutura/nexus-devops.md`. A IA só comenta; nunca bloqueia o pipeline.
