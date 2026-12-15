@@ -10,6 +10,14 @@ realizadas; os milestones agrupam as issues por release. As horas seguem o méto
 
 ## [Não lançado]
 
+### Adicionado
+
+- SPEC-020, medição contínua de manutenibilidade (#72): job `maintainability` no CI, que
+  mede cada PR, comenta a variação contra a `main` e bloqueia só regressão objetiva (violação
+  de camada nova, cobertura de domínio + aplicação < 80%, função com ciclomática > 20);
+  `scripts/metrics/compare.py`; perfil `qualidade` do Compose com o SonarQube local
+  (ADR 0016) e `scripts/metrics/sonar.sh`; relatório de manutenibilidade a cada release.
+
 ### Alterado
 
 - ADR 0015 (GenAI no CI/CD, Nexus DevOps) aceita (#54).

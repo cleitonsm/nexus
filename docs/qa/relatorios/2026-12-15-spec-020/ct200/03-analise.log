@@ -1,0 +1,136 @@
+﻿1/4 Subindo o SonarQube (perfil qualidade)...
+ Container nexus-spec020-sonarqube-1 Running 
+2/4 Analisando backend e frontend...
+ Container nexus-spec020-sonarqube-1 Running 
+ Container nexus-spec020-sonar-scanner-run-af55f27aca0d Creating 
+ Container nexus-spec020-sonar-scanner-run-af55f27aca0d Created 
+19:42:57.569 INFO  Scanner configuration file: /opt/sonar-scanner/conf/sonar-scanner.properties
+19:42:57.575 INFO  Project root configuration file: /usr/src/sonar-project.properties
+19:42:57.601 INFO  SonarScanner CLI 8.0.1.6346
+19:42:57.609 INFO  Linux 5.15.167.4-microsoft-standard-WSL2 amd64
+19:42:59.353 INFO  Communicating with SonarQube Community Build 26.11.0.134175
+19:42:59.354 INFO  JRE provisioning: os[linux], arch[x86_64]
+19:43:02.664 INFO  Starting SonarScanner Engine...
+19:43:02.665 INFO  Java 21.0.13 Eclipse Adoptium (64-bit)
+19:43:03.927 INFO  Load global settings
+19:43:04.135 INFO  Load global settings (done) | time=209ms
+19:43:04.141 INFO  Server id: 147B411E-AaJ7JYsHDLQcaLhxndUZ
+19:43:04.593 INFO  Loading required plugins
+19:43:04.594 INFO  Load plugins index
+19:43:04.618 INFO  Load plugins index (done) | time=23ms
+19:43:04.619 INFO  Load/download plugins
+19:43:05.116 INFO  Load/download plugins (done) | time=497ms
+19:43:05.597 INFO  Load project settings for component key: 'nexus'
+19:43:05.630 INFO  Load project settings for component key: 'nexus' (done) | time=32ms
+19:43:05.645 INFO  Process project properties
+19:43:05.665 INFO  Process project properties (done) | time=20ms
+19:43:05.675 INFO  Project key: nexus
+19:43:05.676 INFO  Base dir: /usr/src
+19:43:05.676 INFO  Working dir: /tmp/.scannerwork
+19:43:06.130 INFO  Load quality profiles
+19:43:07.757 INFO  Load quality profiles (done) | time=1628ms
+19:43:07.782 INFO  Load active rules
+19:43:08.345 INFO  Load active rules (done) | time=562ms
+19:43:08.357 INFO  Load analysis cache
+19:43:08.436 INFO  Load analysis cache | time=80ms
+19:43:08.536 INFO  Preprocessing files...
+19:43:09.944 INFO  4 languages detected in 283 preprocessed files (done) | time=1408ms
+19:43:09.945 INFO  108 files ignored because of inclusion/exclusion patterns
+19:43:09.945 INFO  2 directories skipped because of exclusion patterns (content not counted)
+19:43:09.947 INFO  Loading plugins for detected languages
+19:43:09.948 INFO  Load/download plugins
+19:43:17.939 INFO  Load/download plugins (done) | time=7992ms
+19:43:18.183 INFO  Load project repositories
+19:43:18.395 INFO  Load project repositories (done) | time=212ms
+19:43:18.434 INFO  Indexing files...
+19:43:18.434 INFO  Project configuration:
+19:43:18.435 INFO    Excluded sources: frontend/src/**/*.spec.ts, **/node_modules/**, **/dist/**, backend/src/infrastructure/database/alembic/versions/**, frontend/src/**/*.spec.ts
+19:43:18.436 INFO    Included tests: frontend/src/**/*.spec.ts
+19:43:19.777 INFO  283 files indexed (done) | time=1342ms
+19:43:19.779 INFO  Quality profile for css: Sonar way core
+19:43:19.780 INFO  Quality profile for py: Sonar way core
+19:43:19.780 INFO  Quality profile for ts: Sonar way core
+19:43:19.781 INFO  Quality profile for web: Sonar way core
+19:43:19.782 INFO  ------------- Run sensors on module Nexus
+19:43:19.832 INFO  Load metrics repository
+19:43:19.862 INFO  Load metrics repository (done) | time=30ms
+19:43:20.568 INFO  Reflections took 117 ms to scan 1 urls, producing 30 keys and 313 values
+19:43:20.688 INFO  Sensor IaC YAML File Type Classification Sensor [iac]
+19:43:20.696 INFO  Sensor IaC YAML File Type Classification Sensor [iac] (done) | time=7ms
+19:43:20.697 INFO  Sensor IaC hadolint report Sensor [iac]
+19:43:20.697 INFO  Sensor IaC hadolint report Sensor [iac] (done) | time=0ms
+19:43:20.698 INFO  Sensor Java Config Sensor [iac]
+19:43:20.698 INFO  There are no files to be analyzed for the Java language
+19:43:20.698 INFO  Sensor Java Config Sensor [iac] (done) | time=0ms
+19:43:20.699 INFO  Sensor IaC Docker Sensor [iac]
+19:43:20.714 INFO  There are no files to be analyzed for the Docker language
+19:43:20.714 INFO  Sensor IaC Docker Sensor [iac] (done) | time=16ms
+19:43:20.715 INFO  Sensor Python Sensor [python]
+19:43:25.658 INFO  Starting global symbols computation
+19:43:25.662 INFO  163 source files to be analyzed
+19:43:28.308 INFO  163/163 source files have been analyzed
+19:43:28.310 INFO  Finished step global symbols computation in 2649ms
+19:43:28.513 INFO  Starting rules execution
+19:43:28.513 INFO  163 source files to be analyzed
+19:43:32.377 INFO  163/163 source files have been analyzed
+19:43:32.378 INFO  Finished step rules execution in 3864ms
+19:43:32.378 INFO  The Python analyzer was able to leverage cached data from previous analyses for 0 out of 163 files. These files were not parsed.
+19:43:32.382 INFO  Sensor Python Sensor [python] (done) | time=11667ms
+19:43:32.383 INFO  Sensor Cobertura Sensor for Python coverage [python]
+19:43:33.978 INFO  Sensor Cobertura Sensor for Python coverage [python] (done) | time=1596ms
+19:43:33.978 INFO  Sensor PythonXUnitSensor [python]
+19:43:35.508 INFO  Sensor PythonXUnitSensor [python] (done) | time=1530ms
+19:43:35.508 INFO  Sensor Python Dependency Sensor [python]
+19:43:35.513 INFO  Sensor Python Dependency Sensor [python] (done) | time=4ms
+19:43:35.513 INFO  Sensor HTML [web]
+19:43:35.909 INFO  Sensor HTML [web] (done) | time=396ms
+19:43:35.910 INFO  Sensor TextAndSecretsSensor [text]
+19:43:35.948 INFO  Available processors: 12
+19:43:35.949 INFO  Using 12 threads for analysis.
+19:43:36.251 INFO  Start fetching files for the text and secrets analysis
+19:43:36.259 INFO  Using Git CLI to retrieve dirty files
+19:43:36.266 WARN  Retrieving only language associated files, make sure to run the analysis inside a git repository to make use of inclusions specified via "sonar.text.inclusions"
+19:43:36.268 INFO  Starting the text and secrets analysis
+19:43:36.271 INFO  265 source files to be analyzed for the text and secrets analysis
+19:43:36.876 INFO  265/265 source files have been analyzed for the text and secrets analysis
+19:43:36.879 INFO  Sensor TextAndSecretsSensor [text] (done) | time=969ms
+19:43:36.885 INFO  ------------- Run sensors on project
+19:43:37.099 INFO  Sensor JavaScript/TypeScript/CSS analysis [javascript]
+19:43:37.422 INFO  Detected os: Linux arch: amd64 alpine: false. Platform: LINUX_X64
+19:43:37.423 INFO  Deploy location /opt/sonar-scanner/.sonar/js/node-runtime, tagetRuntime: /opt/sonar-scanner/.sonar/js/node-runtime/node,  version: /opt/sonar-scanner/.sonar/js/node-runtime/version.txt
+19:43:40.281 INFO  Using embedded Node.js runtime.
+19:43:40.281 INFO  Using Node.js executable: '/opt/sonar-scanner/.sonar/js/node-runtime/node'.
+19:43:43.820 INFO  Memory configuration: OS (7865 MB), Node.js (2240 MB).
+19:43:52.604 INFO  gRPC analyze-project server listening on 127.0.0.1:43961
+19:43:52.999 INFO  Plugin version: [14.3.0.46350]
+19:43:54.389 INFO  Found 1 tsconfig.json file(s): [/usr/src/frontend/tsconfig.json]
+19:44:11.434 INFO  102 source files to be analyzed
+19:44:11.435 INFO  Creating TypeScript(6.0.3) program with configuration file /usr/src/frontend/tsconfig.json [lib: lib.es2022.d.ts, lib.dom.d.ts]
+19:44:11.435 INFO  Analyzing 91 file(s) from tsconfig /usr/src/frontend/tsconfig.json (159 total files in program)
+19:44:11.436 INFO  102/102 source files have been analyzed
+19:44:11.451 INFO  Hit the cache for 0 out of 101
+19:44:11.452 INFO  Miss the cache for 101 out of 101: ANALYSIS_MODE_INELIGIBLE [101/101]
+19:44:11.452 INFO  Sensor JavaScript/TypeScript/CSS analysis [javascript] (done) | time=34352ms
+19:44:11.452 INFO  Sensor IaC Project Sensor [iac]
+19:44:11.455 INFO  Sensor IaC Project Sensor [iac] (done) | time=2ms
+19:44:11.455 INFO  Sensor Zero Coverage Sensor
+19:44:11.540 INFO  Sensor Zero Coverage Sensor (done) | time=85ms
+19:44:11.541 INFO  ------------- Gather SCA dependencies on project
+19:44:11.562 INFO  Dependency analysis skipped
+19:44:11.564 INFO  SCM Publisher is disabled
+19:44:11.619 INFO  CPD Executor 16 files had no CPD blocks
+19:44:11.619 INFO  CPD Executor Calculating CPD for 221 files
+19:44:11.746 INFO  CPD Executor CPD calculation finished (done) | time=126ms
+19:44:12.947 INFO  Analysis report generated in 1181ms, dir size=4.3 MB
+19:44:13.820 INFO  Analysis report compressed in 873ms, zip size=2.5 MB
+19:44:14.131 INFO  Analysis report uploaded in 311ms
+19:44:14.133 INFO  ANALYSIS SUCCESSFUL, you can find the results at: http://sonarqube:9000/dashboard?id=nexus
+19:44:14.134 INFO  Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+19:44:14.135 INFO  More about the report processing at http://sonarqube:9000/api/ce/task?id=2a04957f-20f7-475d-8c3a-67556cd612e1
+19:44:14.407 INFO  Analysis total time: 1:11.651 min
+19:44:14.410 INFO  SonarScanner Engine completed successfully
+19:44:14.442 INFO  EXECUTION SUCCESS
+19:44:14.451 INFO  Total time: 1:16.883s
+3/4 Esperando o processamento da analise...
+4/4 Gravando as medidas em docs/qa/relatorios/2026-12-15-spec-020/ct200/sonar.json...
+Pronto. sqale_index em minutos; sqale_rating 1=A a 5=E. Para desligar: docker compose --profile qualidade stop sonarqube

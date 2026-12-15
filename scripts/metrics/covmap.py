@@ -1,6 +1,6 @@
 """Cobertura de linhas por modulo de teste, so com a biblioteca padrao (3.12+).
 
-Uso (de dentro de backend/): python3 covmap.py <saida.json> [prefixo=src/]
+Uso (de dentro de backend/): python3 covmap.py <saida.json> [prefixo=src/] [--resumo cobertura.json]
 Roda os testes unitarios que importam neste ambiente e registra, com
 sys.monitoring (evento LINE), quais linhas de src/ cada modulo de teste
 executa. Linhas executaveis = linhas que o compilador associa a bytecode
@@ -17,7 +17,13 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path.cwd()
-PREFIX = sys.argv[2] if len(sys.argv) > 2 else "src/"
+ARGS = [a for a in sys.argv[1:]]
+RESUMO = None
+if "--resumo" in ARGS:  # cobertura por camada, lida pelo compare.py (SPEC-020)
+    _i = ARGS.index("--resumo")
+    RESUMO = ARGS[_i + 1]
+    del ARGS[_i:_i + 2]
+PREFIX = ARGS[1] if len(ARGS) > 1 else "src/"
 TOOL = sys.monitoring.COVERAGE_ID
 current = {"mod": None}
 hits = defaultdict(lambda: defaultdict(set))  # arquivo -> linha -> {modulos de teste}
@@ -85,7 +91,7 @@ class Result(unittest.TextTestResult):
 
 
 def main():
-    out = Path(sys.argv[1])
+    out = Path(ARGS[0])
     sys.monitoring.use_tool_id(TOOL, "covmap")
     sys.monitoring.register_callback(TOOL, sys.monitoring.events.LINE, on_line)
     sys.monitoring.set_events(TOOL, sys.monitoring.events.LINE)
@@ -127,6 +133,19 @@ def main():
                 modulos_que_nao_importam=sorted(set(b.split(".")[-1] for b in broken)),
                 arquivos=files)
     out.write_text(json.dumps(data), encoding="utf-8")
+    if RESUMO:
+        layers = {}
+        for f, v in files.items():
+            parts = f.split("/")
+            if len(parts) > 2:
+                c, e = layers.get(parts[1], (0, 0))
+                layers[parts[1]] = (c + v["cobertas"], e + v["executaveis"])
+        dc = sum(layers.get(k, (0, 0))[0] for k in ("domain", "application"))
+        de = sum(layers.get(k, (0, 0))[1] for k in ("domain", "application"))
+        resumo = dict(dominio_mais_aplicacao_pct=round(100 * dc / de, 1) if de else None,
+                      por_camada={k: round(100 * c / e, 1) if e else None for k, (c, e) in sorted(layers.items())},
+                      testes_executados=data["testes_executados"], falhas=data["falhas"], erros=data["erros"])
+        Path(RESUMO).write_text(json.dumps(resumo, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({k: data[k] for k in ("testes_executados", "falhas", "erros", "pulados")}),
           len(data["modulos_que_nao_importam"]), "modulos sem importar")
 

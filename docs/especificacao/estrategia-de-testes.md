@@ -192,6 +192,14 @@ infraestrutura e poucos roteiros ponta a ponta.
 | CT-156 | Unitário | Aviso do caminho estrutural: documentos lidos sanitizados, redação em vigor, omissão por último; caminho híbrido sem o aviso | RF-124, RN-68 |
 | CT-157 | Manual + Unitário | Constituição real, depois de reindexar: "art. 5 do CDC" não responde com a Constituição; "Explique o artigo 6" traz um caput só. ADCT e redação antiga com o PDF fictício `carta-ficticia-valteria.pdf` (no chat e em `FictitiousPdfTestCase`) | SPEC-019 |
 | CT-158 | Avaliação | `nexus-docs`, `nexus-docs-ampliado` e `normativo-ficticio` sem regressão acima da tolerância | SPEC-019 |
+| CT-159 | Unitário | `compare.py`: violação de camada fora da linha de base bloqueia e sai com 1 (`test_metrics_compare.py`) | SPEC-020 |
+| CT-160 | Unitário | `compare.py`: exceção registrada do `langgraph` (presente na linha de base) não bloqueia; violação removida aparece como melhora | SPEC-020 |
+| CT-161 | Unitário | `compare.py`: cobertura de domínio + aplicação 79,9% bloqueia; 80,0% e 80,1% não; sem `cobertura.json`, aviso | SPEC-020 |
+| CT-162 | Unitário | `compare.py`: função nova ou alterada com ciclomática 21 bloqueia; 20 e 11 só comentam; 10 não aparece; cognitiva 16 comenta, 15 não | SPEC-020 |
+| CT-163 | CI na branch | Job `maintainability` num PR real em até 10 min; mutação dos módulos alterados; processo medido no checkout do PR (`test_metrics_process.py`); bloqueio validado num PR descartável | SPEC-020 |
+| CT-164 | CI na branch | Comentário no PR com a origem da linha de base, editado a cada push sem duplicar | SPEC-020 |
+| CT-165 | Manual | Relatório da release pelo procedimento da skill `measuring-nexus-maintainability` (seção 4) | SPEC-020 |
+| CT-200 | Manual | Perfil `qualidade`: SonarQube só em `127.0.0.1`, `sonar.sh` analisa backend e frontend e grava `sonar.json`; `SONAR_TOKEN` fora do git | SPEC-020 |
 | CT-139 a CT-152 | SPEC-018 | Resumidor de documentos: roteamento, lotes e tamanho do resumo, cartão fixo, acesso e RN-55, envio, worker (contagem, escopo, resumo hierárquico), finalidade, API, Qdrant com escopo pessoal, migração `0013`, Vitest, E2E e roteiro manual. A tabela completa está na [SPEC-018](specs/SPEC-018-resumidor-de-documentos.md#estratégia-de-testes) | RF-112 a RF-120 |
 
 ---

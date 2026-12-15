@@ -17,7 +17,7 @@ O script diz se o arquivo é hotspot e quais funções dele já passam dos limit
 
 ## 2. Na verificação (F6): medir e comparar
 
-Ciclo: medir → comparar → corrigir → repetir até não haver regressão.
+Ciclo: medir → comparar → corrigir → repetir até não haver regressão. No PR, o job `maintainability` do CI faz o mesmo contra o último resultado da `main` e comenta a variação; aqui a comparação é mais rígida (definição de pronto).
 
 ```bash
 scripts/metrics/collect.sh /tmp/metricas
@@ -43,10 +43,18 @@ python3 ../scripts/metrics/mutate.py /tmp/covmap.json /tmp/mutacao.json --alvo s
 ## 4. Na release (F10): novo relatório
 
 ```bash
-scripts/metrics/collect.sh
+D=docs/qa/relatorios/manutenibilidade/$(date +%F)-$(git rev-parse --short HEAD)
+scripts/metrics/collect.sh "$D"
+cd backend
+python3 ../scripts/metrics/covmap.py /tmp/covmap.json --resumo "../$D/cobertura.json"
+python3 ../scripts/metrics/mutate.py /tmp/covmap.json "../$D/mutacao-dominio.json" --alvo src/domain
+python3 ../scripts/metrics/mutate.py /tmp/covmap.json "../$D/mutacao-aplicacao.json" --alvo src/application
+cd ..
+SONAR_TOKEN=<token> scripts/metrics/sonar.sh "$D"   # SQALE e duplicação (perfil qualidade, ADR 0016)
+python3 scripts/metrics/compare.py <relatório-anterior> "$D" --markdown "$D/comparacao.md"
 ```
 
-Grava em `docs/qa/relatorios/manutenibilidade/<data>-<commit>/`. Acrescente a mutação (`mutacao-dominio.json` e `mutacao-aplicacao.json`) e um `resumo.md` no formato do relatório anterior, comparando com ele. Esse relatório vira a nova linha de base quando o PR da release é mesclado.
+Escreva o `resumo.md` no formato do relatório anterior, com a `comparacao.md` e o `sonar.json`. A mutação inteira leva cerca de 20 minutos. O relatório entra no PR da release. No CI, a linha de base dos PRs é o artefato `metricas-main` do último run da `main` (SPEC-020); o relatório versionado serve de reserva e de histórico.
 
 ## Interpretação
 

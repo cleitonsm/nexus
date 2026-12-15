@@ -27,6 +27,17 @@ def git(repo, *args):
                           encoding="utf-8", errors="replace", check=True).stdout
 
 
+def main_ref(repo) -> str:
+    """Referência da main: `main` local ou, no checkout de um PR (HEAD destacado), `origin/main`."""
+    for ref in ("main", "origin/main"):
+        ok = subprocess.run(["git", "-C", str(repo), "rev-parse", "--verify", "--quiet", ref + "^{commit}"],
+                            capture_output=True).returncode == 0
+        if ok:
+            return ref
+    raise SystemExit("Nem 'main' nem 'origin/main' existem neste repositório. "
+                     "Rode 'git fetch origin main' (no Actions: checkout com fetch-depth: 0).")
+
+
 def area(path):
     p = path
     if p.startswith("backend/src/infrastructure/database/alembic/versions/"):
@@ -83,7 +94,8 @@ def main(repo, out):
         sys.exit("Historico raso (clone com --depth): o churn e os PRs ficariam errados. "
                  "Rode 'git fetch --unshallow' ou meca numa copia com o historico completo.")
     # ---------------- PRs
-    merges = git(repo, "log", "--merges", "--first-parent", "main",
+    ref = main_ref(repo)
+    merges = git(repo, "log", "--merges", "--first-parent", ref,
                  "--format=%H|%aI|%s").strip().splitlines()
     prs = []
     for line in merges:
@@ -118,7 +130,7 @@ def main(repo, out):
     prs.sort(key=lambda p: p["merge"])
 
     # ---------------- commits (para SPEC, churn e acoplamento)
-    log = git(repo, "log", "main", "--no-merges", "--format=@@%H|%aI|%s", "--numstat")
+    log = git(repo, "log", ref, "--no-merges", "--format=@@%H|%aI|%s", "--numstat")
     commits = []
     cur = None
     for line in log.splitlines():

@@ -15,7 +15,8 @@ Toda mudança segue o processo da skill **`conducting-nexus-specs`**: do pedido 
 | Subir a stack | `docker compose up -d --build` |
 | Avaliação do RAG | `scripts/eval.ps1` (PowerShell) ou `scripts/eval.sh` |
 | Portão de qualidade local | `scripts/quality-gate.sh [--fidelidade] [conjunto]` |
-| Métricas de manutenibilidade | `scripts/metrics/collect.sh [pasta]` (mutação e cobertura: `scripts/metrics/README.md`) |
+| Métricas de manutenibilidade | `scripts/metrics/collect.sh [pasta]` e `scripts/metrics/compare.py <base> <nova>` (mutação e cobertura: `scripts/metrics/README.md`) |
+| Dívida técnica (SonarQube local) | `SONAR_TOKEN=<token> scripts/metrics/sonar.sh <pasta>` (perfil `qualidade`, ADR 0016) |
 
 ## Regras que não se negociam
 
