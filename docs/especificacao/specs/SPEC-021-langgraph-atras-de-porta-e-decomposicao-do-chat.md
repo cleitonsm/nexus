@@ -1,7 +1,7 @@
 # SPEC-021 — LangGraph atrás de uma porta e decomposição do chat
 
 **ID**: SPEC-20261215-021
-**Status**: **Aprovada** em 2026-12-15 por Cleiton Medeiros — D1 a D4 escolhidas pelo autor (as recomendações); D5 decidida na implementação, também como recomendado.
+**Status**: **Implementada e validada** em 2026-12-16 — CT-166 a CT-175 aprovados, 5 achados corrigidos antes do merge ([relatório](../../qa/relatorios/2026-12-15-spec-021/LEIAME.md)). Aprovada em 2026-12-15 por Cleiton Medeiros — D1 a D4 escolhidas pelo autor (as recomendações); D5 decidida na implementação, também como recomendado.
 **Origem**: ressalva do RNF-11 na validação final (rc8/rc9), risco R23, issue #60 (Ciclo 2) e medição de manutenibilidade de 2026-12-15 ([resumo](../../qa/relatorios/manutenibilidade/2026-12-15-7af9e11/resumo.md)); [plano de melhoria](../../plano-de-melhoria-manutenibilidade.md), etapa 4.
 **Elaborado com apoio de IA generativa, pendente de revisão do autor**
 
@@ -88,7 +88,7 @@ Observabilidade: os spans `chat.<nó>` continuam iguais (CT-171). Auditoria, pap
 | CT-172 | nenhuma violação de camada no `py_static.py` | métrica |
 | CT-173 | WMC e MI de `chat_with_assistant.py` dentro do RNF-44 | métrica |
 | CT-174 | avaliação sem regressão (tolerância 0,02) | avaliação |
-| CT-175 | E2E do chat (Playwright) sem mudança | E2E |
+| CT-175 | Chat ponta a ponta na pilha real: resposta com citações em streaming, fallback sem evidência e resumidor; a suíte Playwright como regressão | E2E manual |
 
 ## Riscos
 

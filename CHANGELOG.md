@@ -20,6 +20,19 @@ realizadas; os milestones agrupam as issues por release. As horas seguem o méto
 
 ### Alterado
 
+- SPEC-021, LangGraph atrás de uma porta (#60): o chat e a inferência montam seus fluxos
+  pela porta `WorkflowEngine` do domínio; só `infrastructure/langgraph` importa o
+  `langgraph` (emenda da ADR 0002, RNF-11 sem ressalva). O caso de uso do chat foi dividido
+  em serviços de `application/services/chat_*.py` (WMC 98 → 36, MI 14,4 → 43,7), sem
+  mudar respostas, streaming, auditoria nem consumo.
+
+### Corrigido
+
+- Inferência do assistente: resposta do LLM em JSON que não é objeto deixa de virar erro
+  500 e passa a valer como "nenhum assistente" (SPEC-021, D5).
+
+### Alterado
+
 - ADR 0015 (GenAI no CI/CD, Nexus DevOps) aceita (#54).
 
 Planejado no milestone [v2.4.0](https://github.com/cleitonsm/nexus/milestone/6):

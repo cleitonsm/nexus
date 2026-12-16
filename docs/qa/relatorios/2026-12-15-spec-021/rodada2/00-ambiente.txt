@@ -1,0 +1,5 @@
+﻿commit: 4f5775a
+branch: feat/spec-021-langgraph-atras-de-porta
+data: 2026-12-16T09:16:44
+
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS

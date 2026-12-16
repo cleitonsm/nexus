@@ -1,7 +1,7 @@
 # Plano de Implementação — SPEC-021 LangGraph atrás de uma porta e decomposição do chat
 
 **Spec**: [SPEC-20261215-021](SPEC-021-langgraph-atras-de-porta-e-decomposicao-do-chat.md) (Aprovada em 2026-12-15)
-**Status do plano**: Em andamento
+**Status do plano**: Concluído
 **Branch**: `feat/spec-021-langgraph-atras-de-porta` · **Issue**: #60
 **Elaborado com apoio de IA generativa, pendente de revisão do autor**
 
@@ -10,15 +10,15 @@
 | Pacote | Situação | Verificado por |
 |---|---|---|
 | P0 Decisões | Entregue: D1 a D4 como recomendado (2026-12-15) | `verificar_spec.py --fase aprovada` OK |
-| P1 Porta e dublê | Pendente | CT-166 |
-| P2 Adaptador LangGraph | Pendente | CT-167 |
-| P3 Inferência pela porta | Pendente | CT-168 |
-| P4 Chat pela porta | Pendente | CT-169 a CT-172 |
-| P5 Decomposição do chat | Pendente | CT-169 a CT-171, CT-173 |
-| P6 Verificação | Pendente | todos |
-| P7 Validação no Docker | Pendente | CT-167, CT-174, CT-175 |
-| P8 Documentação | Pendente | `verificar_spec.py --fase implementada` |
-| P9 PR e merge | Pendente | CI |
+| P1 Porta e dublê | Entregue (`20e67ba`) | CT-166 |
+| P2 Adaptador LangGraph | Entregue (`20e67ba`) | CT-167 |
+| P3 Inferência pela porta | Entregue (`e4b6534`) | CT-168 |
+| P4 Chat pela porta | Entregue (`f37f0bb`) | CT-169 a CT-172 |
+| P5 Decomposição do chat | Entregue (`b5dfaaa`) | CT-169 a CT-171, CT-173 |
+| P6 Verificação | Entregue (`38fe3fb`): revisores sem bloqueante, mutação 86,4% | todos |
+| P7 Validação no Docker | Entregue em 2026-12-16 ([relatório](../../qa/relatorios/2026-12-15-spec-021/LEIAME.md)) | CT-167, CT-174, CT-175 |
+| P8 Documentação | Entregue | `verificar_spec.py --fase implementada` |
+| P9 PR e merge | PR #77 pronto para revisão; merge pelo autor | CI |
 
 ## 1. Ordem de execução
 
