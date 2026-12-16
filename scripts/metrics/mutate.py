@@ -2,6 +2,7 @@
 
 Uso (de dentro de backend/):
   python3 mutate.py <covmap.json> <saida.json> [--alvo src/domain|arquivo.py[,outro.py]] [--amostra N]
+                    [--sempre modulo_de_teste[,outro]]
                     [--semente S] [--workers W]
 
 Operadores (os classicos do mutmut/PIT, aplicados um por mutante):
@@ -191,6 +192,9 @@ def main():
     sample = int(args[args.index("--amostra") + 1]) if "--amostra" in args else 0
     seed = int(args[args.index("--semente") + 1]) if "--semente" in args else 20261215
     workers = int(args[args.index("--workers") + 1]) if "--workers" in args else 2
+    # modulos de teste de regra (ex.: registros imutaveis) que verificam linhas
+    # executadas so na importacao sem passar por elas, como os decoradores
+    always = [m for m in (args[args.index("--sempre") + 1].split(",") if "--sempre" in args else []) if m]
 
     alvo = args[args.index("--alvo") + 1] if "--alvo" in args else "src/domain"
     alvos = [a for a in alvo.split(",") if a]
@@ -251,7 +255,7 @@ def main():
         lines = cov["arquivos"][f]["linhas"]
         mods = [x for x in lines.get(str(line), []) if x != "<importacao>"]
         if not mods and str(line) in lines:  # linha so executada na importacao
-            mods = sorted({x for ms in lines.values() for x in ms if x != "<importacao>"})
+            mods = sorted({x for ms in lines.values() for x in ms if x != "<importacao>"} | set(always))
         if not mods:
             return dict(arquivo=f, op=op, desc=desc, linha=line, status="sem_cobertura", testes=0)
         with lock:
