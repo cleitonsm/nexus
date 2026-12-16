@@ -32,7 +32,7 @@ python3 .claude/skills/measuring-nexus-maintainability/scripts/comparar_com_linh
 ```bash
 cd backend
 python3 ../scripts/metrics/covmap.py /tmp/covmap.json
-python3 ../scripts/metrics/mutate.py /tmp/covmap.json /tmp/mutacao.json --alvo src/domain/<modulo>.py,src/application/<pasta-ou-arquivo>
+python3 ../scripts/metrics/mutate.py /tmp/covmap.json /tmp/mutacao.json --alvo src/domain/<modulo>.py,src/application/<pasta-ou-arquivo> --sempre test_spec024_immutable_records
 ```
 
 - Metas: ≥ 85% em `domain` e ≥ 80% em `application`. Abaixo disso, leia os sobreviventes em `/tmp/mutacao.json` (`resultados`, com `status` "sobreviveu" e a linha), escreva o teste que os mata e rode de novo.
@@ -47,8 +47,8 @@ D=docs/qa/relatorios/manutenibilidade/$(date +%F)-$(git rev-parse --short HEAD)
 scripts/metrics/collect.sh "$D"
 cd backend
 python3 ../scripts/metrics/covmap.py /tmp/covmap.json --resumo "../$D/cobertura.json"
-python3 ../scripts/metrics/mutate.py /tmp/covmap.json "../$D/mutacao-dominio.json" --alvo src/domain
-python3 ../scripts/metrics/mutate.py /tmp/covmap.json "../$D/mutacao-aplicacao.json" --alvo src/application
+python3 ../scripts/metrics/mutate.py /tmp/covmap.json "../$D/mutacao-dominio.json" --alvo src/domain --sempre test_spec024_immutable_records
+python3 ../scripts/metrics/mutate.py /tmp/covmap.json "../$D/mutacao-aplicacao.json" --alvo src/application --sempre test_spec024_immutable_records
 cd ..
 SONAR_TOKEN=<token> scripts/metrics/sonar.sh "$D"   # SQALE e duplicação (perfil qualidade, ADR 0016)
 python3 scripts/metrics/compare.py <relatório-anterior> "$D" --markdown "$D/comparacao.md"

@@ -20,6 +20,10 @@ realizadas; os milestones agrupam as issues por release. As horas seguem o méto
 
 ### Alterado
 
+- SPEC-024, testes de fronteira e reforço da mutação (#78): mutação do domínio 78,8% →
+  92,4% e da aplicação 74,3% → 88,3%, só com testes (fronteiras de nomes, uso, resumo,
+  auditoria e job do resumidor, e a regra de registros imutáveis); `mutate.py --sempre`
+  para testes de regra em linhas executadas só na importação.
 - SPEC-021, LangGraph atrás de uma porta (#60): o chat e a inferência montam seus fluxos
   pela porta `WorkflowEngine` do domínio; só `infrastructure/langgraph` importa o
   `langgraph` (emenda da ADR 0002, RNF-11 sem ressalva). O caso de uso do chat foi dividido

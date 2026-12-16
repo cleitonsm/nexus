@@ -183,7 +183,7 @@ jobs:
             | grep '\.py$' | grep -v '__init__\.py$' | sed 's|^backend/||' | paste -sd, - || true)
           if [ -z "$alvos" ]; then echo "Nenhum modulo de domain/application alterado."; exit 0; fi
           echo "Alvos: $alvos"
-          timeout 300 python ../scripts/metrics/mutate.py "$RUNNER_TEMP/covmap.json" "$OUT/novo/mutacao.json" --alvo "$alvos" \
+          timeout 300 python ../scripts/metrics/mutate.py "$RUNNER_TEMP/covmap.json" "$OUT/novo/mutacao.json" --alvo "$alvos" --sempre test_spec024_immutable_records \
             || echo "::warning::mutacao nao terminou em 5 min; resultado parcial omitido"
       - name: Linha de base (ultimo resultado da main, D4)
         if: github.event_name == 'pull_request'

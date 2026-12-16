@@ -1,7 +1,7 @@
 # Plano de Implementação — SPEC-024 Testes de fronteira e reforço da mutação
 
 **Spec**: [SPEC-20261215-024](SPEC-024-testes-de-fronteira-e-reforco-de-mutacao.md) (Aprovada em 2026-12-16)
-**Status do plano**: Em andamento
+**Status do plano**: Concluído (2026-12-16)
 **Branch**: `feat/spec-024-testes-de-fronteira` · **Issue**: #78
 **Elaborado com apoio de IA generativa, pendente de revisão do autor**
 
@@ -10,15 +10,15 @@
 | Pacote | Situação | Verificado por |
 |---|---|---|
 | P0 Decisões | Entregue: D1 (85% e 80%) e D2 (lista de equivalentes), como recomendado (2026-12-16) | `verificar_spec.py --fase aprovada` OK |
-| P1 Linha de base nova | Pendente: mutação inteira de domínio e aplicação depois da SPEC-021 | `mutacao-dominio.json`, `mutacao-aplicacao.json` |
-| P2 Fronteiras do domínio | Pendente | CT-192, CT-193, CT-194 |
-| P3 Auditoria e DTOs | Pendente | CT-195, CT-196 |
-| P4 Resumo de documento | Pendente | CT-197 |
-| P5 Equivalentes | Pendente | `equivalentes.md` revisado pelo autor |
-| P6 Verificação | Pendente | CT-198, CT-199 |
-| P7 Validação | Pendente | todos |
-| P8 Documentação | Pendente | `verificar_spec.py --fase implementada` |
-| P9 PR e merge | Pendente | CI |
+| P1 Linha de base nova | Entregue: domínio 78,8% e aplicação 74,3% em `5d01105` | `mutacao-dominio.json`, `mutacao-aplicacao.json` |
+| P2 Fronteiras do domínio | Entregue: `test_spec024_domain_boundaries.py` e `test_spec024_immutable_records.py` | CT-192, CT-193, CT-194 |
+| P3 Auditoria e DTOs | Entregue: `test_spec024_application_boundaries.py` | CT-195, CT-196 |
+| P4 Resumo de documento | Entregue: `test_spec024_summary_job_boundaries.py` | CT-197 |
+| P5 Equivalentes | Entregue: 5 equivalentes, aguardando a revisão do autor; metas alcançadas sem desconto | `equivalentes.md` revisado pelo autor |
+| P6 Verificação | Entregue: 92,4% e 88,3% | CT-198, CT-199 |
+| P7 Validação | Entregue: `docs/qa/relatorios/2026-12-16-spec-024/` | todos |
+| P8 Documentação | Entregue | `verificar_spec.py --fase implementada` |
+| P9 PR e merge | Em andamento | CI |
 
 ## 1. Ordem de execução
 
