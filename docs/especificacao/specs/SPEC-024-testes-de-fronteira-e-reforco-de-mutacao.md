@@ -1,7 +1,7 @@
 # SPEC-024 — Testes de fronteira e reforço da mutação
 
 **ID**: SPEC-20261215-024
-**Status**: **Rascunho** — aguarda as decisões D1 e D2 do autor.
+**Status**: **Aprovada** em 2026-12-16 por Cleiton Medeiros — D1 e D2 escolhidas pelo autor (as recomendações).
 **Origem**: medição de manutenibilidade de 2026-12-15 ([resumo](../../qa/relatorios/manutenibilidade/2026-12-15-7af9e11/resumo.md)); [plano de melhoria](../../plano-de-melhoria-manutenibilidade.md), etapa 2.
 **Elaborado com apoio de IA generativa, pendente de revisão do autor**
 
@@ -27,8 +27,8 @@ Matar os mutantes sobreviventes que representam comportamento real e registrar o
 
 | # | Questão | Opções | Recomendação | Escolha |
 |---|---|---|---|---|
-| D1 | Meta | domínio ≥ 85% e aplicação ≥ 80%; domínio ≥ 90% e aplicação ≥ 85% | **85% e 80%**: perto do teto prático, dado que parte dos mutantes de constante é equivalente | |
-| D2 | Mutantes equivalentes | lista com justificativa em `docs/qa/relatorios/<data>-spec-024/equivalentes.md`; ignorar | **Lista com justificativa**, revisada pelo autor | |
+| D1 | Meta | domínio ≥ 85% e aplicação ≥ 80%; domínio ≥ 90% e aplicação ≥ 85% | **85% e 80%**: perto do teto prático, dado que parte dos mutantes de constante é equivalente | Domínio ≥ 85% e aplicação ≥ 80% (2026-12-16) |
+| D2 | Mutantes equivalentes | lista com justificativa em `docs/qa/relatorios/<data>-spec-024/equivalentes.md`; ignorar | **Lista com justificativa**, revisada pelo autor | Lista com justificativa, revisada pelo autor (2026-12-16) |
 
 **Custo × benefício das recomendações**: D1 85% e 80% é alcançável com cerca de 5 h; 90% e 85% exigiria matar mutantes equivalentes ou de pouco valor, com custo alto. D2: a lista de equivalentes custa uma revisão curta do autor e evita testes artificiais.
 
