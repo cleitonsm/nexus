@@ -41,6 +41,7 @@ from test_chat_flow import (  # noqa: E402
     InMemoryConversationRepository,
 )
 
+from src.infrastructure.langgraph import LangGraphWorkflowEngine  # noqa: E402
 from src.application.services import GroundedAnswerGenerator  # noqa: E402
 from src.application.use_cases import (  # noqa: E402
     ChatWithAssistantInput,
@@ -141,6 +142,7 @@ class SensitiveDataLeakTestCase(unittest.TestCase):
             model="gpt-4o-mini",
         )
         return ChatWithAssistantUseCase(
+            workflow_engine=LangGraphWorkflowEngine(),
             assistant_repository=InMemoryAssistantRepository(),
             conversation_repository=InMemoryConversationRepository(),
             context_retriever=build_retriever(

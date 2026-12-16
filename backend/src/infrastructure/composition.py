@@ -32,6 +32,7 @@ from src.domain import (
     LLMProvider,
     SparseEncodingParameters,
     UsageLimits,
+    WorkflowEngine,
 )
 from src.infrastructure.auth import (
     KeycloakGroupDirectory,
@@ -345,6 +346,18 @@ def usage_settings(model: str | None = None) -> UsageSettings:
 def build_metrics() -> MetricsRegistry:
     """Um registro por processo, exposto em ``/metrics``."""
     return MetricsRegistry()
+
+
+@lru_cache(maxsize=1)
+def build_workflow_engine() -> WorkflowEngine:
+    """SPEC-021: orquestrador do chat e da inferencia, atras da porta do dominio.
+
+    Import local: quem so le configuracao de ``composition`` (testes unitarios,
+    D2) nao passa a depender do ``langgraph``.
+    """
+    from src.infrastructure.langgraph import LangGraphWorkflowEngine
+
+    return LangGraphWorkflowEngine()
 
 
 @lru_cache(maxsize=1)

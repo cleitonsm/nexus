@@ -8,6 +8,7 @@ from src.api.dependencies import (
     get_conversation_repository,
     get_current_user,
     get_default_llm_gateway,
+    get_workflow_engine,
     get_document_repository,
     get_file_storage,
     get_reindex_job_repository,
@@ -48,6 +49,7 @@ from src.domain import (
     DocumentFileStorage,
     DomainValidationError,
     LLMGateway,
+    WorkflowEngine,
     ReindexInProgressError,
     VectorStoreGateway,
 )
@@ -128,11 +130,12 @@ def infer_assistant(
     ),
     # SPEC-013: credencial padrao (sem assistente escolhido ainda).
     llm_gateway: LLMGateway = Depends(get_default_llm_gateway),
+    workflow_engine: WorkflowEngine = Depends(get_workflow_engine),
 ) -> InferAssistantResponse:
     # So concorrem os assistentes que o usuario pode usar (RF-42), com o prompt
     # mesmo para quem nao o le na listagem (SPEC-017, D5).
     assistants = ListAssistantsUseCase(repository, access_control).inference_catalog(user)
-    result = InferAssistantUseCase(llm_gateway=llm_gateway).execute(
+    result = InferAssistantUseCase(llm_gateway, workflow_engine=workflow_engine).execute(
         InferAssistantInput(
             question=payload.question,
             assistants=[

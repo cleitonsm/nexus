@@ -24,6 +24,7 @@ from src.api.dependencies import (
     get_metrics,
     get_personal_document_remover,
     get_summarizer_chat,
+    get_workflow_engine,
     get_session,
     get_token_counter,
     get_tracer,
@@ -75,6 +76,7 @@ from src.domain import (
     MetricsRecorder,
     TokenCounter,
     Tracer,
+    WorkflowEngine,
 )
 from src.infrastructure.database import (
     PostgresAssistantRepository,
@@ -275,6 +277,7 @@ def chat_with_assistant(
     tracer: Tracer = Depends(get_tracer),
     metrics: MetricsRecorder = Depends(get_metrics),
     summarizer: SummarizerChat = Depends(get_summarizer_chat),
+    workflow_engine: WorkflowEngine = Depends(get_workflow_engine),
 ) -> ChatResponse:
     """Resposta completa de uma vez; mantida para testes e para a avaliacao."""
     use_case = ChatWithAssistantUseCase(
@@ -289,6 +292,7 @@ def chat_with_assistant(
         metrics=metrics,
         runtime_resolver=runtime_resolver,
         summarizer=summarizer,
+        workflow_engine=workflow_engine,
     )
     try:
         result = use_case.execute(_chat_input(user, conversation_id, payload))
@@ -322,6 +326,7 @@ def chat_with_assistant_stream(
     tracer: Tracer = Depends(get_tracer),
     metrics: MetricsRecorder = Depends(get_metrics),
     summarizer: SummarizerChat = Depends(get_summarizer_chat),
+    workflow_engine: WorkflowEngine = Depends(get_workflow_engine),
 ) -> StreamingResponse:
     """RF-58: Server-Sent Events.
 
@@ -343,6 +348,7 @@ def chat_with_assistant_stream(
         metrics=metrics,
         runtime_resolver=runtime_resolver,
         summarizer=summarizer,
+        workflow_engine=workflow_engine,
     )
     try:
         events = _in_one_context(

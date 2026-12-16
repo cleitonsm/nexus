@@ -24,6 +24,7 @@ from test_chat_flow import (
     InMemoryConversationRepository,
 )
 
+from workflow_doubles import SequentialWorkflowEngine
 from src.application.services import (
     GroundedAnswerGenerator,
     LLMSource,
@@ -236,6 +237,7 @@ class _ChatRuntimeBase(unittest.TestCase):
             )
 
         use_case = ChatWithAssistantUseCase(
+            workflow_engine=SequentialWorkflowEngine(),
             assistant_repository=Assistants(),
             conversation_repository=InMemoryConversationRepository(),
             context_retriever=build_retriever(store, settings=RetrievalSettings(min_score=0.99)),
@@ -350,6 +352,7 @@ class ChatRuntimeEdgeCasesTestCase(_ChatRuntimeBase):
             )
 
         return ChatWithAssistantUseCase(
+            workflow_engine=SequentialWorkflowEngine(),
             assistant_repository=Assistants(),
             conversation_repository=InMemoryConversationRepository(),
             context_retriever=build_retriever(store),
@@ -396,6 +399,8 @@ class ChatRuntimeEdgeCasesTestCase(_ChatRuntimeBase):
         self.ask(use_case, top_k=10)
         self.assertEqual(use_case._top_n(10), 3)
         self.assertEqual(use_case._top_n(2), 2)
+        self.assertEqual(use_case._top_n(None), 3)  # sem teto, vale o do assistente
+        self.assertEqual(use_case._top_n(0), 1)  # nunca menos de um trecho
 
     def test_questions_in_sequence_do_not_share_configuration(self) -> None:
         current = {

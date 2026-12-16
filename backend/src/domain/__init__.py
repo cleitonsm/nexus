@@ -241,6 +241,7 @@ from .legal_references import (
 )
 from .maintenance import IngestionPause
 from .prompt_injection import detect_prompt_injection
+from .workflow import END, CompiledWorkflow, WorkflowEngine, WorkflowGraph
 from .usage import (
     DAY,
     MINUTE,
@@ -271,6 +272,10 @@ from .value_objects import (
 )
 
 __all__ = [
+    "END",
+    "CompiledWorkflow",
+    "WorkflowEngine",
+    "WorkflowGraph",
     "USAGE_OPERATION_CHAT",
     "USAGE_OPERATION_DOCUMENT_SUMMARY",
     "USAGE_OPERATIONS",

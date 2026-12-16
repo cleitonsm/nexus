@@ -1,0 +1,8 @@
+﻿commit: f3763c5
+branch: feat/spec-021-langgraph-atras-de-porta
+data: 2026-12-15T19:13:28
+
+NAME               IMAGE                   COMMAND                  SERVICE    CREATED          STATUS                             PORTS
+nexus-keycloak-1   nexus-keycloak          "/opt/keycloak/bin/k…"   keycloak   55 seconds ago   Up 41 seconds (health: starting)   127.0.0.1:8080->8080/tcp
+nexus-postgres-1   postgres:16-alpine      "docker-entrypoint.s…"   postgres   58 seconds ago   Up 53 seconds (healthy)            127.0.0.1:5432->5432/tcp
+nexus-qdrant-1     qdrant/qdrant:v1.11.3   "./entrypoint.sh"        qdrant     58 seconds ago   Up 51 seconds (health: starting)   127.0.0.1:6333->6333/tcp

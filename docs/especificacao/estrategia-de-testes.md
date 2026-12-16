@@ -200,6 +200,16 @@ infraestrutura e poucos roteiros ponta a ponta.
 | CT-164 | CI na branch | Comentário no PR com a origem da linha de base, editado a cada push sem duplicar | SPEC-020 |
 | CT-165 | Manual | Relatório da release pelo procedimento da skill `measuring-nexus-maintainability` (seção 4) | SPEC-020 |
 | CT-200 | Manual | Perfil `qualidade`: SonarQube só em `127.0.0.1`, `sonar.sh` analisa backend e frontend e grava `sonar.json`; `SONAR_TOKEN` fora do git | SPEC-020 |
+| CT-166 | Unitário | Contrato da porta `WorkflowEngine` com o dublê sequencial: nós em sequência, junção do estado, aresta condicional e `END` (`test_workflow_port.py`, `workflow_contract.py`) | SPEC-021 |
+| CT-167 | Integração | O adaptador LangGraph cumpre o mesmo contrato (`tests/integration/test_langgraph_workflow_engine.py`) | SPEC-021 |
+| CT-168 | Unitário | Inferência do assistente: escolhido, id inválido, resposta fora do formato, sem assistentes não chama o LLM (`test_infer_assistant.py`) | SPEC-021 |
+| CT-169 | Unitário e integração | Chat sem streaming com as mesmas respostas; também com o LangGraph real (`test_chat_with_langgraph.py`) | SPEC-021 |
+| CT-170 | Unitário e integração | Streaming com `delta`, `replace` e `done` na mesma ordem; também com o LangGraph real | SPEC-021 |
+| CT-171 | Unitário | Um trecho `chat.<nó>` por nó nos caminhos dos três grafos (`test_chat_services_spec021.py`) | SPEC-021 |
+| CT-172 | Métrica | Nenhuma violação de camada no backend (`test_layer_rules_spec021.py`, `py_static.py`) | SPEC-021 |
+| CT-173 | Métrica | `chat_with_assistant.py` com WMC ≤ 50, MI ≥ 20 e nenhuma função acima de 10 de ciclomática ou 15 de cognitiva | SPEC-021 |
+| CT-174 | Avaliação | `nexus-docs`, `nexus-docs-ampliado` e `normativo-ficticio` sem regressão acima da tolerância | SPEC-021 |
+| CT-175 | E2E manual | Chat ponta a ponta na pilha real (resposta citada em streaming, fallback, resumidor); Playwright como regressão | SPEC-021 |
 | CT-139 a CT-152 | SPEC-018 | Resumidor de documentos: roteamento, lotes e tamanho do resumo, cartão fixo, acesso e RN-55, envio, worker (contagem, escopo, resumo hierárquico), finalidade, API, Qdrant com escopo pessoal, migração `0013`, Vitest, E2E e roteiro manual. A tabela completa está na [SPEC-018](specs/SPEC-018-resumidor-de-documentos.md#estratégia-de-testes) | RF-112 a RF-120 |
 
 ---

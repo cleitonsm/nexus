@@ -21,6 +21,7 @@ from chat_doubles import (
 )
 from summarizer_doubles import Documents, Summaries
 
+from workflow_doubles import SequentialWorkflowEngine
 from src.application.services import GroundedAnswerGenerator, SummarizerChat
 from src.application.use_cases import ChatWithAssistantInput, ChatWithAssistantUseCase
 from src.domain import (
@@ -101,6 +102,7 @@ class Scenario:
         self.usage = CountingUsage()
         access = AccessFixture()
         self.use_case = ChatWithAssistantUseCase(
+            workflow_engine=SequentialWorkflowEngine(),
             assistant_repository=Assistants(),
             conversation_repository=self.conversations,
             context_retriever=build_retriever(self.vector_store, reranker=ScriptedReranker()),

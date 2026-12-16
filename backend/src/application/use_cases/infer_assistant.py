@@ -4,9 +4,7 @@ from dataclasses import dataclass
 import json
 from typing import TypedDict
 
-from langgraph.graph import END, StateGraph  # type: ignore[import-untyped]
-
-from src.domain import LLMGateway
+from src.domain import END, LLMGateway, WorkflowEngine
 
 
 @dataclass(frozen=True, slots=True)
@@ -29,9 +27,9 @@ class InferAssistantState(TypedDict):
 
 
 class InferAssistantUseCase:
-    def __init__(self, llm_gateway: LLMGateway) -> None:
+    def __init__(self, llm_gateway: LLMGateway, *, workflow_engine: WorkflowEngine) -> None:
         self._llm_gateway = llm_gateway
-        self._graph = self._build_graph()
+        self._graph = self._build_graph(workflow_engine)
 
     def execute(self, data: InferAssistantInput) -> InferAssistantOutput:
         question = data.question.strip()
@@ -48,8 +46,8 @@ class InferAssistantUseCase:
         )
         return InferAssistantOutput(assistant_id=final_state["assistant_id"])
 
-    def _build_graph(self):
-        graph = StateGraph(InferAssistantState)
+    def _build_graph(self, engine: WorkflowEngine):
+        graph = engine.new_graph(InferAssistantState)
         graph.add_node("build_prompt", self._build_prompt)
         graph.add_node("call_llm", self._call_llm)
         graph.add_node("parse_response", self._parse_response)
@@ -98,11 +96,12 @@ class InferAssistantUseCase:
         assistant_id: str | None = None
         try:
             payload = json.loads(state["raw_response"])
-            value = payload.get("assistant_id")
-            if isinstance(value, str) and value.strip():
-                assistant_id = value.strip()
-        except (TypeError, ValueError, json.JSONDecodeError):
-            assistant_id = None
+        except (TypeError, ValueError):
+            payload = None
+        # Resposta fora do formato (texto, lista, numero) vale como "nenhum".
+        value = payload.get("assistant_id") if isinstance(payload, dict) else None
+        if isinstance(value, str) and value.strip():
+            assistant_id = value.strip()
         return {**state, "assistant_id": assistant_id}
 
     def _validate_id(self, state: InferAssistantState) -> InferAssistantState:

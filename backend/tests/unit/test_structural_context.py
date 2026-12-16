@@ -14,6 +14,7 @@ from chat_doubles import (
     build_retriever,
     hit,
 )
+from workflow_doubles import SequentialWorkflowEngine
 from src.application.services import (
     CITATION_INSTRUCTION,
     FORMAT_INSTRUCTION,
@@ -241,6 +242,7 @@ class StructuralChatScenario:
         access.link_assistant(ASSISTANT, GROUP)
         self.access = access
         self.use_case = ChatWithAssistantUseCase(
+            workflow_engine=SequentialWorkflowEngine(),
             assistant_repository=InMemoryAssistantRepository("Aja como advogado."),
             conversation_repository=self.conversations,
             context_retriever=build_retriever(

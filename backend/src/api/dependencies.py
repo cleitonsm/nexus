@@ -43,6 +43,7 @@ from src.domain import (
     TokenCounter,
     TokenVerifier,
     Tracer,
+    WorkflowEngine,
 )
 from src.infrastructure.composition import (
     UnconfiguredLLMGateway,
@@ -54,6 +55,7 @@ from src.infrastructure.composition import (
     build_group_directory,
     build_metrics,
     build_tracer,
+    build_workflow_engine,
     allow_insecure_llm_http,
     llm_connection_defaults,
     usage_settings,
@@ -102,6 +104,10 @@ def get_session() -> Generator[Session, None, None]:
 
 def get_tracer() -> Tracer:
     return build_tracer()
+
+
+def get_workflow_engine() -> WorkflowEngine:
+    return build_workflow_engine()
 
 
 def get_metrics() -> MetricsRecorder:

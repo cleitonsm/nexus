@@ -133,3 +133,10 @@ Os RNF-37 a RNF-41 estão na SPEC-018.
 | ID     | Descrição |
 |--------|-----------|
 | RNF-42 | O job `maintainability` leva no máximo 10 minutos e usa só a biblioteca padrão do Python e o TypeScript do projeto. |
+
+## Orquestração atrás de uma porta (SPEC-021)
+
+| ID     | Descrição |
+|--------|-----------|
+| RNF-43 | `src/application` não importa `langgraph`; o chat e a inferência montam seus fluxos pela porta `WorkflowEngine`, e trocar o orquestrador muda só `infrastructure` e `composition.py` (fecha a ressalva do RNF-11). |
+| RNF-44 | `chat_with_assistant.py` tem WMC ≤ 50 e MI ≥ 20, e nenhuma função do arquivo passa de complexidade ciclomática 10 ou cognitiva 15. |
