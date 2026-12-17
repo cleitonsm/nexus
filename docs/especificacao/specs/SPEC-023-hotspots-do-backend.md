@@ -1,7 +1,7 @@
 # SPEC-023 — Hotspots do backend: repositórios, portas e funções complexas
 
 **ID**: SPEC-20261215-023
-**Status**: **Rascunho** — aguarda as decisões D1 a D4 do autor. Contexto atualizado em 2026-12-17 sobre a `main` em `ad407b0`, depois das SPECs 021 e 024.
+**Status**: **Aprovada** em 2026-12-17 por Cleiton Medeiros — D1 a D4 escolhidas pelo autor (as recomendações). Contexto atualizado em 2026-12-17 sobre a `main` em `ad407b0`, depois das SPECs 021 e 024.
 **Origem**: medição de manutenibilidade de 2026-12-15 ([resumo](../../qa/relatorios/manutenibilidade/2026-12-15-7af9e11/resumo.md)); [plano de melhoria](../../plano-de-melhoria-manutenibilidade.md), etapa 3.
 **Elaborado com apoio de IA generativa, pendente de revisão do autor**
 
@@ -27,10 +27,10 @@ Dividir os dois arquivos hotspot por assunto e trazer as funções acima dos lim
 
 | # | Questão | Opções | Recomendação | Escolha |
 |---|---|---|---|---|
-| D1 | Divisão de `repositories.py` | um módulo por repositório em `infrastructure/database/repositories/`; por agregado (assistente e permissões, conversa, documento e fila, auditoria) | **Por agregado**, com o `__init__` reexportando os nomes atuais | |
-| D2 | Divisão de `interfaces.py` | `domain/ports/` com um módulo por assunto (persistência, busca, LLM, ingestão, operação), reexportados por `domain/interfaces.py`; manter | **`domain/ports/`** com reexportação, para nenhum import existente quebrar | |
-| D3 | Alcance da extração | as 28 funções acima de ciclomática 10 ou cognitiva 15; só as 2 com cognitiva > 25; só as do domínio e da aplicação (20) | **As 28**, uma por commit, com a mutação do módulo conferida antes e depois | |
-| D4 | Duplicação na infraestrutura, que inclui migrações imutáveis | medir sem `alembic/versions` (a meta de 3% vale para o código que se pode mudar); manter a medição como está e tirar 20 linhas de `models.py`, `instrumented.py` e `http_chat_llm.py`; meta de 3% só para `api` | **Medir sem as migrações**: migração é histórico do esquema e não pode mudar, então contá-la só pune o passado; a regra entra em `py_dup.py` e vale para todo PR | |
+| D1 | Divisão de `repositories.py` | um módulo por repositório em `infrastructure/database/repositories/`; por agregado (assistente e permissões, conversa, documento e fila, auditoria) | **Por agregado**, com o `__init__` reexportando os nomes atuais || Por agregado, com reexportação (2026-12-17) |
+| D2 | Divisão de `interfaces.py` | `domain/ports/` com um módulo por assunto (persistência, busca, LLM, ingestão, operação), reexportados por `domain/interfaces.py`; manter | **`domain/ports/`** com reexportação, para nenhum import existente quebrar || `domain/ports/` com reexportação (2026-12-17) |
+| D3 | Alcance da extração | as 28 funções acima de ciclomática 10 ou cognitiva 15; só as 2 com cognitiva > 25; só as do domínio e da aplicação (20) | **As 28**, uma por commit, com a mutação do módulo conferida antes e depois || As 28 funções (2026-12-17) |
+| D4 | Duplicação na infraestrutura, que inclui migrações imutáveis | medir sem `alembic/versions` (a meta de 3% vale para o código que se pode mudar); manter a medição como está e tirar 20 linhas de `models.py`, `instrumented.py` e `http_chat_llm.py`; meta de 3% só para `api` | **Medir sem as migrações**: migração é histórico do esquema e não pode mudar, então contá-la só pune o passado; a regra entra em `py_dup.py` e vale para todo PR || Medir sem `alembic/versions` (2026-12-17) |
 
 **Custo × benefício das recomendações**: D1 por agregado gera cinco módulos coesos, contra oito pequenos de um por repositório. D2: a reexportação por `domain/interfaces.py` não quebra nenhum import existente, o que deixa a mudança sem risco para as outras branches. D3: extrair as 28 soma cerca de 2 h em relação às duas mais graves, mas zera a meta de uma vez; só domínio e aplicação deixaria 8 funções de infraestrutura e CLI fora, que são as menos cobertas por teste. D4: sem as migrações a infraestrutura cai para cerca de 1,8% e a meta mede o que se pode corrigir; a segunda opção cumpre a meta como está escrita, mas qualquer migração nova parecida com outra volta a estourar o número.
 
