@@ -9,7 +9,7 @@ Branch `feat/spec-022-assistants`, commit `08761a6a`: fatia `assistants`. A pilh
 | CT-180 | Arquivo de fatia ≤ 400 linhas; ciclomática ≤ 10 e cognitiva ≤ 15 | Funções: OK (ciclomática máxima 10, 0 acima de 15). Maior arquivo da store: 330 (`nexus.reducer.ts`) — OK |
 | CT-182 | Build de produção com `strictTemplates` | OK ([log](02-build-producao.log)) |
 | CT-183 | Suíte Playwright completa (28 casos) | 26 passam, 1 pulado; falha só o CT-88 ([log](04-e2e.log)) |
-| CT-184 | Conferência visual: assistentes: criar, editar, excluir o ativo e grupos | ver abaixo |
+| CT-184 | Conferência visual: assistentes: criar, editar, excluir o ativo e grupos | **aprovada** pelo autor |
 
 ## Playwright
 
@@ -17,7 +17,7 @@ Branch `feat/spec-022-assistants`, commit `08761a6a`: fatia `assistants`. A pilh
 
 ## Conferência visual (CT-184)
 
-A confirmar pelo autor.
+Aprovada pelo autor em 2026-12-17: as telas funcionam como antes. A conferência foi feita no frontend do PR 6 (#90), que contém este PR e os anteriores.
 
 ## Achados
 
