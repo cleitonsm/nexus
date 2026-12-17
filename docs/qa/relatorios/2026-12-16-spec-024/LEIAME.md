@@ -47,4 +47,4 @@ Nenhum teste revelou defeito de produção; nenhuma issue `bug` foi aberta.
 
 ## Pendências
 
-- Revisão do autor da lista de [equivalentes](equivalentes.md) (D2). O resultado não depende dela.
+Nenhuma. A lista de [equivalentes](equivalentes.md) (D2) foi aprovada pelo autor em 2026-12-17.
