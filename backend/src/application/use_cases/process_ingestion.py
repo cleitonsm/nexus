@@ -263,35 +263,44 @@ class ProcessNextIngestionJobUseCase:
             if self._summarizer is None:
                 raise RuntimeError("summary job without a configured summarizer.")
             return self._summarizer(job, document)
+        return self._process(job, document)
+
+    def _process(self, job: IngestionJob, document: Document) -> ProcessingOutcome | None:
         document = self._documents.save(document.start_processing(job.attempts))
         logger.info("ingestion.job.started", extra=_log_extra(job, document))
         try:
             return self._index(job, document)
         except _DocumentGoneError:
-            self._vector_store.delete_by_document(
-                CollectionName.from_assistant_id(document.assistant_id),
-                document.id,
-            )
-            tombstone = self._documents.get_by_id(document.id)
-            if tombstone is not None:
-                # SPEC-018: a lapide fica; o job termina sem regravar o documento.
-                self._queue.complete(job.complete(), tombstone, None)
-            logger.info("ingestion.job.document_gone", extra=_log_extra(job, document))
+            self._finish_gone(job, document)
             return None
         except JobOwnershipLostError:
             # Outra tentativa e dona do job: nao grava nada nem limpa trechos.
             logger.warning("ingestion.job.ownership_lost", extra=_log_extra(job, document))
             return None
         except Exception as exc:  # noqa: BLE001 - toda falha vira estado
-            try:
-                outcome = self._failures.handle(job, document, exc)
-                self._fail_summary(document, outcome, exc)
-                return outcome
-            except JobOwnershipLostError:
-                logger.warning(
-                    "ingestion.job.ownership_lost", extra=_log_extra(job, document)
-                )
-                return None
+            return self._fail(job, document, exc)
+
+    def _finish_gone(self, job: IngestionJob, document: Document) -> None:
+        self._vector_store.delete_by_document(
+            CollectionName.from_assistant_id(document.assistant_id),
+            document.id,
+        )
+        tombstone = self._documents.get_by_id(document.id)
+        if tombstone is not None:
+            # SPEC-018: a lapide fica; o job termina sem regravar o documento.
+            self._queue.complete(job.complete(), tombstone, None)
+        logger.info("ingestion.job.document_gone", extra=_log_extra(job, document))
+
+    def _fail(self, job: IngestionJob, document: Document, exc: Exception) -> ProcessingOutcome | None:
+        try:
+            outcome = self._failures.handle(job, document, exc)
+            self._fail_summary(document, outcome, exc)
+            return outcome
+        except JobOwnershipLostError:
+            logger.warning(
+                "ingestion.job.ownership_lost", extra=_log_extra(job, document)
+            )
+            return None
 
     def _hold_reservation(self, job: IngestionJob) -> None:
         """Renova a reserva; sem ela, outro worker pode estar processando."""
