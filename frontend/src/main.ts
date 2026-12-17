@@ -16,8 +16,8 @@ import { llmConfigEffects } from "./app/store/llm-config.effects";
 import { llmConfigFeatureKey, llmConfigReducer } from "./app/store/llm-config.reducer";
 import { summarizerEffects } from "./app/store/summarizer.effects";
 import { summarizerFeatureKey, summarizerReducer } from "./app/store/summarizer.reducer";
-import { nexusEffects } from "./app/store/nexus.effects";
-import { nexusFeatureKey, nexusReducer } from "./app/store/nexus.reducer";
+import { conversationsEffects } from "./app/store/conversations/conversations.effects";
+import { conversationsFeatureKey, conversationsReducer } from "./app/store/conversations/conversations.reducer";
 import { uiFeatureKey, uiReducer } from "./app/store/ui/ui.reducer";
 import { homeFeatureKey, homeReducer } from "./app/store/home/home.reducer";
 import { homeEffects } from "./app/store/home/home.effects";
@@ -33,7 +33,7 @@ bootstrapApplication(AppComponent, {
     provideHttpClient(withInterceptors([authInterceptor])),
     provideRouter(appRoutes),
     provideStore({
-      [nexusFeatureKey]: nexusReducer,
+      [conversationsFeatureKey]: conversationsReducer,
       [uiFeatureKey]: uiReducer,
       [homeFeatureKey]: homeReducer,
       [adminFeatureKey]: adminReducer,
@@ -43,7 +43,7 @@ bootstrapApplication(AppComponent, {
       [llmConfigFeatureKey]: llmConfigReducer,
       [summarizerFeatureKey]: summarizerReducer
     }),
-    provideEffects(nexusEffects, homeEffects, adminEffects, documentsEffects, assistantsEffects, authEffects, llmConfigEffects, summarizerEffects),
+    provideEffects(conversationsEffects, homeEffects, adminEffects, documentsEffects, assistantsEffects, authEffects, llmConfigEffects, summarizerEffects),
     provideStoreDevtools({
       maxAge: 25,
       logOnly: !isDevMode()

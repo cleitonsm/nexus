@@ -4,15 +4,15 @@ import { FormsModule } from "@angular/forms";
 import { Store } from "@ngrx/store";
 
 import { MessageFeedback } from "../shared/models/nexus.models";
-import { nexusActions } from "../store/nexus.actions";
 import {
+  adminActions,
+  uiActions,
   selectAssistants,
   selectCuratorFeedback,
   selectError,
   selectLoadingState,
   selectNotice
-} from "../store/nexus.selectors";
-import { adminActions } from "../store/admin/admin.actions";
+} from "../store";
 
 /** Nomes de documentos separados por virgula, sem repeticao. */
 function splitNames(text: string): string[] {
@@ -128,6 +128,6 @@ export class FeedbackPageComponent {
   }
 
   protected clearError(): void {
-    this.store.dispatch(nexusActions.clearError());
+    this.store.dispatch(uiActions.clearError());
   }
 }

@@ -2,23 +2,24 @@ import "@angular/compiler";
 import { describe, expect, it } from "vitest";
 
 import { homeActions } from "../home/home.actions";
-import { nexusActions } from "../nexus.actions";
+import { conversationsActions } from "../conversations/conversations.actions";
 import { initialUiState, uiReducer } from "./ui.reducer";
 import { adminActions } from "../admin/admin.actions";
 import { documentsActions } from "../documents/documents.actions";
 import { assistantsActions } from "../assistants/assistants.actions";
+import { uiActions } from "./ui.actions";
 
 const shown = { error: "Erro anterior.", notice: "Aviso anterior." };
 
 describe("mensagens gerais (SPEC-022, fatia ui)", () => {
   it("clearError apaga o erro e o aviso", () => {
-    expect(uiReducer(shown, nexusActions.clearError())).toEqual(initialUiState);
+    expect(uiReducer(shown, uiActions.clearError())).toEqual(initialUiState);
   });
 
   it("o início de uma ação apaga o erro de qualquer tela e mantém o aviso", () => {
     const starts = [
       assistantsActions.loadAssistants(),
-      nexusActions.deleteConversation({ assistantId: "a1", conversationId: "c1" }),
+      conversationsActions.deleteConversation({ assistantId: "a1", conversationId: "c1" }),
       adminActions.loadAuditEvents({ filters: { userId: "", action: "", assistantId: "", from: "", to: "" } }),
       documentsActions.startReindex({ assistantId: "a1" })
     ];
@@ -39,10 +40,10 @@ describe("mensagens gerais (SPEC-022, fatia ui)", () => {
   });
 
   it("as falhas gerais mostram o erro; as locais não mexem nele", () => {
-    expect(uiReducer(initialUiState, nexusActions.loadConversationFailure({ error: "sumiu" })).error).toBe("sumiu");
+    expect(uiReducer(initialUiState, conversationsActions.loadConversationFailure({ error: "sumiu" })).error).toBe("sumiu");
     expect(uiReducer(initialUiState, documentsActions.loadIndexStatusFailure({ error: "índice" })).error).toBe("índice");
     expect(uiReducer(initialUiState, homeActions.saveHomeAssistantsFailure({ error: "local" }))).toBe(initialUiState);
-    expect(uiReducer(initialUiState, nexusActions.inferAssistantAndSendFailure({ error: "local" }))).toBe(
+    expect(uiReducer(initialUiState, conversationsActions.inferAssistantAndSendFailure({ error: "local" }))).toBe(
       initialUiState
     );
     expect(uiReducer(shown, adminActions.loadUsageLimits())).toBe(shown);

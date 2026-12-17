@@ -22,8 +22,10 @@ import { DocumentAccess, DocumentStatus } from "../shared/models/nexus.models";
 import { selectMenu } from "../store/auth.selectors";
 import { llmConfigActions } from "../store/llm-config.actions";
 import { selectLlmError, selectLlmNotice } from "../store/llm-config.selectors";
-import { nexusActions } from "../store/nexus.actions";
 import {
+  assistantsActions,
+  documentsActions,
+  uiActions,
   selectActiveAssistantId,
   selectActiveDocumentAccess,
   selectActiveIndexStatus,
@@ -31,9 +33,7 @@ import {
   selectAvailableGroups,
   selectError,
   selectLoadingState
-} from "../store/nexus.selectors";
-import { documentsActions } from "../store/documents/documents.actions";
-import { assistantsActions } from "../store/assistants/assistants.actions";
+} from "../store";
 
 /**
  * Permissoes do assistente (administrador), documentos com seu estado e
@@ -247,7 +247,7 @@ export class AssistantsPageComponent {
   }
 
   protected clearError(): void {
-    this.store.dispatch(nexusActions.clearError());
+    this.store.dispatch(uiActions.clearError());
   }
 
   protected clearLlmFeedback(): void {

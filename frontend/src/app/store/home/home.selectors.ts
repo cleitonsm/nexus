@@ -6,7 +6,7 @@ import { HomeState, homeFeatureKey } from "./home.reducer";
 
 export const selectHomeState = createFeatureSelector<HomeState>(homeFeatureKey);
 
-// Lido direto da fatia, sem importar nexus.selectors (que reexporta este arquivo).
+// Lido direto da fatia, sem importar store/index (que reexporta este arquivo).
 const selectVisibleAssistants = createSelector(
   createFeatureSelector<AssistantsState>("assistants"),
   (state) => state.assistants

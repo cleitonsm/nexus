@@ -36,13 +36,15 @@ import {
   selectSummaryDocuments
 } from "../store/summarizer.selectors";
 import { selectMenu } from "../store/auth.selectors";
-import { homeActions } from "../store/home/home.actions";
-import { nexusActions } from "../store/nexus.actions";
 import {
+  assistantsActions,
+  conversationsActions,
+  homeActions,
+  uiActions,
   selectActiveAssistantId,
   selectAssistants,
-  selectCurrentCitationsByMessage,
   selectCurrentChatStream,
+  selectCurrentCitationsByMessage,
   selectCurrentConversationId,
   selectCurrentMessages,
   selectError,
@@ -51,8 +53,7 @@ import {
   selectHomeCards,
   selectInferAssistantError,
   selectLoadingState
-} from "../store/nexus.selectors";
-import { assistantsActions } from "../store/assistants/assistants.actions";
+} from "../store";
 
 /** Comentario opcional da avaliacao (RF-61); o mesmo limite da API. */
 export const FEEDBACK_COMMENT_MAX = 1000;
@@ -162,7 +163,7 @@ export class ChatPageComponent implements AfterViewChecked, OnDestroy {
       if (!conversationId) {
         return;
       }
-      this.store.dispatch(nexusActions.loadConversation({ conversationId }));
+      this.store.dispatch(conversationsActions.loadConversation({ conversationId }));
     });
     effect(() => {
       // SPEC-018: finalidade e limites, uma vez, quando o resumidor e usado.
@@ -233,7 +234,7 @@ export class ChatPageComponent implements AfterViewChecked, OnDestroy {
         return;
       }
       this.store.dispatch(
-        nexusActions.inferAssistantAndSend({
+        conversationsActions.inferAssistantAndSend({
           question,
           topK: 4
         })
@@ -251,7 +252,7 @@ export class ChatPageComponent implements AfterViewChecked, OnDestroy {
     }
 
     this.store.dispatch(
-      nexusActions.sendChatQuestion({
+      conversationsActions.sendChatQuestion({
         assistantId,
         conversationId,
         question,
@@ -322,7 +323,7 @@ export class ChatPageComponent implements AfterViewChecked, OnDestroy {
       return;
     }
     this.store.dispatch(
-      nexusActions.sendChatQuestion({
+      conversationsActions.sendChatQuestion({
         assistantId,
         conversationId: this.currentConversationId(),
         question: "Resumir",
@@ -408,13 +409,13 @@ export class ChatPageComponent implements AfterViewChecked, OnDestroy {
     if (this.feedbackByMessage()[messageId]?.sending) {
       return;
     }
-    this.store.dispatch(nexusActions.submitFeedback({ messageId, rating, comment }));
+    this.store.dispatch(conversationsActions.submitFeedback({ messageId, rating, comment }));
   }
 
   /** D13: para a resposta em andamento; a pergunta continua na conversa. */
   protected stopAnswer(): void {
     if (this.chatStream()) {
-      this.store.dispatch(nexusActions.cancelChatStream());
+      this.store.dispatch(conversationsActions.cancelChatStream());
     }
   }
 
@@ -424,7 +425,7 @@ export class ChatPageComponent implements AfterViewChecked, OnDestroy {
   }
 
   protected clearError(): void {
-    this.store.dispatch(nexusActions.clearError());
+    this.store.dispatch(uiActions.clearError());
   }
 
   protected openCreateAssistantModal(): void {
@@ -447,10 +448,10 @@ export class ChatPageComponent implements AfterViewChecked, OnDestroy {
   }
 
   protected selectAssistantCard(assistantId: string): void {
-    this.store.dispatch(nexusActions.selectAssistant({ assistantId }));
+    this.store.dispatch(conversationsActions.selectAssistant({ assistantId }));
   }
 
   protected dismissInferError(): void {
-    this.store.dispatch(nexusActions.clearInferAssistantError());
+    this.store.dispatch(conversationsActions.clearInferAssistantError());
   }
 }

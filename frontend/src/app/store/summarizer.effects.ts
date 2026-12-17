@@ -15,6 +15,7 @@ import {
   withLatestFrom
 } from "rxjs";
 
+import { ConversationsApiService } from "../core/services/conversations-api.service";
 import { NexusApiService } from "../core/services/nexus-api.service";
 import { describeApiError } from "../shared/documents/document-lifecycle";
 import {
@@ -22,7 +23,7 @@ import {
   describeSummarizerError,
   isFinalStage
 } from "../shared/summarizer/summarizer";
-import { nexusActions } from "./nexus.actions";
+import { conversationsActions } from "./conversations/conversations.actions";
 import { summarizerActions } from "./summarizer.actions";
 import { selectSummaryDocuments } from "./summarizer.selectors";
 
@@ -44,7 +45,11 @@ export const loadSummarizerInfoEffect = createEffect(
 
 /** D7: sem conversa, cria a do resumidor e so entao envia o arquivo. */
 export const uploadSummaryDocumentEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
+  (
+    actions$ = inject(Actions),
+    api = inject(NexusApiService),
+    conversationsApi = inject(ConversationsApiService)
+  ) =>
     actions$.pipe(
       ofType(summarizerActions.uploadDocument),
       exhaustMap(({ conversationId, assistantId, file }) => {
@@ -54,10 +59,10 @@ export const uploadSummaryDocumentEffect = createEffect(
           );
         const flow = conversationId
           ? upload(conversationId)
-          : api.createConversation({ assistant_id: assistantId }).pipe(
+          : conversationsApi.createConversation({ assistant_id: assistantId }).pipe(
               mergeMap((conversation) =>
                 concat(
-                  of(nexusActions.createConversationSuccess({ assistantId, conversation })),
+                  of(conversationsActions.createConversationSuccess({ assistantId, conversation })),
                   upload(conversation.id)
                 )
               )
@@ -135,7 +140,7 @@ export const reloadMessagesWhenSummaryReadyEffect = createEffect(
         ({ document, previousStage }) =>
           document?.stage === "pronto" && previousStage !== null && previousStage !== "pronto"
       ),
-      map(({ conversationId }) => nexusActions.loadConversation({ conversationId }))
+      map(({ conversationId }) => conversationsActions.loadConversation({ conversationId }))
     ),
   { functional: true }
 );

@@ -1,6 +1,6 @@
 import { createFeatureSelector, createSelector } from "@ngrx/store";
 
-import type { NexusState } from "../nexus.reducer";
+import type { ConversationsState } from "../conversations/conversations.reducer";
 import { DocumentsState, documentsFeatureKey } from "./documents.reducer";
 
 export const selectDocumentsState = createFeatureSelector<DocumentsState>(documentsFeatureKey);
@@ -10,10 +10,10 @@ export const selectDocumentsLoading = createSelector(selectDocumentsState, (stat
 
 export const selectDocuments = createSelector(selectDocumentsState, (state) => state.documents);
 
-// O assistente ativo e lido direto da fatia, sem importar nexus.selectors
+// O assistente ativo e lido direto da fatia, sem importar store/index
 // (que reexporta este arquivo).
 const selectActiveAssistantId = createSelector(
-  createFeatureSelector<NexusState>("nexus"),
+  createFeatureSelector<ConversationsState>("conversations"),
   (state) => state.activeAssistantId
 );
 

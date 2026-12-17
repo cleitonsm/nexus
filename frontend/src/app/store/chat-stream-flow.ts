@@ -5,7 +5,7 @@
 import { Action } from "@ngrx/store";
 
 import { ChatStreamEvent, Conversation } from "../shared/models/nexus.models";
-import { nexusActions } from "./nexus.actions";
+import { conversationsActions } from "./conversations/conversations.actions";
 
 /** Resposta que terminou sem o evento final ``done`` ou ``error``. */
 export const INTERRUPTED_ANSWER =
@@ -15,20 +15,20 @@ export const INTERRUPTED_ANSWER =
 export function chatStreamActions(event: ChatStreamEvent, onDone: Action[] = []): Action[] {
   switch (event.kind) {
     case "delta":
-      return [nexusActions.chatStreamDelta({ text: event.text })];
+      return [conversationsActions.chatStreamDelta({ text: event.text })];
     case "replace":
-      return [nexusActions.chatStreamReplace({ text: event.text })];
+      return [conversationsActions.chatStreamReplace({ text: event.text })];
     case "done":
       return [
         ...onDone,
-        nexusActions.sendChatQuestionSuccess({
+        conversationsActions.sendChatQuestionSuccess({
           conversationId: event.response.conversation_id,
           userMessage: event.response.user_message,
           assistantMessage: event.response.assistant_message
         })
       ];
     case "error":
-      return [nexusActions.sendChatQuestionFailure({ error: event.detail })];
+      return [conversationsActions.sendChatQuestionFailure({ error: event.detail })];
   }
 }
 
@@ -54,11 +54,11 @@ export function interruptedChatActions(chat: InterruptedChat): Action[] {
   const conversationId = created?.id ?? chat.conversationId;
   return [
     ...(created
-      ? [nexusActions.createConversationSuccess({ assistantId: chat.assistantId, conversation: created })]
+      ? [conversationsActions.createConversationSuccess({ assistantId: chat.assistantId, conversation: created })]
       : []),
     chat.cancelled
-      ? nexusActions.chatStreamCancelled()
-      : nexusActions.sendChatQuestionFailure({ error: INTERRUPTED_ANSWER }),
-    ...(conversationId ? [nexusActions.loadConversation({ conversationId })] : [])
+      ? conversationsActions.chatStreamCancelled()
+      : conversationsActions.sendChatQuestionFailure({ error: INTERRUPTED_ANSWER }),
+    ...(conversationId ? [conversationsActions.loadConversation({ conversationId })] : [])
   ];
 }

@@ -1,25 +1,17 @@
 import { createReducer, on } from "@ngrx/store";
 
 import {
-  Assistant,
-  AuditEvent,
   ChatMessage,
   ChatStreamState,
   Conversation,
-  ConversationDetail,
-  DocumentAccess,
-  FeedbackRating,
-  IndexStatus,
-  MessageFeedback,
-  UsageLimits,
-  UsageReport
-} from "../shared/models/nexus.models";
-import { assistantsActions } from "./assistants/assistants.actions";
-import { nexusActions } from "./nexus.actions";
+  FeedbackRating
+} from "../../shared/models/nexus.models";
+import { assistantsActions } from "../assistants/assistants.actions";
+import { conversationsActions } from "./conversations.actions";
 
-export const nexusFeatureKey = "nexus";
+export const conversationsFeatureKey = "conversations";
 
-export interface NexusState {
+export interface ConversationsState {
   activeAssistantId: string | null;
   conversationHistoryByAssistant: Record<string, Conversation[]>;
   selectedConversationByAssistant: Record<string, string | null>;
@@ -44,7 +36,7 @@ export interface MessageFeedbackState {
   error: string | null;
 }
 
-export const initialNexusState: NexusState = {
+export const initialConversationsState: ConversationsState = {
   activeAssistantId: null,
   conversationHistoryByAssistant: {},
   selectedConversationByAssistant: {},
@@ -61,8 +53,8 @@ export const initialNexusState: NexusState = {
   }
 };
 
-export const nexusReducer = createReducer(
-  initialNexusState,
+export const conversationsReducer = createReducer(
+  initialConversationsState,
   // Criar um assistente o torna ativo, com o chat em branco.
   on(assistantsActions.createAssistantSuccess, (state, { assistant }) => ({
     ...state,
@@ -107,24 +99,24 @@ export const nexusReducer = createReducer(
       messagesByConversation
     };
   }),
-  on(nexusActions.selectAssistant, (state, { assistantId }) => ({
+  on(conversationsActions.selectAssistant, (state, { assistantId }) => ({
     ...state,
     activeAssistantId: assistantId,
     currentConversationId: null
   })),
 
   // SPEC-016 (D5): mesmo efeito de selecionar, sem passar pela navegacao.
-  on(nexusActions.applyDefaultAssistant, (state, { assistantId }) => ({
+  on(conversationsActions.applyDefaultAssistant, (state, { assistantId }) => ({
     ...state,
     activeAssistantId: assistantId,
     currentConversationId: null
   })),
 
-  on(nexusActions.createConversation, (state) => ({
+  on(conversationsActions.createConversation, (state) => ({
     ...state,
     loading: { ...state.loading, createConversation: true }
   })),
-  on(nexusActions.createConversationSuccess, (state, { assistantId, conversation }) => {
+  on(conversationsActions.createConversationSuccess, (state, { assistantId, conversation }) => {
     const existing = state.conversationHistoryByAssistant[assistantId] ?? [];
     return {
       ...state,
@@ -141,26 +133,26 @@ export const nexusReducer = createReducer(
       loading: { ...state.loading, createConversation: false }
     };
   }),
-  on(nexusActions.createConversationFailure, (state, { error }) => ({
+  on(conversationsActions.createConversationFailure, (state, { error }) => ({
     ...state,
     loading: { ...state.loading, createConversation: false }
   })),
-  on(nexusActions.loadAssistantConversations, (state) => ({
+  on(conversationsActions.loadAssistantConversations, (state) => ({
     ...state
   })),
   // SPEC-010 (D5): recarregar as recentes nao abre nem troca a conversa atual.
   // Assim a lista que chega depois de uma conversa recem-criada nao a fecha.
-  on(nexusActions.loadAssistantConversationsSuccess, (state, { assistantId, conversations }) => ({
+  on(conversationsActions.loadAssistantConversationsSuccess, (state, { assistantId, conversations }) => ({
     ...state,
     conversationHistoryByAssistant: {
       ...state.conversationHistoryByAssistant,
       [assistantId]: conversations
     }
   })),
-  on(nexusActions.loadAssistantConversationsFailure, (state, { error }) => ({
+  on(conversationsActions.loadAssistantConversationsFailure, (state, { error }) => ({
     ...state
   })),
-  on(nexusActions.selectConversation, (state, { conversationId }) => {
+  on(conversationsActions.selectConversation, (state, { conversationId }) => {
     if (!state.activeAssistantId) {
       return state;
     }
@@ -173,11 +165,11 @@ export const nexusReducer = createReducer(
       }
     };
   }),
-  on(nexusActions.deleteConversation, (state) => ({
+  on(conversationsActions.deleteConversation, (state) => ({
     ...state,
     loading: { ...state.loading, deleteConversation: true }
   })),
-  on(nexusActions.deleteConversationSuccess, (state, { assistantId, conversationId }) => {
+  on(conversationsActions.deleteConversationSuccess, (state, { assistantId, conversationId }) => {
     const remainingConversations = (state.conversationHistoryByAssistant[assistantId] ?? []).filter(
       (conversation) => conversation.id !== conversationId
     );
@@ -208,48 +200,48 @@ export const nexusReducer = createReducer(
       loading: { ...state.loading, deleteConversation: false }
     };
   }),
-  on(nexusActions.deleteConversationFailure, (state, { error }) => ({
+  on(conversationsActions.deleteConversationFailure, (state, { error }) => ({
     ...state,
     loading: { ...state.loading, deleteConversation: false }
   })),
 
-  on(nexusActions.loadConversationSuccess, (state, { conversationId, messages }) => ({
+  on(conversationsActions.loadConversationSuccess, (state, { conversationId, messages }) => ({
     ...state,
     messagesByConversation: {
       ...state.messagesByConversation,
       [conversationId]: messages
     }
   })),
-  on(nexusActions.loadConversationFailure, (state, { error }) => ({
+  on(conversationsActions.loadConversationFailure, (state, { error }) => ({
     ...state
   })),
 
-  on(nexusActions.sendChatQuestion, (state) => ({
+  on(conversationsActions.sendChatQuestion, (state) => ({
     ...state,
     loading: { ...state.loading, sendChat: true }
   })),
-  on(nexusActions.inferAssistantAndSend, (state) => ({
+  on(conversationsActions.inferAssistantAndSend, (state) => ({
     ...state,
     inferAssistantError: null,
     loading: { ...state.loading, inferAssistant: true }
   })),
-  on(nexusActions.inferAssistantAndSendSuccess, (state, { assistantId }) => ({
+  on(conversationsActions.inferAssistantAndSendSuccess, (state, { assistantId }) => ({
     ...state,
     activeAssistantId: assistantId,
     inferAssistantError: null,
     loading: { ...state.loading, inferAssistant: false }
   })),
-  on(nexusActions.inferAssistantAndSendFailure, (state, { error }) => ({
+  on(conversationsActions.inferAssistantAndSendFailure, (state, { error }) => ({
     ...state,
     inferAssistantError: error,
     loading: { ...state.loading, inferAssistant: false }
   })),
-  on(nexusActions.clearInferAssistantError, (state) => ({
+  on(conversationsActions.clearInferAssistantError, (state) => ({
     ...state,
     inferAssistantError: null
   })),
   on(
-    nexusActions.sendChatQuestionSuccess,
+    conversationsActions.sendChatQuestionSuccess,
     (state, { conversationId, userMessage, assistantMessage }) => {
       const existingMessages = state.messagesByConversation[conversationId] ?? [];
       const conversationHistoryByAssistant = Object.fromEntries(
@@ -277,44 +269,44 @@ export const nexusReducer = createReducer(
       };
     }
   ),
-  on(nexusActions.sendChatQuestionFailure, (state, { error }) => ({
+  on(conversationsActions.sendChatQuestionFailure, (state, { error }) => ({
     ...state,
     chatStream: null,
     loading: { ...state.loading, sendChat: false }
   })),
-  on(nexusActions.chatStreamStarted, (state, { conversationId, question }) => ({
+  on(conversationsActions.chatStreamStarted, (state, { conversationId, question }) => ({
     ...state,
     chatStream: { conversationId, question, text: "" }
   })),
-  on(nexusActions.chatStreamDelta, (state, { text }) =>
+  on(conversationsActions.chatStreamDelta, (state, { text }) =>
     state.chatStream
       ? { ...state, chatStream: { ...state.chatStream, text: state.chatStream.text + text } }
       : state
   ),
-  on(nexusActions.chatStreamCancelled, (state) => ({
+  on(conversationsActions.chatStreamCancelled, (state) => ({
     ...state,
     chatStream: null,
     loading: { ...state.loading, sendChat: false }
   })),
-  on(nexusActions.chatStreamReplace, (state, { text }) =>
+  on(conversationsActions.chatStreamReplace, (state, { text }) =>
     state.chatStream ? { ...state, chatStream: { ...state.chatStream, text } } : state
   ),
 
-  on(nexusActions.submitFeedback, (state, { messageId, rating }) => ({
+  on(conversationsActions.submitFeedback, (state, { messageId, rating }) => ({
     ...state,
     feedbackByMessage: {
       ...state.feedbackByMessage,
       [messageId]: { rating, sending: true, error: null }
     }
   })),
-  on(nexusActions.submitFeedbackSuccess, (state, { feedback }) => ({
+  on(conversationsActions.submitFeedbackSuccess, (state, { feedback }) => ({
     ...state,
     feedbackByMessage: {
       ...state.feedbackByMessage,
       [feedback.message_id]: { rating: feedback.rating, sending: false, error: null }
     }
   })),
-  on(nexusActions.submitFeedbackFailure, (state, { messageId, error }) => {
+  on(conversationsActions.submitFeedbackFailure, (state, { messageId, error }) => {
     const current = state.feedbackByMessage[messageId];
     if (!current) {
       return state;

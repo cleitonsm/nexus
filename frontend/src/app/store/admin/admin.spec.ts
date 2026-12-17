@@ -7,11 +7,11 @@ import "@angular/compiler";
 import { describe, expect, it } from "vitest";
 
 import { Conversation, MessageFeedback } from "../../shared/models/nexus.models";
-import { nexusActions } from "../nexus.actions";
 import { initialUiState, uiReducer } from "../ui/ui.reducer";
 import { adminActions } from "./admin.actions";
 import { AdminState, adminReducer, initialAdminState } from "./admin.reducer";
 import { selectArchivedConversationDetail, selectArchivedConversations, selectAuditEvents } from "./admin.selectors";
+import { uiActions } from "../ui/ui.actions";
 
 describe("audit events (UC-13)", () => {
   it("replaces the audit events on each consultation", () => {
@@ -79,7 +79,7 @@ describe("curator feedback and usage limits (SPEC-006)", () => {
       adminActions.saveUsageLimitsSuccess({ limits: { per_minute: 5, per_day: 100, source: "configurado" } })
     );
     expect(ui.notice).toContain("próxima pergunta");
-    expect(uiReducer(ui, nexusActions.clearError()).notice).toBeNull();
+    expect(uiReducer(ui, uiActions.clearError()).notice).toBeNull();
   });
 });
 

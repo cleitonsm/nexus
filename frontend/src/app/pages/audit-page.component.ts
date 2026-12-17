@@ -5,14 +5,14 @@ import { Store } from "@ngrx/store";
 
 import { auditSummary } from "../shared/audit/audit-summary";
 import { AuditEvent } from "../shared/models/nexus.models";
-import { nexusActions } from "../store/nexus.actions";
 import {
+  adminActions,
+  uiActions,
   selectAssistants,
   selectAuditEvents,
   selectError,
   selectLoadingState
-} from "../store/nexus.selectors";
-import { adminActions } from "../store/admin/admin.actions";
+} from "../store";
 
 const ACTION_LABELS: Record<string, string> = {
   "auth.session_started": "Início de sessão",
@@ -116,6 +116,6 @@ export class AuditPageComponent {
   }
 
   protected clearError(): void {
-    this.store.dispatch(nexusActions.clearError());
+    this.store.dispatch(uiActions.clearError());
   }
 }

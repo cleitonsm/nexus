@@ -3,15 +3,15 @@ import { Component, computed, inject, signal } from "@angular/core";
 import { Store } from "@ngrx/store";
 
 import { Conversation } from "../shared/models/nexus.models";
-import { nexusActions } from "../store/nexus.actions";
 import {
+  adminActions,
+  uiActions,
   selectArchivedConversationDetail,
   selectArchivedConversations,
   selectAssistants,
   selectError,
   selectLoadingState
-} from "../store/nexus.selectors";
-import { adminActions } from "../store/admin/admin.actions";
+} from "../store";
 
 /**
  * Conversas anteriores a autenticacao, sem dono (decisao PC-D5). So o
@@ -83,6 +83,6 @@ export class ArchivedConversationsPageComponent {
   }
 
   protected clearError(): void {
-    this.store.dispatch(nexusActions.clearError());
+    this.store.dispatch(uiActions.clearError());
   }
 }

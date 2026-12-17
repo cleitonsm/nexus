@@ -5,28 +5,18 @@ import {
   Assistant,
   ChatMessage,
   Citation,
-  Conversation,
-  DocumentAccess,
-  IndexStatus,
-  MessageFeedback
-} from "../shared/models/nexus.models";
-import { nexusActions } from "./nexus.actions";
-import {
-  initialNexusState,
-  NexusState,
-  nexusReducer
-} from "./nexus.reducer";
+  Conversation
+} from "../../shared/models/nexus.models";
+import { conversationsActions } from "./conversations.actions";
+import { initialConversationsState, ConversationsState, conversationsReducer } from "./conversations.reducer";
 import {
   selectActiveAssistantConversations,
-  selectActiveDocumentAccess,
-  selectActiveIndexStatus,
   selectCurrentChatStream,
   selectCurrentCitationsByMessage,
   selectCurrentMessages
-} from "./nexus.selectors";
-import { initialUiState, uiReducer } from "./ui/ui.reducer";
-import { documentsActions } from "./documents/documents.actions";
-import { assistantsActions } from "./assistants/assistants.actions";
+} from "./conversations.selectors";
+import { initialUiState, uiReducer } from "../ui/ui.reducer";
+import { assistantsActions } from "../assistants/assistants.actions";
 
 const assistantConversation = (
   id: string,
@@ -67,15 +57,15 @@ const assistant = (id: string): Assistant => ({
   created_at: "2026-04-30T10:00:00Z"
 });
 
-describe("nexusReducer", () => {
+describe("conversationsReducer", () => {
   it("stores assistant conversation history without opening a conversation (CT-79, D5)", () => {
-    const stateWithAssistant = nexusReducer(
-      initialNexusState,
-      nexusActions.selectAssistant({ assistantId: "assistant-1" })
+    const stateWithAssistant = conversationsReducer(
+      initialConversationsState,
+      conversationsActions.selectAssistant({ assistantId: "assistant-1" })
     );
-    const nextState = nexusReducer(
+    const nextState = conversationsReducer(
       stateWithAssistant,
-      nexusActions.loadAssistantConversationsSuccess({
+      conversationsActions.loadAssistantConversationsSuccess({
         assistantId: "assistant-1",
         conversations: [assistantConversation("conv-1"), assistantConversation("conv-2")]
       })
@@ -86,8 +76,8 @@ describe("nexusReducer", () => {
   });
 
   it("opens a blank chat when an assistant is selected, even with a previous conversation (CT-79, D5)", () => {
-    const state: NexusState = {
-      ...initialNexusState,
+    const state: ConversationsState = {
+      ...initialConversationsState,
       activeAssistantId: "assistant-1",
       currentConversationId: "conv-2",
       conversationHistoryByAssistant: {
@@ -96,9 +86,9 @@ describe("nexusReducer", () => {
       selectedConversationByAssistant: { "assistant-1": "conv-2" }
     };
 
-    const nextState = nexusReducer(
+    const nextState = conversationsReducer(
       state,
-      nexusActions.selectAssistant({ assistantId: "assistant-1" })
+      conversationsActions.selectAssistant({ assistantId: "assistant-1" })
     );
 
     expect(nextState.activeAssistantId).toBe("assistant-1");
@@ -106,15 +96,15 @@ describe("nexusReducer", () => {
   });
 
   it("keeps the open conversation when the history reloads (CT-79)", () => {
-    const state: NexusState = {
-      ...initialNexusState,
+    const state: ConversationsState = {
+      ...initialConversationsState,
       activeAssistantId: "assistant-1",
       currentConversationId: "conv-new"
     };
 
-    const nextState = nexusReducer(
+    const nextState = conversationsReducer(
       state,
-      nexusActions.loadAssistantConversationsSuccess({
+      conversationsActions.loadAssistantConversationsSuccess({
         assistantId: "assistant-1",
         conversations: [assistantConversation("conv-1")]
       })
@@ -124,16 +114,16 @@ describe("nexusReducer", () => {
   });
 
   it("appends user and assistant messages on chat success", () => {
-    const state: NexusState = {
-      ...initialNexusState,
+    const state: ConversationsState = {
+      ...initialConversationsState,
       currentConversationId: "conv-1",
       messagesByConversation: {
         "conv-1": [chatMessage("msg-1", "user")]
       }
     };
-    const nextState = nexusReducer(
+    const nextState = conversationsReducer(
       state,
-      nexusActions.sendChatQuestionSuccess({
+      conversationsActions.sendChatQuestionSuccess({
         conversationId: "conv-1",
         userMessage: chatMessage("msg-2", "user"),
         assistantMessage: chatMessage("msg-3", "assistant")
@@ -145,8 +135,8 @@ describe("nexusReducer", () => {
   });
 
   it("makes a newly created assistant active with a blank chat", () => {
-    const nextState = nexusReducer(
-      { ...initialNexusState, activeAssistantId: "assistant-9", currentConversationId: "conv-9" },
+    const nextState = conversationsReducer(
+      { ...initialConversationsState, activeAssistantId: "assistant-9", currentConversationId: "conv-9" },
       assistantsActions.createAssistantSuccess({ assistant: assistant("assistant-1") })
     );
     expect(nextState.activeAssistantId).toBe("assistant-1");
@@ -154,8 +144,8 @@ describe("nexusReducer", () => {
   });
 
   it("removes assistant related state when deleting assistant", () => {
-    const state: NexusState = {
-      ...initialNexusState,
+    const state: ConversationsState = {
+      ...initialConversationsState,
       activeAssistantId: "assistant-1",
       currentConversationId: "conv-1",
       conversationHistoryByAssistant: {
@@ -169,7 +159,7 @@ describe("nexusReducer", () => {
       }
     };
 
-    const nextState = nexusReducer(
+    const nextState = conversationsReducer(
       state,
       assistantsActions.deleteAssistantSuccess({ assistantId: "assistant-1", fallbackAssistantId: "assistant-2" })
     );
@@ -179,7 +169,7 @@ describe("nexusReducer", () => {
     expect(nextState.messagesByConversation["conv-1"]).toBeUndefined();
     expect(nextState.conversationHistoryByAssistant["assistant-1"]).toBeUndefined();
     expect(
-      nexusReducer(
+      conversationsReducer(
         { ...state, activeAssistantId: "assistant-3" },
         assistantsActions.deleteAssistantSuccess({ assistantId: "assistant-1", fallbackAssistantId: "assistant-2" })
       ).activeAssistantId
@@ -187,8 +177,8 @@ describe("nexusReducer", () => {
   });
 
   it("removes deleted conversation from active assistant history", () => {
-    const state: NexusState = {
-      ...initialNexusState,
+    const state: ConversationsState = {
+      ...initialConversationsState,
       activeAssistantId: "assistant-1",
       currentConversationId: "conv-1",
       conversationHistoryByAssistant: {
@@ -200,12 +190,12 @@ describe("nexusReducer", () => {
       messagesByConversation: {
         "conv-1": [chatMessage("msg-1", "user")]
       },
-      loading: { ...initialNexusState.loading, deleteConversation: true }
+      loading: { ...initialConversationsState.loading, deleteConversation: true }
     };
 
-    const nextState = nexusReducer(
+    const nextState = conversationsReducer(
       state,
-      nexusActions.deleteConversationSuccess({
+      conversationsActions.deleteConversationSuccess({
         assistantId: "assistant-1",
         conversationId: "conv-1"
       })
@@ -220,20 +210,20 @@ describe("nexusReducer", () => {
 
 describe("home assistants (CT-128, SPEC-016)", () => {
   it("applies the default as a blank chat (D5)", () => {
-    const state = nexusReducer(
-      { ...initialNexusState, activeAssistantId: "a", currentConversationId: "c1" },
-      nexusActions.applyDefaultAssistant({ assistantId: "b" })
+    const state = conversationsReducer(
+      { ...initialConversationsState, activeAssistantId: "a", currentConversationId: "c1" },
+      conversationsActions.applyDefaultAssistant({ assistantId: "b" })
     );
     expect(state.activeAssistantId).toBe("b");
     expect(state.currentConversationId).toBeNull();
   });
 });
 
-describe("nexusSelectors", () => {
+describe("conversationsSelectors", () => {
   it("returns current conversation messages", () => {
     const state = {
-      nexus: {
-        ...initialNexusState,
+      conversations: {
+        ...initialConversationsState,
         currentConversationId: "conv-1",
         messagesByConversation: {
           "conv-1": [chatMessage("msg-1", "user"), chatMessage("msg-2", "assistant")]
@@ -246,8 +236,8 @@ describe("nexusSelectors", () => {
 
   it("returns active assistant conversation list", () => {
     const state = {
-      nexus: {
-        ...initialNexusState,
+      conversations: {
+        ...initialConversationsState,
         activeAssistantId: "assistant-1",
         conversationHistoryByAssistant: {
           "assistant-1": [assistantConversation("conv-1"), assistantConversation("conv-2")]
@@ -267,9 +257,9 @@ describe("citations", () => {
   };
 
   it("stores the sources returned with a chat answer", () => {
-    const nextState = nexusReducer(
-      { ...initialNexusState, currentConversationId: "conv-1" },
-      nexusActions.sendChatQuestionSuccess({
+    const nextState = conversationsReducer(
+      { ...initialConversationsState, currentConversationId: "conv-1" },
+      conversationsActions.sendChatQuestionSuccess({
         conversationId: "conv-1",
         userMessage: chatMessage("msg-1", "user"),
         assistantMessage: answered
@@ -282,9 +272,9 @@ describe("citations", () => {
   });
 
   it("stores the sources of a loaded conversation", () => {
-    const nextState = nexusReducer(
-      initialNexusState,
-      nexusActions.loadConversationSuccess({
+    const nextState = conversationsReducer(
+      initialConversationsState,
+      conversationsActions.loadConversationSuccess({
         conversationId: "conv-1",
         messages: [chatMessage("msg-1", "user"), answered]
       })
@@ -295,8 +285,8 @@ describe("citations", () => {
 
   it("exposes the sources by message, ordered by number", () => {
     const state = {
-      nexus: {
-        ...initialNexusState,
+      conversations: {
+        ...initialConversationsState,
         currentConversationId: "conv-1",
         messagesByConversation: {
           "conv-1": [chatMessage("msg-1", "user"), answered],
@@ -313,8 +303,8 @@ describe("citations", () => {
 
   it("exposes nothing for answers without sources", () => {
     const state = {
-      nexus: {
-        ...initialNexusState,
+      conversations: {
+        ...initialConversationsState,
         currentConversationId: "conv-1",
         messagesByConversation: {
           "conv-1": [
@@ -331,27 +321,27 @@ describe("citations", () => {
 });
 
 describe("chat streaming and feedback (SPEC-006)", () => {
-  const withConversation = (): NexusState => ({
-    ...initialNexusState,
+  const withConversation = (): ConversationsState => ({
+    ...initialConversationsState,
     currentConversationId: "conv-1"
   });
 
   it("shows the question at once and accumulates the streamed text (RF-58)", () => {
-    let state = nexusReducer(
+    let state = conversationsReducer(
       withConversation(),
-      nexusActions.sendChatQuestion({
+      conversationsActions.sendChatQuestion({
         assistantId: "assistant-1",
         conversationId: "conv-1",
         question: "Quanto duram as ferias?",
         topK: 4
       })
     );
-    state = nexusReducer(
+    state = conversationsReducer(
       state,
-      nexusActions.chatStreamStarted({ conversationId: "conv-1", question: "Quanto duram as ferias?" })
+      conversationsActions.chatStreamStarted({ conversationId: "conv-1", question: "Quanto duram as ferias?" })
     );
-    state = nexusReducer(state, nexusActions.chatStreamDelta({ text: "Trinta " }));
-    state = nexusReducer(state, nexusActions.chatStreamDelta({ text: "dias [1]." }));
+    state = conversationsReducer(state, conversationsActions.chatStreamDelta({ text: "Trinta " }));
+    state = conversationsReducer(state, conversationsActions.chatStreamDelta({ text: "dias [1]." }));
     expect(state.chatStream).toEqual({
       conversationId: "conv-1",
       question: "Quanto duram as ferias?",
@@ -361,23 +351,23 @@ describe("chat streaming and feedback (SPEC-006)", () => {
   });
 
   it("replaces the streamed text with the fallback", () => {
-    let state = nexusReducer(
+    let state = conversationsReducer(
       withConversation(),
-      nexusActions.chatStreamStarted({ conversationId: "conv-1", question: "Pergunta" })
+      conversationsActions.chatStreamStarted({ conversationId: "conv-1", question: "Pergunta" })
     );
-    state = nexusReducer(state, nexusActions.chatStreamDelta({ text: "Texto sem fonte" }));
-    state = nexusReducer(state, nexusActions.chatStreamReplace({ text: "Nao encontrei contexto" }));
+    state = conversationsReducer(state, conversationsActions.chatStreamDelta({ text: "Texto sem fonte" }));
+    state = conversationsReducer(state, conversationsActions.chatStreamReplace({ text: "Nao encontrei contexto" }));
     expect(state.chatStream?.text).toBe("Nao encontrei contexto");
   });
 
   it("swaps the streaming bubble for the stored messages when done", () => {
-    let state = nexusReducer(
+    let state = conversationsReducer(
       withConversation(),
-      nexusActions.chatStreamStarted({ conversationId: "conv-1", question: "Pergunta" })
+      conversationsActions.chatStreamStarted({ conversationId: "conv-1", question: "Pergunta" })
     );
-    state = nexusReducer(
+    state = conversationsReducer(
       state,
-      nexusActions.sendChatQuestionSuccess({
+      conversationsActions.sendChatQuestionSuccess({
         conversationId: "conv-1",
         userMessage: chatMessage("m-1", "user"),
         assistantMessage: chatMessage("m-2", "assistant")
@@ -388,45 +378,45 @@ describe("chat streaming and feedback (SPEC-006)", () => {
   });
 
   it("clears the streaming bubble and keeps the error on failure (RN-32)", () => {
-    let state = nexusReducer(
+    let state = conversationsReducer(
       withConversation(),
-      nexusActions.chatStreamStarted({ conversationId: "conv-1", question: "Pergunta" })
+      conversationsActions.chatStreamStarted({ conversationId: "conv-1", question: "Pergunta" })
     );
-    state = nexusReducer(
+    state = conversationsReducer(
       state,
-      nexusActions.sendChatQuestionFailure({ error: "Você atingiu o limite de 20 perguntas por minuto." })
+      conversationsActions.sendChatQuestionFailure({ error: "Você atingiu o limite de 20 perguntas por minuto." })
     );
     expect(state.chatStream).toBeNull();
     expect(
       uiReducer(
         initialUiState,
-        nexusActions.sendChatQuestionFailure({ error: "Você atingiu o limite de 20 perguntas por minuto." })
+        conversationsActions.sendChatQuestionFailure({ error: "Você atingiu o limite de 20 perguntas por minuto." })
       ).error
     ).toContain("limite");
   });
 
   it("selects the stream only for the current or a new conversation", () => {
-    const state = nexusReducer(
+    const state = conversationsReducer(
       withConversation(),
-      nexusActions.chatStreamStarted({ conversationId: "conv-2", question: "Outra" })
+      conversationsActions.chatStreamStarted({ conversationId: "conv-2", question: "Outra" })
     );
     expect(selectCurrentChatStream.projector(state)).toBeNull();
-    const fresh = nexusReducer(
+    const fresh = conversationsReducer(
       withConversation(),
-      nexusActions.chatStreamStarted({ conversationId: null, question: "Nova" })
+      conversationsActions.chatStreamStarted({ conversationId: null, question: "Nova" })
     );
     expect(selectCurrentChatStream.projector(fresh)?.question).toBe("Nova");
   });
 
   it("tracks the rating of each answer and its failure (RF-61)", () => {
-    let state = nexusReducer(
-      initialNexusState,
-      nexusActions.submitFeedback({ messageId: "m-2", rating: "nao_util", comment: "faltou" })
+    let state = conversationsReducer(
+      initialConversationsState,
+      conversationsActions.submitFeedback({ messageId: "m-2", rating: "nao_util", comment: "faltou" })
     );
     expect(state.feedbackByMessage["m-2"]).toEqual({ rating: "nao_util", sending: true, error: null });
-    state = nexusReducer(
+    state = conversationsReducer(
       state,
-      nexusActions.submitFeedbackFailure({ messageId: "m-2", error: "message not found" })
+      conversationsActions.submitFeedbackFailure({ messageId: "m-2", error: "message not found" })
     );
     expect(state.feedbackByMessage["m-2"]).toEqual({
       rating: "nao_util",
@@ -438,22 +428,22 @@ describe("chat streaming and feedback (SPEC-006)", () => {
 
 describe("chat stream cancellation (SPEC-006 D13)", () => {
   it("clears the streaming bubble and the waiting state", () => {
-    let state = nexusReducer(
-      initialNexusState,
-      nexusActions.sendChatQuestion({
+    let state = conversationsReducer(
+      initialConversationsState,
+      conversationsActions.sendChatQuestion({
         assistantId: "assistant-1",
         conversationId: "conv-1",
         question: "Pergunta",
         topK: 4
       })
     );
-    state = nexusReducer(
+    state = conversationsReducer(
       state,
-      nexusActions.chatStreamStarted({ conversationId: "conv-1", question: "Pergunta" })
+      conversationsActions.chatStreamStarted({ conversationId: "conv-1", question: "Pergunta" })
     );
-    state = nexusReducer(state, nexusActions.chatStreamCancelled());
+    state = conversationsReducer(state, conversationsActions.chatStreamCancelled());
     expect(state.chatStream).toBeNull();
     expect(state.loading.sendChat).toBe(false);
-    expect(uiReducer(initialUiState, nexusActions.chatStreamCancelled()).error).toBeNull();
+    expect(uiReducer(initialUiState, conversationsActions.chatStreamCancelled()).error).toBeNull();
   });
 });

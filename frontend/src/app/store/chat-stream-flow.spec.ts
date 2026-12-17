@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { Conversation } from "../shared/models/nexus.models";
 import { INTERRUPTED_ANSWER, chatStreamActions, interruptedChatActions } from "./chat-stream-flow";
-import { nexusActions } from "./nexus.actions";
+import { conversationsActions } from "./conversations/conversations.actions";
 
 const conversation: Conversation = {
   id: "conv-new",
@@ -20,16 +20,16 @@ const types = (actions: { type: string }[]) => actions.map((action) => action.ty
 describe("chatStreamActions", () => {
   it("maps text events to delta and replace", () => {
     expect(types(chatStreamActions({ kind: "delta", text: "x" }))).toEqual([
-      nexusActions.chatStreamDelta.type
+      conversationsActions.chatStreamDelta.type
     ]);
     expect(types(chatStreamActions({ kind: "replace", text: "x" }))).toEqual([
-      nexusActions.chatStreamReplace.type
+      conversationsActions.chatStreamReplace.type
     ]);
   });
 
   it("turns an error event into a failure with the API detail", () => {
     const [action] = chatStreamActions({ kind: "error", status: 502, detail: "LLM fora" });
-    expect(action).toEqual(nexusActions.sendChatQuestionFailure({ error: "LLM fora" }));
+    expect(action).toEqual(conversationsActions.sendChatQuestionFailure({ error: "LLM fora" }));
   });
 });
 
@@ -42,8 +42,8 @@ describe("interruptedChatActions", () => {
       createdConversation: null
     });
     expect(actions).toEqual([
-      nexusActions.sendChatQuestionFailure({ error: INTERRUPTED_ANSWER }),
-      nexusActions.loadConversation({ conversationId: "conv-1" })
+      conversationsActions.sendChatQuestionFailure({ error: INTERRUPTED_ANSWER }),
+      conversationsActions.loadConversation({ conversationId: "conv-1" })
     ]);
   });
 
@@ -55,9 +55,9 @@ describe("interruptedChatActions", () => {
       createdConversation: conversation
     });
     expect(actions).toEqual([
-      nexusActions.createConversationSuccess({ assistantId: "a-1", conversation }),
-      nexusActions.chatStreamCancelled(),
-      nexusActions.loadConversation({ conversationId: "conv-new" })
+      conversationsActions.createConversationSuccess({ assistantId: "a-1", conversation }),
+      conversationsActions.chatStreamCancelled(),
+      conversationsActions.loadConversation({ conversationId: "conv-new" })
     ]);
   });
 
@@ -69,6 +69,6 @@ describe("interruptedChatActions", () => {
         assistantId: "a-1",
         createdConversation: null
       })
-    ).toEqual([nexusActions.chatStreamCancelled()]);
+    ).toEqual([conversationsActions.chatStreamCancelled()]);
   });
 });

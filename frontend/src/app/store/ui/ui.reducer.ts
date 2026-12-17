@@ -1,9 +1,10 @@
 import { createReducer, on } from "@ngrx/store";
 
-import { nexusActions } from "../nexus.actions";
+import { conversationsActions } from "../conversations/conversations.actions";
 import { adminActions } from "../admin/admin.actions";
 import { documentsActions } from "../documents/documents.actions";
 import { assistantsActions } from "../assistants/assistants.actions";
+import { uiActions } from "./ui.actions";
 
 /**
  * Mensagens gerais das telas (SPEC-022): o erro e o aviso que todas as telas
@@ -27,18 +28,18 @@ const showsError = (state: UiState, { error }: { error: string }): UiState => ({
 
 export const uiReducer = createReducer(
   initialUiState,
-  on(nexusActions.clearError, () => initialUiState),
+  on(uiActions.clearError, () => initialUiState),
   on(
     assistantsActions.loadAssistants,
     assistantsActions.createAssistant,
     assistantsActions.updateAssistant,
     assistantsActions.deleteAssistant,
-    nexusActions.createConversation,
-    nexusActions.loadAssistantConversations,
-    nexusActions.deleteConversation,
+    conversationsActions.createConversation,
+    conversationsActions.loadAssistantConversations,
+    conversationsActions.deleteConversation,
     documentsActions.uploadDocument,
-    nexusActions.sendChatQuestion,
-    nexusActions.inferAssistantAndSend,
+    conversationsActions.sendChatQuestion,
+    conversationsActions.inferAssistantAndSend,
     adminActions.loadCuratorFeedback,
     adminActions.exportFeedback,
     adminActions.loadUsageReport,
@@ -62,12 +63,12 @@ export const uiReducer = createReducer(
     assistantsActions.createAssistantFailure,
     assistantsActions.updateAssistantFailure,
     assistantsActions.deleteAssistantFailure,
-    nexusActions.createConversationFailure,
-    nexusActions.loadAssistantConversationsFailure,
-    nexusActions.deleteConversationFailure,
-    nexusActions.loadConversationFailure,
+    conversationsActions.createConversationFailure,
+    conversationsActions.loadAssistantConversationsFailure,
+    conversationsActions.deleteConversationFailure,
+    conversationsActions.loadConversationFailure,
     documentsActions.uploadDocumentFailure,
-    nexusActions.sendChatQuestionFailure,
+    conversationsActions.sendChatQuestionFailure,
     adminActions.loadCuratorFeedbackFailure,
     adminActions.reviewFeedbackFailure,
     adminActions.exportFeedbackFailure,

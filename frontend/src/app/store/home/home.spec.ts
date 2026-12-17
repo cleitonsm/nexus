@@ -10,7 +10,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { HomeApiService } from "../../core/services/home-api.service";
 import { Assistant } from "../../shared/models/nexus.models";
-import { nexusActions } from "../nexus.actions";
+import { conversationsActions } from "../conversations/conversations.actions";
 import { initialAssistantsState } from "../assistants/assistants.reducer";
 import { initialUiState, uiReducer } from "../ui/ui.reducer";
 import { homeActions } from "./home.actions";
@@ -114,9 +114,9 @@ describe("home assistants effects (CT-128, SPEC-016)", () => {
     created_at: "2026-10-28T00:00:00Z"
   }));
 
-  function storeWith(nexus: Record<string, unknown>): Store {
+  function storeWith(conversations: Record<string, unknown>): Store {
     const state = {
-      nexus: { ...nexus },
+      conversations: { ...conversations },
       assistants: { ...initialAssistantsState, assistants },
       home: { ...initialHomeState, homeAssistants: home }
     };
@@ -130,7 +130,7 @@ describe("home assistants effects (CT-128, SPEC-016)", () => {
     const received = collect(loadHomeAssistantsTriggerEffect(actionsOf(actions)));
     actions.next(assistantsActions.loadAssistantsSuccess({ assistants }));
     actions.next(assistantsActions.deleteAssistantSuccess({ assistantId: "a1", fallbackAssistantId: "a2" }));
-    actions.next(nexusActions.selectAssistant({ assistantId: "a1" }));
+    actions.next(conversationsActions.selectAssistant({ assistantId: "a1" }));
     expect(received.map((action) => action.type)).toEqual([
       homeActions.loadHomeAssistants.type,
       homeActions.loadHomeAssistants.type
@@ -163,7 +163,7 @@ describe("home assistants effects (CT-128, SPEC-016)", () => {
       )
     );
     actions.next(homeActions.loadHomeAssistantsSuccess({ homeAssistants: home }));
-    expect(received).toEqual([nexusActions.applyDefaultAssistant({ assistantId: "a2" })]);
+    expect(received).toEqual([conversationsActions.applyDefaultAssistant({ assistantId: "a2" })]);
   });
 
   it("keeps the user's choice on reload and never touches an open conversation", () => {
@@ -182,7 +182,7 @@ describe("home assistants effects (CT-128, SPEC-016)", () => {
     );
     actions.next(homeActions.loadHomeAssistantsSuccess({ homeAssistants: home }));
     actions.next(homeActions.saveHomeAssistantsSuccess({ homeAssistants: home }));
-    expect(active).toEqual([nexusActions.applyDefaultAssistant({ assistantId: "a2" })]);
+    expect(active).toEqual([conversationsActions.applyDefaultAssistant({ assistantId: "a2" })]);
     expect(open).toEqual([]);
   });
 });

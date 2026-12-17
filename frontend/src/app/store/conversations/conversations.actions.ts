@@ -2,26 +2,15 @@ import { createActionGroup, emptyProps, props } from "@ngrx/store";
 
 import {
   Assistant,
-  AuditEvent,
-  AuditFilters,
   ChatMessage,
   Conversation,
-  ConversationDetail,
-  DocumentAccess,
   FeedbackRating,
-  IndexStatus,
-  ReindexJob,
-  FeedbackReview,
-  MessageFeedback,
-  UsageLimits,
-  UsageReport
-} from "../shared/models/nexus.models";
-import { AssistantProfileInput } from "../shared/assistants/assistant-profile";
+  MessageFeedback
+} from "../../shared/models/nexus.models";
 
-export const nexusActions = createActionGroup({
-  source: "Nexus",
+export const conversationsActions = createActionGroup({
+  source: "Conversations",
   events: {
-    "Clear Error": emptyProps(),
 
     /** SPEC-017: nome, descricao e prompt. */
 
