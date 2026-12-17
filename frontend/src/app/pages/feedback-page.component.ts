@@ -12,6 +12,7 @@ import {
   selectLoadingState,
   selectNotice
 } from "../store/nexus.selectors";
+import { adminActions } from "../store/admin/admin.actions";
 
 /** Nomes de documentos separados por virgula, sem repeticao. */
 function splitNames(text: string): string[] {
@@ -58,7 +59,7 @@ export class FeedbackPageComponent {
 
   protected load(): void {
     this.store.dispatch(
-      nexusActions.loadCuratorFeedback({
+      adminActions.loadCuratorFeedback({
         status: this.status,
         assistantId: this.assistantId || null
       })
@@ -97,7 +98,7 @@ export class FeedbackPageComponent {
     }
     const draft = this.draftOf(item);
     this.store.dispatch(
-      nexusActions.reviewFeedback({
+      adminActions.reviewFeedback({
         feedbackId: item.id,
         review: {
           decision: "validado",
@@ -111,7 +112,7 @@ export class FeedbackPageComponent {
 
   protected discard(item: MessageFeedback): void {
     this.store.dispatch(
-      nexusActions.reviewFeedback({ feedbackId: item.id, review: { decision: "descartado" } })
+      adminActions.reviewFeedback({ feedbackId: item.id, review: { decision: "descartado" } })
     );
   }
 
@@ -119,7 +120,7 @@ export class FeedbackPageComponent {
     if (!this.assistantId) {
       return;
     }
-    this.store.dispatch(nexusActions.exportFeedback({ assistantId: this.assistantId }));
+    this.store.dispatch(adminActions.exportFeedback({ assistantId: this.assistantId }));
   }
 
   protected assistantName(assistantId: string): string {

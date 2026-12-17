@@ -1,6 +1,7 @@
 import { createReducer, on } from "@ngrx/store";
 
 import { nexusActions } from "../nexus.actions";
+import { adminActions } from "../admin/admin.actions";
 
 /**
  * Mensagens gerais das telas (SPEC-022): o erro e o aviso que todas as telas
@@ -36,24 +37,24 @@ export const uiReducer = createReducer(
     nexusActions.uploadDocument,
     nexusActions.sendChatQuestion,
     nexusActions.inferAssistantAndSend,
-    nexusActions.loadCuratorFeedback,
-    nexusActions.exportFeedback,
-    nexusActions.loadUsageReport,
+    adminActions.loadCuratorFeedback,
+    adminActions.exportFeedback,
+    adminActions.loadUsageReport,
     nexusActions.setAssistantGroups,
     nexusActions.setDocumentGroups,
     nexusActions.deleteDocument,
     nexusActions.replaceDocument,
     nexusActions.reprocessDocument,
     nexusActions.startReindex,
-    nexusActions.loadArchivedConversations,
-    nexusActions.openArchivedConversation,
-    nexusActions.deleteArchivedConversation,
-    nexusActions.loadAuditEvents,
+    adminActions.loadArchivedConversations,
+    adminActions.openArchivedConversation,
+    adminActions.deleteArchivedConversation,
+    adminActions.loadAuditEvents,
     clearsError
   ),
   // A consulta periodica nao apaga um erro sendo exibido.
   on(nexusActions.loadDocumentAccess, (state, { background }) => (background ? state : clearsError(state))),
-  on(nexusActions.reviewFeedback, nexusActions.saveUsageLimits, () => initialUiState),
+  on(adminActions.reviewFeedback, adminActions.saveUsageLimits, () => initialUiState),
   on(
     nexusActions.loadAssistantsFailure,
     nexusActions.createAssistantFailure,
@@ -65,12 +66,12 @@ export const uiReducer = createReducer(
     nexusActions.loadConversationFailure,
     nexusActions.uploadDocumentFailure,
     nexusActions.sendChatQuestionFailure,
-    nexusActions.loadCuratorFeedbackFailure,
-    nexusActions.reviewFeedbackFailure,
-    nexusActions.exportFeedbackFailure,
-    nexusActions.loadUsageReportFailure,
-    nexusActions.loadUsageLimitsFailure,
-    nexusActions.saveUsageLimitsFailure,
+    adminActions.loadCuratorFeedbackFailure,
+    adminActions.reviewFeedbackFailure,
+    adminActions.exportFeedbackFailure,
+    adminActions.loadUsageReportFailure,
+    adminActions.loadUsageLimitsFailure,
+    adminActions.saveUsageLimitsFailure,
     nexusActions.setAssistantGroupsFailure,
     nexusActions.loadDocumentAccessFailure,
     nexusActions.setDocumentGroupsFailure,
@@ -79,20 +80,20 @@ export const uiReducer = createReducer(
     nexusActions.reprocessDocumentFailure,
     nexusActions.loadIndexStatusFailure,
     nexusActions.startReindexFailure,
-    nexusActions.loadArchivedConversationsFailure,
-    nexusActions.openArchivedConversationFailure,
-    nexusActions.deleteArchivedConversationFailure,
-    nexusActions.loadAuditEventsFailure,
+    adminActions.loadArchivedConversationsFailure,
+    adminActions.openArchivedConversationFailure,
+    adminActions.deleteArchivedConversationFailure,
+    adminActions.loadAuditEventsFailure,
     showsError
   ),
-  on(nexusActions.reviewFeedbackSuccess, (state, { feedback }) => ({
+  on(adminActions.reviewFeedbackSuccess, (state, { feedback }) => ({
     ...state,
     notice:
       feedback.status === "validado"
         ? "Avaliação validada: entra no conjunto de referência na próxima exportação."
         : "Avaliação descartada."
   })),
-  on(nexusActions.saveUsageLimitsSuccess, (state) => ({
+  on(adminActions.saveUsageLimitsSuccess, (state) => ({
     ...state,
     notice: "Limites gravados; valem a partir da próxima pergunta."
   }))

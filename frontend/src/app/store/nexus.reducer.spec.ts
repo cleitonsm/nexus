@@ -20,10 +20,7 @@ import {
   selectActiveAssistantConversations,
   selectActiveDocumentAccess,
   selectActiveIndexStatus,
-  selectArchivedConversationDetail,
-  selectArchivedConversations,
   selectAvailableGroups,
-  selectAuditEvents,
   selectCurrentChatStream,
   selectCurrentCitationsByMessage,
   selectCurrentMessages
@@ -420,29 +417,6 @@ describe("access management (SPEC-004)", () => {
     ).toBe("Você não tem permissão para esta operação.");
     expect(state.loading.documentGroups).toBe(false);
   });
-
-  it("replaces the audit events on each consultation", () => {
-    const event = {
-      id: "e1",
-      occurred_at: "2026-10-07T12:00:00Z",
-      user_id: "ana",
-      action: "chat.question",
-      resource_type: "assistant",
-      resource_id: "assistant-1",
-      details: { retrieved_documents: [{ source_name: "politica.md" }] }
-    };
-    const loading = nexusReducer(
-      initialNexusState,
-      nexusActions.loadAuditEvents({
-        filters: { userId: "", action: "", assistantId: "", from: "", to: "" }
-      })
-    );
-    const loaded = nexusReducer(loading, nexusActions.loadAuditEventsSuccess({ events: [event] }));
-
-    expect(loading.loading.auditEvents).toBe(true);
-    expect(selectAuditEvents({ nexus: loaded })).toEqual([event]);
-    expect(loaded.loading.auditEvents).toBe(false);
-  });
 });
 
 describe("document lifecycle (SPEC-005)", () => {
@@ -647,49 +621,6 @@ describe("chat streaming and feedback (SPEC-006)", () => {
       error: "message not found"
     });
   });
-
-  it("removes a reviewed item from the curator queue", () => {
-    const pending: MessageFeedback = {
-      id: "f-1",
-      message_id: "m-2",
-      conversation_id: "conv-1",
-      assistant_id: "assistant-1",
-      rating: "nao_util",
-      comment: null,
-      status: "pendente",
-      created_at: "2026-10-08T12:00:00Z",
-      updated_at: "2026-10-08T12:00:00Z"
-    };
-    let state = nexusReducer(
-      initialNexusState,
-      nexusActions.loadCuratorFeedbackSuccess({ items: [pending] })
-    );
-    state = nexusReducer(
-      state,
-      nexusActions.reviewFeedbackSuccess({ feedback: { ...pending, status: "validado" } })
-    );
-    expect(state.curatorFeedback).toEqual([]);
-    expect(
-      uiReducer(initialUiState, nexusActions.reviewFeedbackSuccess({ feedback: { ...pending, status: "validado" } }))
-        .notice
-    ).toContain("validada");
-  });
-
-  it("keeps the saved usage limits and confirms the change", () => {
-    const state = nexusReducer(
-      initialNexusState,
-      nexusActions.saveUsageLimitsSuccess({
-        limits: { per_minute: 5, per_day: 100, source: "configurado" }
-      })
-    );
-    expect(state.usageLimits?.per_minute).toBe(5);
-    const ui = uiReducer(
-      initialUiState,
-      nexusActions.saveUsageLimitsSuccess({ limits: { per_minute: 5, per_day: 100, source: "configurado" } })
-    );
-    expect(ui.notice).toContain("próxima pergunta");
-    expect(uiReducer(ui, nexusActions.clearError()).notice).toBeNull();
-  });
 });
 
 describe("index status (RF-31, PC-D2)", () => {
@@ -764,75 +695,6 @@ describe("index status (RF-31, PC-D2)", () => {
     expect(refused.loading.startReindex).toBe(false);
     expect(uiReducer(initialUiState, nexusActions.startReindexFailure({ error: "a reindex is already running." })).error).toBe(
       "a reindex is already running."
-    );
-  });
-});
-
-describe("archived conversations (PC-D5)", () => {
-  const archived = (id: string): Conversation => ({
-    id,
-    assistant_id: "assistant-1",
-    name: `Conversa ${id}`,
-    created_at: "2026-01-10T10:00:00Z",
-    updated_at: "2026-01-10T10:00:00Z",
-    message_count: 2
-  });
-
-  it("loads the list and opens one conversation for reading", () => {
-    const loading = nexusReducer(initialNexusState, nexusActions.loadArchivedConversations());
-    expect(loading.loading.archivedConversations).toBe(true);
-    const loaded = nexusReducer(
-      loading,
-      nexusActions.loadArchivedConversationsSuccess({
-        conversations: [archived("c1"), archived("c2")]
-      })
-    );
-    expect(selectArchivedConversations.projector(loaded).map((item) => item.id)).toEqual([
-      "c1",
-      "c2"
-    ]);
-    const opened = nexusReducer(
-      nexusReducer(loaded, nexusActions.openArchivedConversation({ conversationId: "c1" })),
-      nexusActions.openArchivedConversationSuccess({
-        conversation: {
-          id: "c1",
-          assistant_id: "assistant-1",
-          created_at: "2026-01-10T10:00:00Z",
-          updated_at: "2026-01-10T10:00:00Z",
-          messages: []
-        }
-      })
-    );
-    expect(opened.loading.archivedAction).toBe(false);
-    expect(selectArchivedConversationDetail.projector(opened)?.id).toBe("c1");
-    expect(nexusReducer(opened, nexusActions.closeArchivedConversation()).archivedConversationDetail).toBeNull();
-  });
-
-  it("removes a deleted conversation and closes it if it was open", () => {
-    const state: NexusState = {
-      ...initialNexusState,
-      archivedConversations: [archived("c1"), archived("c2")],
-      archivedConversationDetail: {
-        id: "c1",
-        assistant_id: "assistant-1",
-        created_at: "2026-01-10T10:00:00Z",
-        updated_at: "2026-01-10T10:00:00Z",
-        messages: []
-      }
-    };
-    const deleted = nexusReducer(
-      state,
-      nexusActions.deleteArchivedConversationSuccess({ conversationId: "c1" })
-    );
-    expect(deleted.archivedConversations.map((item) => item.id)).toEqual(["c2"]);
-    expect(deleted.archivedConversationDetail).toBeNull();
-    const refused = nexusReducer(
-      { ...state, loading: { ...state.loading, archivedAction: true } },
-      nexusActions.deleteArchivedConversationFailure({ error: "forbidden" })
-    );
-    expect(refused.loading.archivedAction).toBe(false);
-    expect(uiReducer(initialUiState, nexusActions.deleteArchivedConversationFailure({ error: "forbidden" })).error).toBe(
-      "forbidden"
     );
   });
 });

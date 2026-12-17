@@ -357,115 +357,7 @@ export const submitFeedbackEffect = createEffect(
   { functional: true }
 );
 
-export const loadCuratorFeedbackEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
-    actions$.pipe(
-      ofType(nexusActions.loadCuratorFeedback),
-      switchMap(({ status, assistantId }) =>
-        api.listFeedback(status, assistantId).pipe(
-          map((items) => nexusActions.loadCuratorFeedbackSuccess({ items })),
-          catchError((error) =>
-            of(nexusActions.loadCuratorFeedbackFailure({ error: resolveError(error) }))
-          )
-        )
-      )
-    ),
-  { functional: true }
-);
-
-export const reviewFeedbackEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
-    actions$.pipe(
-      ofType(nexusActions.reviewFeedback),
-      mergeMap(({ feedbackId, review }) =>
-        api.reviewFeedback(feedbackId, review).pipe(
-          map((feedback) => nexusActions.reviewFeedbackSuccess({ feedback })),
-          catchError((error) =>
-            of(nexusActions.reviewFeedbackFailure({ error: resolveError(error) }))
-          )
-        )
-      )
-    ),
-  { functional: true }
-);
-
 /** Baixa o JSONL dos itens validados; o arquivo vai para o conjunto de referencia. */
-export const exportFeedbackEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
-    actions$.pipe(
-      ofType(nexusActions.exportFeedback),
-      switchMap(({ assistantId }) =>
-        api.exportFeedback(assistantId).pipe(
-          map((blob) => {
-            saveBlob(blob, `feedback-${assistantId}.jsonl`);
-            return nexusActions.exportFeedbackSuccess();
-          }),
-          catchError((error) =>
-            of(nexusActions.exportFeedbackFailure({ error: resolveError(error) }))
-          )
-        )
-      )
-    ),
-  { functional: true }
-);
-
-function saveBlob(blob: Blob, fileName: string): void {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = fileName;
-  link.click();
-  URL.revokeObjectURL(url);
-}
-
-export const loadUsageReportEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
-    actions$.pipe(
-      ofType(nexusActions.loadUsageReport),
-      switchMap(({ from, to }) =>
-        api.getUsageReport(from, to).pipe(
-          map((report) => nexusActions.loadUsageReportSuccess({ report })),
-          catchError((error) =>
-            of(nexusActions.loadUsageReportFailure({ error: resolveError(error) }))
-          )
-        )
-      )
-    ),
-  { functional: true }
-);
-
-export const loadUsageLimitsEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
-    actions$.pipe(
-      ofType(nexusActions.loadUsageLimits),
-      switchMap(() =>
-        api.getUsageLimits().pipe(
-          map((limits) => nexusActions.loadUsageLimitsSuccess({ limits })),
-          catchError((error) =>
-            of(nexusActions.loadUsageLimitsFailure({ error: resolveError(error) }))
-          )
-        )
-      )
-    ),
-  { functional: true }
-);
-
-export const saveUsageLimitsEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
-    actions$.pipe(
-      ofType(nexusActions.saveUsageLimits),
-      switchMap(({ limits }) =>
-        api.saveUsageLimits(limits).pipe(
-          map((saved) => nexusActions.saveUsageLimitsSuccess({ limits: saved })),
-          catchError((error) =>
-            of(nexusActions.saveUsageLimitsFailure({ error: resolveError(error) }))
-          )
-        )
-      )
-    ),
-  { functional: true }
-);
-
 export const setAssistantGroupsEffect = createEffect(
   (actions$ = inject(Actions), api = inject(NexusApiService)) =>
     actions$.pipe(
@@ -642,56 +534,6 @@ export const loadAvailableGroupsEffect = createEffect(
   { functional: true }
 );
 
-export const loadArchivedConversationsEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
-    actions$.pipe(
-      ofType(nexusActions.loadArchivedConversations),
-      switchMap(() =>
-        api.listArchivedConversations().pipe(
-          map((conversations) =>
-            nexusActions.loadArchivedConversationsSuccess({ conversations })
-          ),
-          catchError((error) =>
-            of(nexusActions.loadArchivedConversationsFailure({ error: resolveError(error) }))
-          )
-        )
-      )
-    ),
-  { functional: true }
-);
-
-export const openArchivedConversationEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
-    actions$.pipe(
-      ofType(nexusActions.openArchivedConversation),
-      switchMap(({ conversationId }) =>
-        api.getArchivedConversation(conversationId).pipe(
-          map((conversation) => nexusActions.openArchivedConversationSuccess({ conversation })),
-          catchError((error) =>
-            of(nexusActions.openArchivedConversationFailure({ error: resolveError(error) }))
-          )
-        )
-      )
-    ),
-  { functional: true }
-);
-
-export const deleteArchivedConversationEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
-    actions$.pipe(
-      ofType(nexusActions.deleteArchivedConversation),
-      mergeMap(({ conversationId }) =>
-        api.deleteArchivedConversation(conversationId).pipe(
-          map(() => nexusActions.deleteArchivedConversationSuccess({ conversationId })),
-          catchError((error) =>
-            of(nexusActions.deleteArchivedConversationFailure({ error: resolveError(error) }))
-          )
-        )
-      )
-    ),
-  { functional: true }
-);
-
 export const deleteDocumentEffect = createEffect(
   (actions$ = inject(Actions), api = inject(NexusApiService)) =>
     actions$.pipe(
@@ -756,22 +598,6 @@ export const setDocumentGroupsEffect = createEffect(
   { functional: true }
 );
 
-export const loadAuditEventsEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
-    actions$.pipe(
-      ofType(nexusActions.loadAuditEvents),
-      switchMap(({ filters }) =>
-        api.listAuditEvents(filters).pipe(
-          map((events) => nexusActions.loadAuditEventsSuccess({ events })),
-          catchError((error) =>
-            of(nexusActions.loadAuditEventsFailure({ error: resolveError(error) }))
-          )
-        )
-      )
-    ),
-  { functional: true }
-);
-
 export const nexusEffects = {
   loadAssistantsEffect,
   createAssistantEffect,
@@ -796,19 +622,9 @@ export const nexusEffects = {
   pollIndexStatusEffect,
   reloadDocumentsAfterReindexEffect,
   loadAvailableGroupsEffect,
-  loadArchivedConversationsEffect,
-  openArchivedConversationEffect,
-  deleteArchivedConversationEffect,
   deleteDocumentEffect,
   replaceDocumentEffect,
   reprocessDocumentEffect,
   setDocumentGroupsEffect,
-  loadAuditEventsEffect,
-  submitFeedbackEffect,
-  loadCuratorFeedbackEffect,
-  reviewFeedbackEffect,
-  exportFeedbackEffect,
-  loadUsageReportEffect,
-  loadUsageLimitsEffect,
-  saveUsageLimitsEffect
+  submitFeedbackEffect
 };
