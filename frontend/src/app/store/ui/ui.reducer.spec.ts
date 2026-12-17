@@ -1,6 +1,7 @@
 import "@angular/compiler";
 import { describe, expect, it } from "vitest";
 
+import { homeActions } from "../home/home.actions";
 import { nexusActions } from "../nexus.actions";
 import { initialUiState, uiReducer } from "./ui.reducer";
 
@@ -37,7 +38,7 @@ describe("mensagens gerais (SPEC-022, fatia ui)", () => {
   it("as falhas gerais mostram o erro; as locais não mexem nele", () => {
     expect(uiReducer(initialUiState, nexusActions.loadConversationFailure({ error: "sumiu" })).error).toBe("sumiu");
     expect(uiReducer(initialUiState, nexusActions.loadIndexStatusFailure({ error: "índice" })).error).toBe("índice");
-    expect(uiReducer(initialUiState, nexusActions.saveHomeAssistantsFailure({ error: "local" }))).toBe(initialUiState);
+    expect(uiReducer(initialUiState, homeActions.saveHomeAssistantsFailure({ error: "local" }))).toBe(initialUiState);
     expect(uiReducer(initialUiState, nexusActions.inferAssistantAndSendFailure({ error: "local" }))).toBe(
       initialUiState
     );

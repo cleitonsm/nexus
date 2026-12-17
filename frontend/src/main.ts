@@ -19,6 +19,8 @@ import { summarizerFeatureKey, summarizerReducer } from "./app/store/summarizer.
 import { nexusEffects } from "./app/store/nexus.effects";
 import { nexusFeatureKey, nexusReducer } from "./app/store/nexus.reducer";
 import { uiFeatureKey, uiReducer } from "./app/store/ui/ui.reducer";
+import { homeFeatureKey, homeReducer } from "./app/store/home/home.reducer";
+import { homeEffects } from "./app/store/home/home.effects";
 
 bootstrapApplication(AppComponent, {
   providers: [
@@ -27,11 +29,12 @@ bootstrapApplication(AppComponent, {
     provideStore({
       [nexusFeatureKey]: nexusReducer,
       [uiFeatureKey]: uiReducer,
+      [homeFeatureKey]: homeReducer,
       [authFeatureKey]: authReducer,
       [llmConfigFeatureKey]: llmConfigReducer,
       [summarizerFeatureKey]: summarizerReducer
     }),
-    provideEffects(nexusEffects, authEffects, llmConfigEffects, summarizerEffects),
+    provideEffects(nexusEffects, homeEffects, authEffects, llmConfigEffects, summarizerEffects),
     provideStoreDevtools({
       maxAge: 25,
       logOnly: !isDevMode()
