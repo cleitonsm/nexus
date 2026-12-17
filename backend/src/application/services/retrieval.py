@@ -185,17 +185,7 @@ class ContextRetriever:
         reference = parse_legal_reference(query)
         if reference is None:
             return None
-        fetched = self._vector_store_gateway.fetch_article(
-            CollectionName.from_assistant_id(assistant_id),
-            reference.article,
-            ARTICLE_MAX_CHUNKS,
-            user_groups=user_groups,
-        )
-        if len(fetched) >= ARTICLE_MAX_CHUNKS:
-            logger.warning(
-                "retrieval.article.truncated",
-                extra={"article": reference.article, "limit": ARTICLE_MAX_CHUNKS},
-            )
+        fetched = self._fetch_article(assistant_id, reference, user_groups)
         runs = _article_runs([item for item in fetched if item.text.strip()])
         if not runs:
             return None
@@ -207,6 +197,26 @@ class ContextRetriever:
         else:
             results = [item for run in chosen for item in run]
         return StructuralContext(reference=reference, results=results)
+
+    def _fetch_article(
+        self,
+        assistant_id: AssistantId,
+        reference: LegalReference,
+        user_groups: frozenset[str] | None,
+    ) -> list[SearchResult]:
+        """Leitura de artigo com os filtros de acesso e de trecho ativo (RN-34)."""
+        fetched = self._vector_store_gateway.fetch_article(
+            CollectionName.from_assistant_id(assistant_id),
+            reference.article,
+            ARTICLE_MAX_CHUNKS,
+            user_groups=user_groups,
+        )
+        if len(fetched) >= ARTICLE_MAX_CHUNKS:
+            logger.warning(
+                "retrieval.article.truncated",
+                extra={"article": reference.article, "limit": ARTICLE_MAX_CHUNKS},
+            )
+        return fetched
 
     def _part_of(
         self,
