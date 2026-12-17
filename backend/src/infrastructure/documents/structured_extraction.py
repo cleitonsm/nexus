@@ -336,28 +336,8 @@ def _keep_current_wording(
     um dispositivo (quebra de pagina) saem junto com ele. Dispositivo
     "(Revogado)" nao e repetido e fica.
     """
-    units: list[tuple[tuple[str, ...], tuple[str, ...], list[int]]] = []
-    for index, block in enumerate(blocks):
-        key = unit_starts.get(index)
-        same_article = bool(units) and units[-1][0] == block.section_path
-        if key is not None or not same_article:
-            units.append((block.section_path, key or ("livre", str(index)), [index]))
-        else:
-            units[-1][2].append(index)
-    by_key: dict[tuple[tuple[str, ...], tuple[str, ...]], list[int]] = {}
-    for position, (path, key, _) in enumerate(units):
-        by_key.setdefault((path, key), []).append(position)
-    dropped: set[int] = set()
-    for positions in by_key.values():
-        if len(positions) < 2:
-            continue
-        marked = [
-            position
-            for position in positions
-            if any(has_amendment_mark(blocks[i].text) for i in units[position][2])
-        ]
-        keep = marked[0] if len(marked) == 1 else positions[-1]
-        dropped.update(position for position in positions if position != keep)
+    units = _units(blocks, unit_starts)
+    dropped = _replaced_units(blocks, units)
     if not dropped:
         return blocks
     return [
@@ -366,6 +346,44 @@ def _keep_current_wording(
         if position not in dropped
         for index in indexes
     ]
+
+
+_Unit = tuple[tuple[str, ...], tuple[str, ...], list[int]]
+
+
+def _units(blocks: list[DocumentBlock], unit_starts: dict[int, tuple[str, ...]]) -> list[_Unit]:
+    """Dispositivos na ordem: caminho do artigo, chave do dispositivo e os blocos dele."""
+    units: list[_Unit] = []
+    for index, block in enumerate(blocks):
+        key = unit_starts.get(index)
+        same_article = bool(units) and units[-1][0] == block.section_path
+        if key is not None or not same_article:
+            units.append((block.section_path, key or ("livre", str(index)), [index]))
+        else:
+            units[-1][2].append(index)
+    return units
+
+
+def _replaced_units(blocks: list[DocumentBlock], units: list[_Unit]) -> set[int]:
+    """Posições das versões repetidas que saem (fica a marcada, ou a última)."""
+    by_key: dict[tuple[tuple[str, ...], tuple[str, ...]], list[int]] = {}
+    for position, (path, key, _) in enumerate(units):
+        by_key.setdefault((path, key), []).append(position)
+    dropped: set[int] = set()
+    for positions in by_key.values():
+        if len(positions) >= 2:
+            keep = _version_to_keep(blocks, units, positions)
+            dropped.update(position for position in positions if position != keep)
+    return dropped
+
+
+def _version_to_keep(blocks: list[DocumentBlock], units: list[_Unit], positions: list[int]) -> int:
+    marked = [
+        position
+        for position in positions
+        if any(has_amendment_mark(blocks[i].text) for i in units[position][2])
+    ]
+    return marked[0] if len(marked) == 1 else positions[-1]
 
 
 def _is_subtitle(text: str) -> bool:
