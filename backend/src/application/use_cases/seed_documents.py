@@ -40,8 +40,21 @@ def seed_documents(
     do documento; com ele, os documentos processados por outro worker sao
     esperados por ate ``wait_seconds``. Devolve a quantidade de documentos indexados.
     """
-    sent = [
-        upload(path.name, path.read_bytes())
+    sent = [upload(path.name, path.read_bytes()) for path in _seed_files(directories)]
+    status_by_id: dict[object, str | None] = {getattr(item, "id", None): None for item in sent}
+    _drain(process_pending, status_by_id)
+    if current_status is not None:
+        _wait_for_other_workers(
+            status_by_id, process_pending, current_status,
+            wait_seconds, poll_seconds, clock, sleep,
+        )
+    _require_all_indexed(assistant_id, sent, status_by_id)
+    return len(sent)
+
+
+def _seed_files(directories: Iterable[Path]) -> list[Path]:
+    return [
+        path
         for directory in directories
         for path in sorted(
             [
@@ -51,13 +64,9 @@ def seed_documents(
             ]
         )
     ]
-    status_by_id: dict[object, str | None] = {getattr(item, "id", None): None for item in sent}
-    _drain(process_pending, status_by_id)
-    if current_status is not None:
-        _wait_for_other_workers(
-            status_by_id, process_pending, current_status,
-            wait_seconds, poll_seconds, clock, sleep,
-        )
+
+
+def _require_all_indexed(assistant_id: str, sent: list[object], status_by_id: dict[object, str | None]) -> None:
     names_by_id = {
         getattr(item, "id", None): getattr(item, "source_name", "?") for item in sent
     }
@@ -72,7 +81,6 @@ def seed_documents(
         raise SeedDocumentsError(
             f"assistant {assistant_id}: documents not indexed: {names}."
         )
-    return len(sent)
 
 
 _TERMINAL = frozenset({DocumentStatus.INDEXED.value, DocumentStatus.FAILED.value})
