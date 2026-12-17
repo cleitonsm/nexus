@@ -1,6 +1,6 @@
 # SPEC-024: mutantes equivalentes (D2)
 
-**Para revisão do autor.** A D2 pede a lista dos sobreviventes julgados equivalentes, com justificativa, para descontar do score. As metas da D1 foram alcançadas **sem desconto nenhum** (domínio 92,4%, aplicação 88,3%), então esta lista não muda o resultado: ela registra o que não vale um teste e separa do que é lacuna de verdade.
+**Revisada e aprovada pelo autor em 2026-12-17 (Cleiton Medeiros): os 5 equivalentes abaixo valem.** A D2 pede a lista dos sobreviventes julgados equivalentes, com justificativa, para descontar do score. As metas da D1 foram alcançadas **sem desconto nenhum** (domínio 92,4%, aplicação 88,3%), então esta lista não muda o resultado: ela registra o que não vale um teste e separa do que é lacuna de verdade.
 
 Medição: `mutate.py --sempre test_spec024_immutable_records`, commit `963285b`, arquivos [`mutacao-dominio.json`](mutacao-dominio.json) e [`mutacao-aplicacao.json`](mutacao-aplicacao.json).
 
@@ -26,6 +26,6 @@ Ficam contados como sobreviventes. Nenhum é limite de regra sem teste: os limit
 | Reindexação e ingestão (lease, nova tentativa, troca de alias) | `reindex_assistant.py:181-222`, `process_ingestion.py:387-617` | 35 | Fora dos arquivos da SPEC; parte depende de concorrência. |
 | Demais (calibração, parsers jurídicos, rótulos) | `calibrate_relevance.py:11`, `legal_references.py:147-225`, `document_summary.py:533` | resto | Fora dos arquivos da SPEC. |
 
-## Decisão pedida
+## Decisão
 
-Aprovar os 5 equivalentes acima, ou retirar algum para que vire teste.
+Aprovados os 5 equivalentes em 2026-12-17, sem retirada.

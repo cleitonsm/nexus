@@ -14,11 +14,11 @@
 | P2 Fronteiras do domínio | Entregue: `test_spec024_domain_boundaries.py` e `test_spec024_immutable_records.py` | CT-192, CT-193, CT-194 |
 | P3 Auditoria e DTOs | Entregue: `test_spec024_application_boundaries.py` | CT-195, CT-196 |
 | P4 Resumo de documento | Entregue: `test_spec024_summary_job_boundaries.py` | CT-197 |
-| P5 Equivalentes | Entregue: 5 equivalentes, aguardando a revisão do autor; metas alcançadas sem desconto | `equivalentes.md` revisado pelo autor |
+| P5 Equivalentes | Entregue: 5 equivalentes, aprovados pelo autor em 2026-12-17; metas alcançadas sem desconto | `equivalentes.md` revisado pelo autor |
 | P6 Verificação | Entregue: 92,4% e 88,3% | CT-198, CT-199 |
 | P7 Validação | Entregue: `docs/qa/relatorios/2026-12-16-spec-024/` | todos |
 | P8 Documentação | Entregue | `verificar_spec.py --fase implementada` |
-| P9 PR e merge | Em andamento | CI |
+| P9 PR e merge | Entregue: PR #79 mesclado em 2026-12-17 | CI |
 
 ## 1. Ordem de execução
 
