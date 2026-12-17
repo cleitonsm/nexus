@@ -419,6 +419,22 @@ def _parameters(
     runtime: AssistantRuntime,
 ) -> dict[str, str]:
     return {
+        **_retrieval_parameters(args, embedding_gateway, settings),
+        **_llm_parameters(llm_gateway, runtime),
+        "retrieval_origins": ", ".join(
+            f"{name}={origin}" for name, origin in sorted(runtime.retrieval_origins.items())
+        ),
+        "retrieval_top_k_clamped": "sim" if runtime.top_k_clamped else "nao",
+        "tolerance": str(args.tolerance),
+    }
+
+
+def _retrieval_parameters(
+    args: argparse.Namespace,
+    embedding_gateway: EmbeddingGateway,
+    settings: RetrievalSettings,
+) -> dict[str, str]:
+    return {
         "commit": os.getenv("GIT_COMMIT", "unknown"),
         "dataset": args.dataset.name,
         "embedding": embedding_gateway.model_name,
@@ -446,6 +462,11 @@ def _parameters(
         "structural_context_token_budget": str(
             settings.structural_context_token_budget
         ),
+    }
+
+
+def _llm_parameters(llm_gateway: LLMGateway | None, runtime: AssistantRuntime) -> dict[str, str]:
+    return {
         "llm_model": runtime.llm.connection.model if llm_gateway else "nao utilizado",
         # SPEC-013 (RF-95): de onde vieram o LLM e os parametros.
         "llm_source": runtime.llm.source.value,
@@ -454,11 +475,6 @@ def _parameters(
         "judge": "LLMAnswerJudge" if llm_gateway else "nao utilizado",
         # O juiz usa o mesmo LLM do assistente: trocar o modelo troca o juiz.
         "judge_model": runtime.llm.connection.model if llm_gateway else "nao utilizado",
-        "retrieval_origins": ", ".join(
-            f"{name}={origin}" for name, origin in sorted(runtime.retrieval_origins.items())
-        ),
-        "retrieval_top_k_clamped": "sim" if runtime.top_k_clamped else "nao",
-        "tolerance": str(args.tolerance),
     }
 
 
