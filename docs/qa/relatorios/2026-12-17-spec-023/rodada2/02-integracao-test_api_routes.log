@@ -1,0 +1,42 @@
+﻿ Container nexus-postgres-1 Running 
+ Container nexus-keycloak-1 Running 
+ Container nexus-qdrant-1 Running 
+ Container nexus-postgres-1 Waiting 
+ Container nexus-postgres-1 Healthy 
+ Container nexus-keycloak-db-init-1 Starting 
+ Container nexus-keycloak-db-init-1 Started 
+ Container nexus-keycloak-db-init-1 Waiting 
+ Container nexus-keycloak-db-init-1 Exited 
+ Container nexus-postgres-1 Waiting 
+ Container nexus-qdrant-1 Waiting 
+ Container nexus-qdrant-1 Healthy 
+ Container nexus-postgres-1 Healthy 
+ Container nexus-backend-run-5e7ec433cc41 Creating 
+ Container nexus-backend-run-5e7ec433cc41 Created 
+test_document_lifecycle_routes (test_api_routes.ApiRoutesTestCase.test_document_lifecycle_routes)
+RF-50, RF-51, RF-54: excluir, substituir e reprocessar. ... ok
+test_duplicate_upload_reports_the_existing_document (test_api_routes.ApiRoutesTestCase.test_duplicate_upload_reports_the_existing_document)
+RN-26: 409 com o documento ja enviado; nada e gravado. ... ok
+test_failed_document_is_reprocessed_from_the_original (test_api_routes.ApiRoutesTestCase.test_failed_document_is_reprocessed_from_the_original) ... ingestion.job.failed
+ok
+test_index_status_endpoint_reports_model_and_documents (test_api_routes.ApiRoutesTestCase.test_index_status_endpoint_reports_model_and_documents) ... ok
+test_ingest_document_endpoint_accepts_any_group_while_keycloak_is_down (test_api_routes.ApiRoutesTestCase.test_ingest_document_endpoint_accepts_any_group_while_keycloak_is_down)
+CT-75 (D3): sem a lista de grupos a validacao e ignorada. ... groups.validation.skipped
+ok
+test_ingest_document_endpoint_accepts_text_file_and_metadata (test_api_routes.ApiRoutesTestCase.test_ingest_document_endpoint_accepts_text_file_and_metadata)
+RF-48: responde 202 com o documento pendente; o worker indexa. ... ok
+test_ingest_document_endpoint_refuses_outdated_index (test_api_routes.ApiRoutesTestCase.test_ingest_document_endpoint_refuses_outdated_index) ... ok
+test_ingest_document_endpoint_rejects_file_above_limit (test_api_routes.ApiRoutesTestCase.test_ingest_document_endpoint_rejects_file_above_limit) ... ok
+test_ingest_document_endpoint_rejects_groups_unknown_to_keycloak (test_api_routes.ApiRoutesTestCase.test_ingest_document_endpoint_rejects_groups_unknown_to_keycloak)
+CT-76 (SPEC-009): "Sem restricao" nao e grupo; nada e gravado. ... ok
+test_ingest_document_endpoint_restricts_chunks_from_the_start (test_api_routes.ApiRoutesTestCase.test_ingest_document_endpoint_restricts_chunks_from_the_start)
+D8 da SPEC-004: grupos no envio gravam os trechos ja restritos. ... ok
+test_list_assistant_conversations_returns_only_assistant_history (test_api_routes.ApiRoutesTestCase.test_list_assistant_conversations_returns_only_assistant_history) ... ok
+test_reindex_endpoint_only_records_the_request_for_the_worker (test_api_routes.ApiRoutesTestCase.test_reindex_endpoint_only_records_the_request_for_the_worker)
+PC-D4: a API registra o pedido; o worker reserva e executa. ... ok
+test_reindex_endpoint_reports_unknown_assistant (test_api_routes.ApiRoutesTestCase.test_reindex_endpoint_reports_unknown_assistant) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 13 tests in 0.825s
+System.Management.Automation.RemoteException
+OK

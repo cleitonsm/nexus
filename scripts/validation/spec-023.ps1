@@ -24,6 +24,9 @@ param(
     [string[]]$Datasets = @("nexus-docs", "nexus-docs-ampliado", "normativo-ficticio")
 )
 $ErrorActionPreference = "Continue"
+# Com -File, "build,unit" chega como um texto so; separa nas virgulas.
+$Skip = @($Skip | ForEach-Object { $_ -split "," } | Where-Object { $_ })
+$Datasets = @($Datasets | ForEach-Object { $_ -split "," } | Where-Object { $_ })
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $OutputEncoding = [System.Text.Encoding]::UTF8
 Set-Location (Join-Path $PSScriptRoot "..\..")

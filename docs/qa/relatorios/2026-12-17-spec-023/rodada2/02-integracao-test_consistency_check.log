@@ -1,0 +1,31 @@
+﻿ Container nexus-postgres-1 Running 
+ Container nexus-keycloak-1 Running 
+ Container nexus-qdrant-1 Running 
+ Container nexus-postgres-1 Waiting 
+ Container nexus-postgres-1 Healthy 
+ Container nexus-keycloak-db-init-1 Starting 
+ Container nexus-keycloak-db-init-1 Started 
+ Container nexus-keycloak-db-init-1 Waiting 
+ Container nexus-keycloak-db-init-1 Exited 
+ Container nexus-postgres-1 Waiting 
+ Container nexus-qdrant-1 Waiting 
+ Container nexus-qdrant-1 Healthy 
+ Container nexus-postgres-1 Healthy 
+ Container nexus-backend-run-e6c91e478df0 Creating 
+ Container nexus-backend-run-e6c91e478df0 Created 
+test_deleted_point_is_reported (test_consistency_check.ConsistencyCheckTests.test_deleted_point_is_reported) ... /usr/local/lib/python3.12/site-packages/qdrant_client/qdrant_remote.py:130: UserWarning: Api key is used with an insecure connection.
+  warnings.warn("Api key is used with an insecure connection.")
+{"timestamp": "2026-12-17T15:35:44.887075+00:00", "level": "INFO", "logger": "httpx", "request_id": null, "event": "HTTP Request: GET http://qdrant:6333/aliases \"HTTP/1.1 200 OK\""}
+{"timestamp": "2026-12-17T15:35:44.948954+00:00", "level": "INFO", "logger": "httpx", "request_id": null, "event": "HTTP Request: POST http://qdrant:6333/collections/assistant-9f2a3edf-1850-4f17-9d18-59860da0bb26-v1/points/scroll \"HTTP/1.1 200 OK\""}
+{"timestamp": "2026-12-17T15:35:44.950999+00:00", "level": "INFO", "logger": "nexus.consistency", "request_id": null, "event": "consistency.finished", "assistants": 1, "skipped": 0, "documents_checked": 1, "divergences": 0, "consistent": true}
+{"timestamp": "2026-12-17T15:35:44.985875+00:00", "level": "INFO", "logger": "httpx", "request_id": null, "event": "HTTP Request: GET http://qdrant:6333/aliases \"HTTP/1.1 200 OK\""}
+{"timestamp": "2026-12-17T15:35:44.997083+00:00", "level": "INFO", "logger": "httpx", "request_id": null, "event": "HTTP Request: POST http://qdrant:6333/collections/assistant-9f2a3edf-1850-4f17-9d18-59860da0bb26-v1/points/scroll \"HTTP/1.1 200 OK\""}
+{"timestamp": "2026-12-17T15:35:44.998365+00:00", "level": "WARNING", "logger": "nexus.consistency", "request_id": null, "event": "consistency.divergence", "assistant_id": "9f2a3edf-1850-4f17-9d18-59860da0bb26", "collection": "assistant-9f2a3edf-1850-4f17-9d18-59860da0bb26-v1", "document_id": "109becef-fda2-4082-8576-6f21c58b21b9", "source_name": "reembolso.md", "status": "indexado", "expected_points": 1, "found_points": 0}
+{"timestamp": "2026-12-17T15:35:44.998683+00:00", "level": "INFO", "logger": "nexus.consistency", "request_id": null, "event": "consistency.finished", "assistants": 1, "skipped": 0, "documents_checked": 1, "divergences": 1, "consistent": false}
+ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 1 test in 8.497s
+System.Management.Automation.RemoteException
+OK
+/usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:149: ResourceWarning: connection <psycopg.Connection [IDLE] (host=postgres database=nexus) at 0x7f7984d91ca0> was deleted while still open. Please use 'with' or '.close()' to close the connection

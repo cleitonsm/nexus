@@ -1,0 +1,31 @@
+﻿ Container nexus-qdrant-1 Running 
+ Container nexus-postgres-1 Running 
+ Container nexus-keycloak-1 Running 
+ Container nexus-postgres-1 Waiting 
+ Container nexus-postgres-1 Healthy 
+ Container nexus-keycloak-db-init-1 Starting 
+ Container nexus-keycloak-db-init-1 Started 
+ Container nexus-keycloak-db-init-1 Waiting 
+ Container nexus-keycloak-db-init-1 Exited 
+ Container nexus-postgres-1 Waiting 
+ Container nexus-qdrant-1 Waiting 
+ Container nexus-postgres-1 Healthy 
+ Container nexus-qdrant-1 Healthy 
+ Container nexus-backend-run-6cf962629d15 Creating 
+ Container nexus-backend-run-6cf962629d15 Created 
+test_chat_returns_citations_and_conversation_keeps_them (test_chat_citations.ChatCitationsApiTestCase.test_chat_returns_citations_and_conversation_keeps_them) ... ok
+test_citation_of_a_deleted_document_is_marked (test_chat_citations.ChatCitationsApiTestCase.test_citation_of_a_deleted_document_is_marked)
+RN-29, D10: a conversa guarda a citacao e a marca como removida. ... ok
+test_incompatible_index_is_reported_as_conflict (test_chat_citations.ChatCitationsApiTestCase.test_incompatible_index_is_reported_as_conflict) ... ok
+test_out_of_scope_question_returns_fallback_without_citations (test_chat_citations.ChatCitationsApiTestCase.test_out_of_scope_question_returns_fallback_without_citations) ... ok
+test_stream_errors_before_the_first_byte_keep_the_http_status (test_chat_citations.ChatCitationsApiTestCase.test_stream_errors_before_the_first_byte_keep_the_http_status) ... ok
+test_stream_sends_text_in_parts_and_citations_at_the_end (test_chat_citations.ChatCitationsApiTestCase.test_stream_sends_text_in_parts_and_citations_at_the_end)
+CT-44 (RF-58): Server-Sent Events com ``delta`` e ``done``. ... ok
+test_top_k_limits_the_chunks_of_one_question (test_chat_citations.ChatCitationsApiTestCase.test_top_k_limits_the_chunks_of_one_question) ... ok
+test_citations_round_trip_through_the_messages_table (test_chat_citations.MessageCitationsPersistenceTestCase.test_citations_round_trip_through_the_messages_table) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 8 tests in 1.367s
+System.Management.Automation.RemoteException
+OK
+/usr/local/lib/python3.12/site-packages/psycopg/_connection_base.py:149: ResourceWarning: connection <psycopg.Connection [IDLE] (host=postgres database=nexus) at 0x7fc11ad51280> was deleted while still open. Please use 'with' or '.close()' to close the connection

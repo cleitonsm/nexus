@@ -1,0 +1,11 @@
+﻿commit: 7f8bfa2a
+branch: feat/spec-023-hotspots-do-backend
+data: 2026-12-17T11:30:44
+
+NAME               IMAGE                                                                     COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+nexus-backend-1    nexus-backend                                                             "uvicorn src.api.mai…"   backend    31 minutes ago   Up 31 minutes (healthy)   127.0.0.1:8000->8000/tcp
+nexus-frontend-1   sha256:8953682270827cc0fb32332102cdb2f8388a886f0e7cba41c98e66e6b9292259   "/docker-entrypoint.…"   frontend   26 hours ago     Up 31 minutes (healthy)   0.0.0.0:4200->80/tcp, [::]:4200->80/tcp
+nexus-keycloak-1   sha256:5d576a28fdee22b9d69e8caf762093436d5885c97f89b2e11bfa0f755a3579da   "/opt/keycloak/bin/k…"   keycloak   26 hours ago     Up 31 minutes (healthy)   127.0.0.1:8080->8080/tcp
+nexus-postgres-1   postgres:16-alpine                                                        "docker-entrypoint.s…"   postgres   26 hours ago     Up 31 minutes (healthy)   127.0.0.1:5432->5432/tcp
+nexus-qdrant-1     qdrant/qdrant:v1.11.3                                                     "./entrypoint.sh"        qdrant     26 hours ago     Up 31 minutes (healthy)   127.0.0.1:6333->6333/tcp
+nexus-worker-1     nexus-worker                                                              "python -m src.cli.w…"   worker     31 minutes ago   Up 31 minutes             8000/tcp
