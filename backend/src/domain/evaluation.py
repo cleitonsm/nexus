@@ -27,20 +27,25 @@ class EvaluationItem:
     history: tuple[tuple[str, str], ...] = ()
 
     def __post_init__(self) -> None:
-        for role, content in self.history:
-            if role not in ("user", "assistant") or not content.strip():
-                raise DomainValidationError(
-                    "evaluation item history requires role user or assistant "
-                    "and non-empty content."
-                )
+        self._check_history()
         if not self.id.strip():
             raise DomainValidationError("evaluation item id must not be empty.")
         if not self.question.strip():
             raise DomainValidationError(
                 "evaluation item question must not be empty."
             )
-        if self.out_of_scope:
-            return
+        if not self.out_of_scope:
+            self._check_in_scope_reference()
+
+    def _check_history(self) -> None:
+        for role, content in self.history:
+            if role not in ("user", "assistant") or not content.strip():
+                raise DomainValidationError(
+                    "evaluation item history requires role user or assistant "
+                    "and non-empty content."
+                )
+
+    def _check_in_scope_reference(self) -> None:
         if not (self.expected_answer or "").strip():
             raise DomainValidationError(
                 "in-scope evaluation item requires expected_answer."
