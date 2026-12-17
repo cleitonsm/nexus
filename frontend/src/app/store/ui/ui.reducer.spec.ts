@@ -1,0 +1,54 @@
+import "@angular/compiler";
+import { describe, expect, it } from "vitest";
+
+import { nexusActions } from "../nexus.actions";
+import { initialUiState, uiReducer } from "./ui.reducer";
+
+const shown = { error: "Erro anterior.", notice: "Aviso anterior." };
+
+describe("mensagens gerais (SPEC-022, fatia ui)", () => {
+  it("clearError apaga o erro e o aviso", () => {
+    expect(uiReducer(shown, nexusActions.clearError())).toEqual(initialUiState);
+  });
+
+  it("o início de uma ação apaga o erro de qualquer tela e mantém o aviso", () => {
+    const starts = [
+      nexusActions.loadAssistants(),
+      nexusActions.deleteConversation({ assistantId: "a1", conversationId: "c1" }),
+      nexusActions.loadAuditEvents({ filters: { userId: "", action: "", assistantId: "", from: "", to: "" } }),
+      nexusActions.startReindex({ assistantId: "a1" })
+    ];
+    for (const action of starts) {
+      expect(uiReducer(shown, action)).toEqual({ error: null, notice: "Aviso anterior." });
+    }
+  });
+
+  it("revisar avaliação e gravar limites apagam também o aviso", () => {
+    expect(
+      uiReducer(shown, nexusActions.saveUsageLimits({ limits: { per_minute: 1, per_day: 2 } }))
+    ).toEqual(initialUiState);
+  });
+
+  it("a consulta periódica de documentos não apaga o erro exibido", () => {
+    expect(uiReducer(shown, nexusActions.loadDocumentAccess({ assistantId: "a1", background: true }))).toBe(shown);
+    expect(uiReducer(shown, nexusActions.loadDocumentAccess({ assistantId: "a1" })).error).toBeNull();
+  });
+
+  it("as falhas gerais mostram o erro; as locais não mexem nele", () => {
+    expect(uiReducer(initialUiState, nexusActions.loadConversationFailure({ error: "sumiu" })).error).toBe("sumiu");
+    expect(uiReducer(initialUiState, nexusActions.loadIndexStatusFailure({ error: "índice" })).error).toBe("índice");
+    expect(uiReducer(initialUiState, nexusActions.saveHomeAssistantsFailure({ error: "local" }))).toBe(initialUiState);
+    expect(uiReducer(initialUiState, nexusActions.inferAssistantAndSendFailure({ error: "local" }))).toBe(
+      initialUiState
+    );
+    expect(uiReducer(shown, nexusActions.loadUsageLimits())).toBe(shown);
+  });
+
+  it("os sucessos administrativos mostram o aviso", () => {
+    const limits = uiReducer(
+      initialUiState,
+      nexusActions.saveUsageLimitsSuccess({ limits: { per_minute: 1, per_day: 2, source: "configurado" } })
+    );
+    expect(limits.notice).toBe("Limites gravados; valem a partir da próxima pergunta.");
+  });
+});
