@@ -3,8 +3,7 @@ import { Component, inject } from "@angular/core";
 import { FormBuilder, ReactiveFormsModule } from "@angular/forms";
 import { Store } from "@ngrx/store";
 
-import { assistantUpdateSummary } from "../shared/audit/assistant-update-summary";
-import { removalReason } from "../shared/audit/removal-reason";
+import { auditSummary } from "../shared/audit/audit-summary";
 import { AuditEvent } from "../shared/models/nexus.models";
 import { nexusActions } from "../store/nexus.actions";
 import {
@@ -112,44 +111,10 @@ export class AuditPageComponent {
 
   /** Resumo do que mudou, para os eventos que nao sao perguntas. */
   protected summary(event: AuditEvent): string {
-    const details = event.details;
-    const parts: string[] = [];
-    if (typeof details["attempted_action"] === "string") {
-      parts.push(`tentativa: ${ACTION_LABELS[details["attempted_action"]] ?? details["attempted_action"]}`);
-    }
-    const reason = removalReason(details["reason"]);
-    if (reason) {
-      parts.push(`motivo: ${reason}`);
-    }
-    if (typeof details["source_name"] === "string") {
-      parts.push(`arquivo: ${details["source_name"]}`);
-    }
-    if (event.action === "assistant.updated") {
-      parts.push(...assistantUpdateSummary(details));
-    }
-    if (Array.isArray(details["before"]) || Array.isArray(details["after"])) {
-      parts.push(`grupos: ${groupList(details["before"])} → ${groupList(details["after"])}`);
-    }
-    if (details["failed"] === true) {
-      parts.push("falhou antes da resposta");
-    }
-    if (typeof details["removed"] === "number") {
-      parts.push(`eventos removidos: ${details["removed"]}`);
-    }
-    if (details["fallback_used"] === true) {
-      parts.push("sem resposta nos documentos");
-    }
-    return parts.join(" · ");
+    return auditSummary(event, ACTION_LABELS);
   }
 
   protected clearError(): void {
     this.store.dispatch(nexusActions.clearError());
   }
-}
-
-function groupList(value: unknown): string {
-  const groups = Array.isArray(value)
-    ? value.filter((item): item is string => typeof item === "string")
-    : [];
-  return groups.length > 0 ? groups.join(", ") : "nenhum";
 }
