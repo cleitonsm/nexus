@@ -37,5 +37,27 @@ class SummaryAuditEventUnchangedTest(unittest.TestCase):
         self.assertEqual(details, EXPECTED_DETAILS)
 
 
+
+class SummaryResumeTest(unittest.TestCase):
+    """Revisão do RAG (SPEC-023): na retomada, só os lotes que faltam chamam o LLM."""
+
+    def test_resume_summarizes_only_missing_batches_and_counts_their_usage(self) -> None:
+        from test_summary_worker import FailingLLM
+
+        llm = FailingLLM("mini [1]", "mini [1]", "## Visão geral\nFinal [1].", fail_on=(2,))
+        scenario = WorkerScenario(document_text(3, 3_000), llm=llm)  # dois lotes
+        scenario.run()  # indexa
+        scenario.run()  # um mini-resumo salvo, o outro falha
+        self.assertEqual(len(scenario.summaries.list_sections(scenario.document.id)), 1)
+        scenario.later()
+        scenario.run()  # retomada: o mini que falta e a consolidação
+        self.assertEqual(llm.count, 4)
+        self.assertEqual(len(scenario.summaries.list_sections(scenario.document.id)), 2)
+        event = scenario.access.audit.events[-1]
+        self.assertEqual(event.action, AuditAction.SUMMARY_DOCUMENT_SUMMARIZED.value)
+        self.assertEqual(event.details["batches"], 2)
+        self.assertEqual((event.details["input_tokens"], event.details["output_tokens"]), (20, 10))
+
+
 if __name__ == "__main__":
     unittest.main()
