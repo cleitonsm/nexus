@@ -475,7 +475,11 @@ def _read_pdf_pages(
         ) from exc
     if ocr is None:
         return pages
-    # Pagina digitalizada: so imagem, nenhum caractere na camada de texto.
+    return _with_ocr(raw_content, pages, ocr)
+
+
+def _with_ocr(raw_content: bytes, pages: list[str], ocr: PdfPageOcr) -> list[str]:
+    """Pagina digitalizada: so imagem, nenhum caractere na camada de texto."""
     limit = getattr(ocr, "max_pages", None)
     scanned = sum(1 for text in pages if not text.strip())
     if limit is not None and scanned > limit:
