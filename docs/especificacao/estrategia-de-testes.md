@@ -210,6 +210,14 @@ infraestrutura e poucos roteiros ponta a ponta.
 | CT-173 | Métrica | `chat_with_assistant.py` com WMC ≤ 50, MI ≥ 20 e nenhuma função acima de 10 de ciclomática ou 15 de cognitiva | SPEC-021 |
 | CT-174 | Avaliação | `nexus-docs`, `nexus-docs-ampliado` e `normativo-ficticio` sem regressão acima da tolerância | SPEC-021 |
 | CT-175 | E2E manual | Chat ponta a ponta na pilha real (resposta citada em streaming, fallback, resumidor); Playwright como regressão | SPEC-021 |
+| CT-192 | Unitário | Fronteiras de nomes e identificadores (`AssistantName` 79/80/81, `CollectionName` 62/63/64), `AuditQuery` e registros imutáveis (`frozen` e `slots` em todo dataclass de domínio e aplicação) | SPEC-024 |
+| CT-193 | Unitário | Limites de uso -1/0/máximo/máximo+1, janela de 60 s contra 59 s com `retry_at`, `UsageQuery` e relatório de consumo de 1 a 500 linhas | SPEC-024 |
+| CT-194 | Unitário | `document_summary.py`: palavras do resumo 300 a 1000, seção no máximo de 8 mil tokens, junção do último lote, grupos de consolidação e mensagens de progresso | SPEC-024 |
+| CT-195 | Unitário | Auditoria: página de 199/200/201 eventos, filtros gravados na consulta e retenção mínima de 1 dia | SPEC-024 |
+| CT-196 | Unitário | `CitationDTO`: documento disponível salvo quando excluído | SPEC-024 |
+| CT-197 | Unitário | Job do resumidor: mini-resumo de 150 a 500 palavras, espera da nova tentativa, consumo com e sem falha, trechos com injeção na auditoria, um e dois grupos no limite de 8 mil tokens | SPEC-024 |
+| CT-198 | Mutação | Domínio ≥ 85% com `mutate.py --sempre test_spec024_immutable_records` | SPEC-024 |
+| CT-199 | Mutação | Aplicação ≥ 80% com `mutate.py --sempre test_spec024_immutable_records` | SPEC-024 |
 | CT-139 a CT-152 | SPEC-018 | Resumidor de documentos: roteamento, lotes e tamanho do resumo, cartão fixo, acesso e RN-55, envio, worker (contagem, escopo, resumo hierárquico), finalidade, API, Qdrant com escopo pessoal, migração `0013`, Vitest, E2E e roteiro manual. A tabela completa está na [SPEC-018](specs/SPEC-018-resumidor-de-documentos.md#estratégia-de-testes) | RF-112 a RF-120 |
 
 ---

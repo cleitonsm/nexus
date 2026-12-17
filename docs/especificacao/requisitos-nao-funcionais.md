@@ -140,3 +140,9 @@ Os RNF-37 a RNF-41 estão na SPEC-018.
 |--------|-----------|
 | RNF-43 | `src/application` não importa `langgraph`; o chat e a inferência montam seus fluxos pela porta `WorkflowEngine`, e trocar o orquestrador muda só `infrastructure` e `composition.py` (fecha a ressalva do RNF-11). |
 | RNF-44 | `chat_with_assistant.py` tem WMC ≤ 50 e MI ≥ 20, e nenhuma função do arquivo passa de complexidade ciclomática 10 ou cognitiva 15. |
+
+## Testes de fronteira e mutação (SPEC-024)
+
+| ID     | Descrição |
+|--------|-----------|
+| RNF-47 | Mutation score ≥ 85% em `src/domain` e ≥ 80% em `src/application`, medido com `scripts/metrics/mutate.py --sempre test_spec024_immutable_records`, sem contar os equivalentes listados; todo limite ou constante de regra tem teste no valor exato, um abaixo e um acima. |

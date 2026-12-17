@@ -23,9 +23,14 @@ Resultados em `docs/qa/relatorios/manutenibilidade/<data>-<commit>/`. O passo a 
 ```bash
 cd backend
 COVMAP_EXTRA_PATH=../scripts/metrics/stub_langgraph python3 ../scripts/metrics/covmap.py /tmp/covmap.json
-COVMAP_EXTRA_PATH=../scripts/metrics/stub_langgraph python3 ../scripts/metrics/mutate.py /tmp/covmap.json mutacao-dominio.json
-COVMAP_EXTRA_PATH=../scripts/metrics/stub_langgraph python3 ../scripts/metrics/mutate.py /tmp/covmap.json mutacao-aplicacao.json --alvo src/application
+COVMAP_EXTRA_PATH=../scripts/metrics/stub_langgraph python3 ../scripts/metrics/mutate.py /tmp/covmap.json mutacao-dominio.json --sempre test_spec024_immutable_records
+COVMAP_EXTRA_PATH=../scripts/metrics/stub_langgraph python3 ../scripts/metrics/mutate.py /tmp/covmap.json mutacao-aplicacao.json --alvo src/application --sempre test_spec024_immutable_records
 ```
+
+`--sempre` acrescenta módulos de teste de regra aos testes de uma linha que só roda na
+importação (decoradores, constantes de classe). O teste de registros imutáveis (SPEC-024)
+verifica `frozen` e `slots` de todo dataclass sem executar nenhuma linha do arquivo, então a
+cobertura nunca o selecionaria para os mutantes do decorador.
 
 Sem `COVMAP_EXTRA_PATH`, com o `langgraph` de verdade instalado (imagem do backend), os mesmos
 comandos dispensam o substituto. Um módulo de teste que falhe fica fora do mapa de cobertura,
