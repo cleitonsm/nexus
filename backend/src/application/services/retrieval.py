@@ -268,14 +268,25 @@ def _choose_runs(
     entram se a pergunta citar o ADCT, e os demais so se nao citar.
     """
     runs = _by_transitional_part(runs, query)
+    hinted = _first_found_by_search(runs, candidates)
+    if hinted is not None:
+        return [hinted]
+    return _runs_by_document_name(runs, query)
+
+
+def _first_found_by_search(
+    runs: list[list[SearchResult]], candidates: list[SearchResult]
+) -> list[SearchResult] | None:
     positions = {item.chunk_id: index for index, item in enumerate(candidates)}
     hinted = [
         (min(positions[item.chunk_id] for item in run if item.chunk_id in positions), run)
         for run in runs
         if any(item.chunk_id in positions for item in run)
     ]
-    if hinted:
-        return [min(hinted, key=lambda pair: pair[0])[1]]
+    return min(hinted, key=lambda pair: pair[0])[1] if hinted else None
+
+
+def _runs_by_document_name(runs: list[list[SearchResult]], query: str) -> list[list[SearchResult]]:
     first_by_document: dict[str, list[SearchResult]] = {}
     for run in runs:
         first_by_document.setdefault(run[0].document_id.value, run)
