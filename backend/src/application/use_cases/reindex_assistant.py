@@ -454,22 +454,20 @@ class GetIndexStatusUseCase:
                 )
                 for document in documents
             ),
-            documents_without_original=tuple(
-                sorted(
-                    document.source_name
-                    for document in documents
-                    if not document.has_original
-                )
-            ),
+            documents_without_original=_without_original(documents),
             last_reindex=ReindexJobDTO.from_entity(last_job) if last_job else None,
             sparse_parameters_changed=sparse.changed,
-            sparse_parameters_recorded=(
-                sparse.recorded.as_dict() if sparse.recorded else None
-            ),
-            sparse_parameters_current=(
-                sparse.current.as_dict() if sparse.current else None
-            ),
+            sparse_parameters_recorded=_as_dict(sparse.recorded),
+            sparse_parameters_current=_as_dict(sparse.current),
         )
+
+
+def _without_original(documents: list[Document]) -> tuple[str, ...]:
+    return tuple(sorted(document.source_name for document in documents if not document.has_original))
+
+
+def _as_dict(parameters: SparseEncodingParameters | None) -> dict[str, float] | None:
+    return parameters.as_dict() if parameters else None
 
 
 def _warn_sparse_parameters_changed(
