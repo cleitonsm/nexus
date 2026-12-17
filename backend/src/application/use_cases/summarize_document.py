@@ -88,7 +88,6 @@ def _utc_now() -> datetime:
     return datetime.now(UTC)
 
 
-
 class _UsageTotal:
     """Soma do consumo das chamadas em paralelo; só a thread principal soma."""
 
@@ -121,6 +120,7 @@ def _titles_only(context: list[ContextChunk]) -> list[ContextChunk]:
         )
         for item in context
     ]
+
 
 def _mini_words(batch: SummaryBatch) -> int:
     return max(_MINI_WORDS_MIN, min(_MINI_WORDS_MAX, batch.tokens // _MINI_TOKENS_PER_WORD))

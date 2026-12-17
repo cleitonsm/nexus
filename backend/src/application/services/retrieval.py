@@ -204,7 +204,7 @@ class ContextRetriever:
         reference: LegalReference,
         user_groups: frozenset[str] | None,
     ) -> list[SearchResult]:
-        """Leitura de artigo com os filtros de acesso e de trecho ativo (RN-34)."""
+        """Leitura de artigo; os filtros de acesso e de trecho ativo (RN-34) ficam no gateway (`_filter` de `qdrant_store.py`)."""
         fetched = self._vector_store_gateway.fetch_article(
             CollectionName.from_assistant_id(assistant_id),
             reference.article,

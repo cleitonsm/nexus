@@ -16,7 +16,7 @@ from src.domain import (
 )
 
 from .models import DocumentSummaryModel, DocumentSummarySectionModel
-from .repositories import _citations_from_json, _citations_to_json
+from .repositories.conversations import _citations_from_json, _citations_to_json
 from .transactions import commit_or_rollback
 
 

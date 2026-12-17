@@ -596,6 +596,14 @@ def capabilities_markdown(
     return "\n".join(lines)
 
 
+_STAGE_MARKDOWN = {
+    SummaryStage.UPLOADED: "Recebi {name}. O processamento começa em instantes.",
+    SummaryStage.EXTRACTING: "Estou lendo {name}. Assim que terminar, você já pode fazer perguntas.",
+    SummaryStage.INDEXING: "Estou preparando {name} para as perguntas. Falta pouco.",
+    SummaryStage.READY: "O resumo de {name} está pronto. Peça \"resuma\" para vê-lo de novo.",
+}
+
+
 def progress_markdown(progress: SummaryProgress, source_name: str) -> str:
     """D34 e D36: resposta, sem LLM, enquanto o resumo nao esta disponivel."""
     name = f"**{source_name}**"
@@ -605,14 +613,6 @@ def progress_markdown(progress: SummaryProgress, source_name: str) -> str:
     if stage is SummaryStage.FAILED:
         return _failed_markdown(progress, name)
     return _STAGE_MARKDOWN.get(stage, "O documento {name} expirou e foi apagado.").format(name=name)
-
-
-_STAGE_MARKDOWN = {
-    SummaryStage.UPLOADED: "Recebi {name}. O processamento começa em instantes.",
-    SummaryStage.EXTRACTING: "Estou lendo {name}. Assim que terminar, você já pode fazer perguntas.",
-    SummaryStage.INDEXING: "Estou preparando {name} para as perguntas. Falta pouco.",
-    SummaryStage.READY: "O resumo de {name} está pronto. Peça \"resuma\" para vê-lo de novo.",
-}
 
 
 def _summarizing_markdown(progress: SummaryProgress, name: str) -> str:

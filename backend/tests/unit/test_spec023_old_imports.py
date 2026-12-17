@@ -40,7 +40,7 @@ REPOSITORY_CLASSES = (
     "PostgresAssistantPermissionRepository", "PostgresAuditLogRepository",
     "PostgresAuditRetentionRepository",
 )
-# usados por summary_repository.py
+# usados por summary_repository.py, que os importa de repositories.conversations
 REPOSITORY_HELPERS = ("_citations_from_json", "_citations_to_json")
 REPOSITORY_MODULES = {"assistants", "conversations", "documents", "ingestion", "audit"}
 
@@ -87,9 +87,10 @@ class OldRepositoryImportsTest(unittest.TestCase):
         tree = ast.parse((REPOSITORIES / "__init__.py").read_text(encoding="utf-8"))
         exported = {alias.asname or alias.name for node in tree.body if isinstance(node, ast.ImportFrom)
                     for alias in node.names}
-        for name in (*REPOSITORY_CLASSES, *REPOSITORY_HELPERS):
+        for name in REPOSITORY_CLASSES:
             with self.subTest(name=name):
                 self.assertIn(name, exported)
+        self.assertFalse(exported & set(REPOSITORY_HELPERS), "nomes privados ficam fora do pacote")
 
     @unittest.skipUnless(importlib.util.find_spec("sqlalchemy"), "SQLAlchemy só no CI e no container")
     def test_real_imports(self) -> None:

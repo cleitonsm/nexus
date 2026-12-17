@@ -8,8 +8,6 @@ from .assistants import (
 )
 from .conversations import (
     PostgresConversationRepository,
-    _citations_from_json,
-    _citations_to_json,
 )
 from .documents import (
     PostgresDocumentRepository,
@@ -27,8 +25,6 @@ __all__ = [
     "PostgresAssistantRepository",
     "PostgresAssistantPermissionRepository",
     "PostgresConversationRepository",
-    "_citations_from_json",
-    "_citations_to_json",
     "PostgresDocumentRepository",
     "PostgresIngestionJobQueue",
     "PostgresReindexJobRepository",
