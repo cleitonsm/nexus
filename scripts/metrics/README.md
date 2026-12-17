@@ -8,7 +8,7 @@ Resultados em `docs/qa/relatorios/manutenibilidade/<data>-<commit>/`. O passo a 
 |---|---|---|
 | `collect.sh` | chama os quatro abaixo; etapa que falha é avisada e as outras seguem (saída 1) | qualquer shell com Python 3.10+ e Node 22 |
 | `py_static.py` | CC (McCabe, regras do radon), cognitiva (SonarSource), MI (fórmula do radon), CK (WMC, DIT, NOC, CBO, LCOM4), Martin (Ca, Ce, I, A, D) e violações de camada | idem |
-| `py_dup.py` | duplicação do backend (≥ 50 tokens e ≥ 5 linhas, padrão do jscpd) | idem |
+| `py_dup.py` | duplicação do backend (≥ 50 tokens e ≥ 5 linhas, padrão do jscpd), sem as migrações Alembic (SPEC-023, D4) | idem |
 | `ts_static.cjs` | CC e cognitiva por função, Martin (I) por pasta, regras do frontend e duplicação | idem |
 | `process.py` | PRs, camadas tocadas por SPEC, churn, hotspots e acoplamento temporal (git) | idem; ~2 min na pasta do Windows |
 | `compare.py` | compara uma medição com a linha de base pelas regras da SPEC-020 (D1): saída 1 no bloqueio; `--markdown` gera o comentário do PR; `--estrito` para o uso local | Python 3.10+ |
