@@ -14,35 +14,27 @@ import {
   UsageLimits,
   UsageReport
 } from "../shared/models/nexus.models";
+import { assistantsActions } from "./assistants/assistants.actions";
 import { nexusActions } from "./nexus.actions";
 
 export const nexusFeatureKey = "nexus";
 
 export interface NexusState {
-  assistants: Assistant[];
   activeAssistantId: string | null;
   conversationHistoryByAssistant: Record<string, Conversation[]>;
   selectedConversationByAssistant: Record<string, string | null>;
   currentConversationId: string | null;
   messagesByConversation: Record<string, ChatMessage[]>;
-  /** Grupos do Keycloak (PC-D6); ``null`` quando a lista nao esta disponivel. */
-  availableGroups: string[] | null;
-  createAssistantModalOpen: boolean;
   inferAssistantError: string | null;
   /** Resposta em streaming em andamento (RF-58). */
   chatStream: ChatStreamState | null;
   /** Avaliacao enviada nesta sessao, por mensagem (RF-61). */
   feedbackByMessage: Record<string, MessageFeedbackState>;
   loading: {
-    assistants: boolean;
-    createAssistant: boolean;
-    updateAssistant: boolean;
-    deleteAssistant: boolean;
     createConversation: boolean;
     deleteConversation: boolean;
     sendChat: boolean;
     inferAssistant: boolean;
-    assistantGroups: boolean;
   };
 }
 
@@ -53,90 +45,33 @@ export interface MessageFeedbackState {
 }
 
 export const initialNexusState: NexusState = {
-  assistants: [],
   activeAssistantId: null,
   conversationHistoryByAssistant: {},
   selectedConversationByAssistant: {},
   currentConversationId: null,
   messagesByConversation: {},
-  availableGroups: null,
-  createAssistantModalOpen: false,
   inferAssistantError: null,
   chatStream: null,
   feedbackByMessage: {},
   loading: {
-    assistants: false,
-    createAssistant: false,
-    updateAssistant: false,
-    deleteAssistant: false,
     createConversation: false,
     deleteConversation: false,
     sendChat: false,
-    inferAssistant: false,
-    assistantGroups: false
+    inferAssistant: false
   }
 };
 
 export const nexusReducer = createReducer(
   initialNexusState,
-  on(nexusActions.openCreateAssistantModal, (state) => ({
+  // Criar um assistente o torna ativo, com o chat em branco.
+  on(assistantsActions.createAssistantSuccess, (state, { assistant }) => ({
     ...state,
-    createAssistantModalOpen: true
-  })),
-  on(nexusActions.closeCreateAssistantModal, (state) => ({
-    ...state,
-    createAssistantModalOpen: false
-  })),
-
-  on(nexusActions.loadAssistants, (state) => ({
-    ...state,
-    loading: { ...state.loading, assistants: true }
-  })),
-  on(nexusActions.loadAssistantsSuccess, (state, { assistants }) => ({
-    ...state,
-    assistants,
-    loading: { ...state.loading, assistants: false }
-  })),
-  on(nexusActions.loadAssistantsFailure, (state, { error }) => ({
-    ...state,
-    loading: { ...state.loading, assistants: false }
-  })),
-
-  on(nexusActions.createAssistant, (state) => ({
-    ...state,
-    loading: { ...state.loading, createAssistant: true }
-  })),
-  on(nexusActions.createAssistantSuccess, (state, { assistant }) => ({
-    ...state,
-    assistants: [assistant, ...state.assistants],
     activeAssistantId: assistant.id,
-    currentConversationId: null,
-    loading: { ...state.loading, createAssistant: false }
+    currentConversationId: null
   })),
-  on(nexusActions.createAssistantFailure, (state, { error }) => ({
-    ...state,
-    loading: { ...state.loading, createAssistant: false }
-  })),
-  on(nexusActions.updateAssistant, (state) => ({
-    ...state,
-    loading: { ...state.loading, updateAssistant: true }
-  })),
-  // SPEC-017 (RF-110): trocar o item atualiza barra lateral, cartoes e modal.
-  on(nexusActions.updateAssistantSuccess, (state, { assistant }) => ({
-    ...state,
-    assistants: state.assistants.map((item) => (item.id === assistant.id ? assistant : item)),
-    loading: { ...state.loading, updateAssistant: false }
-  })),
-  on(nexusActions.updateAssistantFailure, (state, { error }) => ({
-    ...state,
-    loading: { ...state.loading, updateAssistant: false }
-  })),
-  on(nexusActions.deleteAssistant, (state) => ({
-    ...state,
-    loading: { ...state.loading, deleteAssistant: true }
-  })),
-  on(nexusActions.deleteAssistantSuccess, (state, { assistantId }) => {
-    const remainingAssistants = state.assistants.filter((assistant) => assistant.id !== assistantId);
+  // Excluir um assistente leva as conversas dele; se era o ativo, o primeiro dos
+  // que sobram assume (SPEC-022: a lista vem no evento).
+  on(assistantsActions.deleteAssistantSuccess, (state, { assistantId, fallbackAssistantId }) => {
     const {
       [assistantId]: _removedConversations,
       ...conversationHistoryByAssistant
@@ -155,7 +90,7 @@ export const nexusReducer = createReducer(
     );
     const nextActiveAssistantId =
       state.activeAssistantId === assistantId
-        ? remainingAssistants[0]?.id ?? null
+        ? fallbackAssistantId
         : state.activeAssistantId;
     const nextConversationId = nextActiveAssistantId
       ? selectedConversationByAssistant[nextActiveAssistantId] ??
@@ -165,22 +100,13 @@ export const nexusReducer = createReducer(
 
     return {
       ...state,
-      assistants: remainingAssistants,
       activeAssistantId: nextActiveAssistantId,
       conversationHistoryByAssistant,
       selectedConversationByAssistant,
       currentConversationId: nextConversationId,
-      messagesByConversation,
-      loading: { ...state.loading, deleteAssistant: false }
+      messagesByConversation
     };
   }),
-  on(nexusActions.deleteAssistantFailure, (state, { error }) => ({
-    ...state,
-    loading: { ...state.loading, deleteAssistant: false }
-  })),
-
-  // SPEC-010 (D5): selecionar um assistente abre o chat em branco; as recentes
-  // ficam na barra lateral e a primeira pergunta cria a conversa.
   on(nexusActions.selectAssistant, (state, { assistantId }) => ({
     ...state,
     activeAssistantId: assistantId,
@@ -400,30 +326,5 @@ export const nexusReducer = createReducer(
         [messageId]: { ...current, sending: false, error }
       }
     };
-  }),
-
-  on(nexusActions.setAssistantGroups, (state) => ({
-    ...state,
-    loading: { ...state.loading, assistantGroups: true }
-  })),
-  on(nexusActions.setAssistantGroupsSuccess, (state, { assistantId, groups }) => ({
-    ...state,
-    assistants: state.assistants.map((assistant) =>
-      assistant.id === assistantId ? { ...assistant, groups } : assistant
-    ),
-    loading: { ...state.loading, assistantGroups: false }
-  })),
-  on(nexusActions.setAssistantGroupsFailure, (state, { error }) => ({
-    ...state,
-    loading: { ...state.loading, assistantGroups: false }
-  })),
-
-  on(nexusActions.loadAvailableGroupsSuccess, (state, { groups }) => ({
-    ...state,
-    availableGroups: groups
-  })),
-  on(nexusActions.loadAvailableGroupsFailure, (state) => ({
-    ...state,
-    availableGroups: null
-  }))
+  })
 );

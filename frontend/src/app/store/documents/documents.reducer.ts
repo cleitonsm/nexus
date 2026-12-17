@@ -6,6 +6,7 @@ import {
 } from "../../shared/models/nexus.models";
 import { nexusActions } from "../nexus.actions";
 import { documentsActions } from "./documents.actions";
+import { assistantsActions } from "../assistants/assistants.actions";
 
 export const documentsFeatureKey = "documents";
 
@@ -178,7 +179,7 @@ export const documentsReducer = createReducer(
   })),
 
   // Os documentos do assistente excluido saem da lista (como antes da SPEC-022).
-  on(nexusActions.deleteAssistantSuccess, (state, { assistantId }) => ({
+  on(assistantsActions.deleteAssistantSuccess, (state, { assistantId }) => ({
     ...state,
     documents: state.documents.filter((document) => document.assistant_id !== assistantId)
   }))

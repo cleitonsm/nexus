@@ -2,11 +2,17 @@ import { createFeatureSelector, createSelector } from "@ngrx/store";
 
 import { Citation } from "../shared/models/nexus.models";
 import { selectAdminLoading } from "./admin/admin.selectors";
+import { selectAssistantsLoading } from "./assistants/assistants.selectors";
 import { selectDocumentsLoading } from "./documents/documents.selectors";
 import { NexusState, nexusFeatureKey } from "./nexus.reducer";
 
 /** SPEC-022: o erro e o aviso gerais moram na fatia ``ui``; os nomes continuam aqui. */
 export { selectError, selectNotice } from "./ui/ui.selectors";
+export {
+  selectAssistants,
+  selectCreateAssistantModalOpen,
+  selectAvailableGroups
+} from "./assistants/assistants.selectors";
 export {
   selectDocuments,
   selectActiveDocumentAccess,
@@ -23,11 +29,6 @@ export {
 export { selectHomeAssistantsDialog, selectHomeCards } from "./home/home.selectors";
 
 export const selectNexusState = createFeatureSelector<NexusState>(nexusFeatureKey);
-
-export const selectAssistants = createSelector(
-  selectNexusState,
-  (state) => state.assistants
-);
 
 export const selectActiveAssistantId = createSelector(
   selectNexusState,
@@ -72,11 +73,6 @@ export const selectActiveAssistantConversations = createSelector(selectNexusStat
   return state.conversationHistoryByAssistant[state.activeAssistantId] ?? [];
 });
 
-export const selectCreateAssistantModalOpen = createSelector(
-  selectNexusState,
-  (state) => state.createAssistantModalOpen
-);
-
 export const selectInferAssistantError = createSelector(
   selectNexusState,
   (state) => state.inferAssistantError
@@ -88,15 +84,11 @@ export const selectLoadingState = createSelector(
   selectNexusState,
   selectAdminLoading,
   selectDocumentsLoading,
-  (state, admin, documents) => ({ ...state.loading, ...admin, ...documents })
+  selectAssistantsLoading,
+  (state, admin, documents, assistants) => ({ ...state.loading, ...admin, ...documents, ...assistants })
 );
 
 /** Documentos do assistente ativo com a restricao por grupo (RF-43). */
-export const selectAvailableGroups = createSelector(
-  selectNexusState,
-  (state) => state.availableGroups
-);
-
 /** Resposta em streaming da conversa atual (ou de uma conversa nova). */
 export const selectCurrentChatStream = createSelector(selectNexusState, (state) => {
   const stream = state.chatStream;

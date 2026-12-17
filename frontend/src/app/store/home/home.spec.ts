@@ -11,7 +11,7 @@ import { describe, expect, it, vi } from "vitest";
 import { HomeApiService } from "../../core/services/home-api.service";
 import { Assistant } from "../../shared/models/nexus.models";
 import { nexusActions } from "../nexus.actions";
-import { initialNexusState } from "../nexus.reducer";
+import { initialAssistantsState } from "../assistants/assistants.reducer";
 import { initialUiState, uiReducer } from "../ui/ui.reducer";
 import { homeActions } from "./home.actions";
 import {
@@ -21,6 +21,7 @@ import {
 } from "./home.effects";
 import { homeReducer, initialHomeState } from "./home.reducer";
 import { selectHomeAssistantsDialog, selectHomeCards } from "./home.selectors";
+import { assistantsActions } from "../assistants/assistants.actions";
 
 function collect<T>(source: Observable<T>): T[] {
   const received: T[] = [];
@@ -86,7 +87,7 @@ describe("home assistants (CT-128, SPEC-016)", () => {
 
   it("reads the cards from the nexus and home slices", () => {
     const cards = selectHomeCards({
-      nexus: { ...initialNexusState, assistants: ["a", "b"].map(assistant) },
+      assistants: { ...initialAssistantsState, assistants: ["a", "b"].map(assistant) },
       home: { ...initialHomeState, homeAssistants: home }
     });
     expect(cards.defaultId).toBe("b");
@@ -114,7 +115,11 @@ describe("home assistants effects (CT-128, SPEC-016)", () => {
   }));
 
   function storeWith(nexus: Record<string, unknown>): Store {
-    const state = { nexus: { assistants, ...nexus }, home: { ...initialHomeState, homeAssistants: home } };
+    const state = {
+      nexus: { ...nexus },
+      assistants: { ...initialAssistantsState, assistants },
+      home: { ...initialHomeState, homeAssistants: home }
+    };
     return {
       select: (selector: (value: unknown) => unknown) => of(selector(state))
     } as unknown as Store;
@@ -123,8 +128,8 @@ describe("home assistants effects (CT-128, SPEC-016)", () => {
   it("reloads the quick access whenever the assistant list changes", () => {
     const actions = new Subject<unknown>();
     const received = collect(loadHomeAssistantsTriggerEffect(actionsOf(actions)));
-    actions.next(nexusActions.loadAssistantsSuccess({ assistants }));
-    actions.next(nexusActions.deleteAssistantSuccess({ assistantId: "a1" }));
+    actions.next(assistantsActions.loadAssistantsSuccess({ assistants }));
+    actions.next(assistantsActions.deleteAssistantSuccess({ assistantId: "a1", fallbackAssistantId: "a2" }));
     actions.next(nexusActions.selectAssistant({ assistantId: "a1" }));
     expect(received.map((action) => action.type)).toEqual([
       homeActions.loadHomeAssistants.type,

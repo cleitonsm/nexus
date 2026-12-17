@@ -35,12 +35,6 @@ import {
 import { ServerSentEventsReader } from "../../shared/models/server-sent-events";
 import { SessionUser } from "../auth/auth.models";
 
-interface CreateAssistantPayload {
-  name: string;
-  description: string | null;
-  initial_prompt: string | null;
-}
-
 interface CreateConversationPayload {
   assistant_id: string;
 }
@@ -64,23 +58,8 @@ export class NexusApiService {
     return this.http.get<SessionUser>(`${this.baseUrl}/me`);
   }
 
-  setAssistantGroups(assistantId: string, groups: string[]): Observable<{ groups: string[] }> {
-    return this.http.put<{ groups: string[] }>(
-      `${this.baseUrl}/assistants/${assistantId}/groups`,
-      { groups }
-    );
-  }
-
   /** PC-D6: grupos do Keycloak (administrador e curador); 503 sem a lista. */
-  listGroups(): Observable<string[]> {
-    return this.http.get<string[]>(`${this.baseUrl}/groups`);
-  }
-
   /** PC-D5: conversas anteriores a autenticacao (so administrador). */
-  listAssistants(): Observable<Assistant[]> {
-    return this.http.get<Assistant[]>(`${this.baseUrl}/assistants`);
-  }
-
   inferAssistant(question: string): Observable<{ assistant_id: string | null }> {
     const payload: InferAssistantPayload = { question };
     return this.http.post<{ assistant_id: string | null }>(
@@ -89,25 +68,7 @@ export class NexusApiService {
     );
   }
 
-  createAssistant(payload: CreateAssistantPayload): Observable<Assistant> {
-    return this.http.post<Assistant>(`${this.baseUrl}/assistants`, payload);
-  }
-
   /** SPEC-017: substitui nome, descricao e prompt. */
-  updateAssistant(assistantId: string, body: AssistantProfileInput): Observable<Assistant> {
-    return this.http.put<Assistant>(
-      `${this.baseUrl}/assistants/${encodeURIComponent(assistantId)}`,
-      body
-    );
-  }
-
-  deleteAssistant(assistantId: string): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/assistants/${assistantId}`);
-  }
-
-  /** RF-48: a API responde 202 com o documento pendente; o worker o indexa. */
-  /** RF-51: nova versao; a atual continua respondendo ate a nova ser indexada. */
-  /** RF-54: reprocessa a partir do original guardado, sem novo envio. */
   /** SPEC-018 (RF-119): finalidade e limites do resumidor. */
   getSummarizer(): Observable<SummarizerInfo> {
     return this.http.get<SummarizerInfo>(`${this.baseUrl}/summarizer`);

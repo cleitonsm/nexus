@@ -9,6 +9,7 @@ import { nexusActions } from "../nexus.actions";
 import { selectActiveAssistantId, selectCurrentConversationId } from "../nexus.selectors";
 import { homeActions } from "./home.actions";
 import { selectHomeCards } from "./home.selectors";
+import { assistantsActions } from "../assistants/assistants.actions";
 
 /**
  * SPEC-016: o acesso rapido depende da lista de assistentes visiveis, entao e
@@ -18,9 +19,9 @@ export const loadHomeAssistantsTriggerEffect = createEffect(
   (actions$ = inject(Actions)) =>
     actions$.pipe(
       ofType(
-        nexusActions.loadAssistantsSuccess,
-        nexusActions.createAssistantSuccess,
-        nexusActions.deleteAssistantSuccess
+        assistantsActions.loadAssistantsSuccess,
+        assistantsActions.createAssistantSuccess,
+        assistantsActions.deleteAssistantSuccess
       ),
       map(() => homeActions.loadHomeAssistants())
     ),

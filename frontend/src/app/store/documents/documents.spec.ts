@@ -12,6 +12,7 @@ import { initialUiState, uiReducer } from "../ui/ui.reducer";
 import { documentsActions } from "./documents.actions";
 import { DocumentsState, documentsReducer, initialDocumentsState } from "./documents.reducer";
 import { selectActiveDocumentAccess, selectActiveIndexStatus } from "./documents.selectors";
+import { assistantsActions } from "../assistants/assistants.actions";
 
 function withActive(activeAssistantId: string | null, documents: DocumentsState) {
   return { nexus: { ...initialNexusState, activeAssistantId }, documents };
@@ -273,7 +274,7 @@ describe("assistente excluído (SPEC-022)", () => {
           { id: "d2", assistant_id: "a2" } as DocumentAccess
         ]
       },
-      nexusActions.deleteAssistantSuccess({ assistantId: "a1" })
+      assistantsActions.deleteAssistantSuccess({ assistantId: "a1", fallbackAssistantId: "a2" })
     );
     expect(state.documents.map((item) => item.id)).toEqual(["d2"]);
   });

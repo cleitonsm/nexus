@@ -52,6 +52,7 @@ import {
   selectInferAssistantError,
   selectLoadingState
 } from "../store/nexus.selectors";
+import { assistantsActions } from "../store/assistants/assistants.actions";
 
 /** Comentario opcional da avaliacao (RF-61); o mesmo limite da API. */
 export const FEEDBACK_COMMENT_MAX = 1000;
@@ -430,7 +431,7 @@ export class ChatPageComponent implements AfterViewChecked, OnDestroy {
     if (!this.menu().manageAssistants) {
       return;
     }
-    this.store.dispatch(nexusActions.openCreateAssistantModal());
+    this.store.dispatch(assistantsActions.openCreateAssistantModal());
   }
 
   protected openHomeAssistantsDialog(): void {
