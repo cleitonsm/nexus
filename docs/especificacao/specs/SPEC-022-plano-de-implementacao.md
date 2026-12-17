@@ -10,7 +10,7 @@
 | Pacote | PR | Situação | Verificado por |
 |---|---|---|---|
 | P0 Decisões | — | Entregue: D1 por assunto e uma fatia por PR, D2 serviço dividido, D3 `shared/models` (2026-12-17) | `verificar_spec.py --fase aprovada` OK |
-| P1 Fronteiras, funções e mensagens | 1 | Pendente | CT-179, CT-180, CT-176 |
+| P1 Fronteiras, funções e mensagens | 1 | Entregue na branch: 0 violações, 0 funções acima dos limites, fatia `ui`; CI verde | CT-179, CT-180, CT-176 |
 | P2 Fatia `home` | 2 | Pendente | CT-176 a CT-178 |
 | P3 Fatia `admin` (auditoria, uso, arquivadas, feedback do curador) | 3 | Pendente | CT-176 a CT-178 |
 | P4 Fatia `documents` | 4 | Pendente | CT-176 a CT-178 |
@@ -21,13 +21,13 @@
 
 ## 1. Como cada PR é verificado
 
-Esta sessão não instala pacotes (rede desligada), então o Vitest e o build do Angular rodam no CI a cada push (decisão do autor, 2026-12-17). Antes do push roda aqui uma checagem de tipos parcial com o TypeScript global (sem os tipos do Angular e do NgRx) e o `ts_static.cjs`. Antes de cada merge, o autor roda a suíte Playwright na pilha (CT-183) e confere as telas da fatia (CT-184).
+Esta sessão não instala pacotes (rede desligada), então o Vitest e o build do Angular rodam no CI a cada push (decisão do autor, 2026-12-17). Antes do push roda aqui uma checagem de tipos parcial com o TypeScript global (sem os tipos do Angular e do NgRx) e o `ts_static.cjs`. Antes de cada merge, o autor roda `scripts/validation/spec-022.ps1 -Tag "-prN"`: reconstrói o frontend, roda Vitest, build de produção, métricas e a suíte Playwright na pilha (CT-183); depois confere as telas da fatia (CT-184).
 
 ## 2. Pacotes
 
 | Pacote | Entrega | Arquivos | Pronto quando |
 |---|---|---|---|
-| P1 | D3: `ServerSentEventsReader` e `AssistantProfileInput` em `shared/models`, com reexportação nos arquivos de antes; as três funções acima dos limites divididas; fatia `ui` com `error` e `notice`, que hoje todas as telas compartilham; `store/index.ts` com os nomes públicos | `shared/models/*`, `shared/chat/chat-stream.ts`, `shared/assistants/assistant-profile.ts`, `pages/llm-credentials-page`, `pages/audit-page`, `shared/home/home-assistants.ts`, `store/ui/*` | 0 violações; 0 funções acima dos limites; mesmas mensagens de erro e aviso |
+| P1 | D3: `ServerSentEventsReader` e `AssistantProfileInput` em `shared/models`, com reexportação nos arquivos de antes; as três funções acima dos limites divididas; fatia `ui` com `error` e `notice`, que hoje todas as telas compartilham. Os nomes públicos continuam exportados por `nexus.selectors.ts` até o P6, que cria `store/index.ts` | `shared/models/*`, `shared/chat/chat-stream.ts`, `shared/assistants/assistant-profile.ts`, `pages/llm-credentials-page`, `pages/audit-page`, `shared/home/home-assistants.ts`, `store/ui/*` | 0 violações; 0 funções acima dos limites; mesmas mensagens de erro e aviso |
 | P2 a P6 | Uma fatia por PR em `store/<assunto>/` (`actions`, `reducer`, `effects`, `selectors`, spec) e o serviço HTTP dela em `core/services/<assunto>-api.service.ts` (D2); os eventos e o estado saem de `nexus.*` | `store/<assunto>/*`, `core/services/*`, `main.ts` | testes da fatia com os mesmos cenários dos de antes; nenhum arquivo de fatia acima de 400 linhas |
 
 ### Mensagens compartilhadas (fatia `ui`)
