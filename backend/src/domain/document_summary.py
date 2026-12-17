@@ -189,12 +189,22 @@ def summary_progress(
             failure_detail=document.failure_reason,
         )
     if document.status in (DocumentStatus.PENDING, DocumentStatus.PROCESSING):
-        if summary is not None and summary.stage in _BEFORE_INDEX:
-            return SummaryProgress(stage=summary.stage)
-        if document.status is DocumentStatus.PENDING and document.attempts == 0:
-            return SummaryProgress(stage=SummaryStage.UPLOADED)
-        return SummaryProgress(stage=SummaryStage.EXTRACTING)
-    # Indexado: perguntas liberadas; o resumo segue o registro gravado.
+        return _progress_before_index(document, summary)
+    return _progress_after_index(summary)
+
+
+def _progress_before_index(document: "Document", summary: "DocumentSummary | None") -> SummaryProgress:
+    from .entities import DocumentStatus
+
+    if summary is not None and summary.stage in _BEFORE_INDEX:
+        return SummaryProgress(stage=summary.stage)
+    if document.status is DocumentStatus.PENDING and document.attempts == 0:
+        return SummaryProgress(stage=SummaryStage.UPLOADED)
+    return SummaryProgress(stage=SummaryStage.EXTRACTING)
+
+
+def _progress_after_index(summary: "DocumentSummary | None") -> SummaryProgress:
+    """Indexado: perguntas liberadas; o resumo segue o registro gravado."""
     if summary is None or summary.stage in _BEFORE_INDEX:
         return SummaryProgress(stage=SummaryStage.SUMMARIZING, questions_available=True)
     if summary.stage is SummaryStage.FAILED:
