@@ -33,6 +33,7 @@ import {
   selectLoadingState
 } from "../store/nexus.selectors";
 import { documentsActions } from "../store/documents/documents.actions";
+import { assistantsActions } from "../store/assistants/assistants.actions";
 
 /**
  * Permissoes do assistente (administrador), documentos com seu estado e
@@ -103,7 +104,7 @@ export class AssistantsPageComponent {
   protected readonly canReprocess = canReprocess;
 
   constructor() {
-    this.store.dispatch(nexusActions.loadAvailableGroups());
+    this.store.dispatch(assistantsActions.loadAvailableGroups());
     effect(() => {
       const assistantId = this.activeAssistantId();
       // SPEC-018 (RN-55): o resumidor nao tem base (a API responderia 409).
@@ -192,7 +193,7 @@ export class AssistantsPageComponent {
       return;
     }
     const groups = parseGroups(this.draft(assistant.id, this.assistantGroups()));
-    this.store.dispatch(nexusActions.setAssistantGroups({ assistantId: assistant.id, groups }));
+    this.store.dispatch(assistantsActions.setAssistantGroups({ assistantId: assistant.id, groups }));
     this.clearDraft(assistant.id);
   }
 

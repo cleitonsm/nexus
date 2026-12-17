@@ -1,14 +1,14 @@
 import { createFeatureSelector, createSelector } from "@ngrx/store";
 
 import { resolveHomeCards } from "../../shared/home/home-assistants";
-import type { NexusState } from "../nexus.reducer";
+import type { AssistantsState } from "../assistants/assistants.reducer";
 import { HomeState, homeFeatureKey } from "./home.reducer";
 
 export const selectHomeState = createFeatureSelector<HomeState>(homeFeatureKey);
 
 // Lido direto da fatia, sem importar nexus.selectors (que reexporta este arquivo).
 const selectVisibleAssistants = createSelector(
-  createFeatureSelector<NexusState>("nexus"),
+  createFeatureSelector<AssistantsState>("assistants"),
   (state) => state.assistants
 );
 

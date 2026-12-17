@@ -30,6 +30,7 @@ import {
 } from "../store/llm-config.selectors";
 import { nexusActions } from "../store/nexus.actions";
 import { selectAssistants } from "../store/nexus.selectors";
+import { assistantsActions } from "../store/assistants/assistants.actions";
 
 const EMPTY_ROW: ModelRow = { name: "", inputPrice: "", outputPrice: "" };
 
@@ -101,7 +102,7 @@ export class LlmCredentialsPageComponent {
   constructor() {
     this.store.dispatch(llmConfigActions.clearFeedback());
     this.store.dispatch(llmConfigActions.loadCredentials());
-    this.store.dispatch(nexusActions.loadAssistants());
+    this.store.dispatch(assistantsActions.loadAssistants());
     // Credencial gravada (contador sobe): fecha o formulario e as confirmacoes.
     let lastSaved = this.savedCount();
     effect(() => {

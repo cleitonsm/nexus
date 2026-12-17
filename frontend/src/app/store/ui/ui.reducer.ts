@@ -3,6 +3,7 @@ import { createReducer, on } from "@ngrx/store";
 import { nexusActions } from "../nexus.actions";
 import { adminActions } from "../admin/admin.actions";
 import { documentsActions } from "../documents/documents.actions";
+import { assistantsActions } from "../assistants/assistants.actions";
 
 /**
  * Mensagens gerais das telas (SPEC-022): o erro e o aviso que todas as telas
@@ -28,10 +29,10 @@ export const uiReducer = createReducer(
   initialUiState,
   on(nexusActions.clearError, () => initialUiState),
   on(
-    nexusActions.loadAssistants,
-    nexusActions.createAssistant,
-    nexusActions.updateAssistant,
-    nexusActions.deleteAssistant,
+    assistantsActions.loadAssistants,
+    assistantsActions.createAssistant,
+    assistantsActions.updateAssistant,
+    assistantsActions.deleteAssistant,
     nexusActions.createConversation,
     nexusActions.loadAssistantConversations,
     nexusActions.deleteConversation,
@@ -41,7 +42,7 @@ export const uiReducer = createReducer(
     adminActions.loadCuratorFeedback,
     adminActions.exportFeedback,
     adminActions.loadUsageReport,
-    nexusActions.setAssistantGroups,
+    assistantsActions.setAssistantGroups,
     documentsActions.setDocumentGroups,
     documentsActions.deleteDocument,
     documentsActions.replaceDocument,
@@ -57,10 +58,10 @@ export const uiReducer = createReducer(
   on(documentsActions.loadDocumentAccess, (state, { background }) => (background ? state : clearsError(state))),
   on(adminActions.reviewFeedback, adminActions.saveUsageLimits, () => initialUiState),
   on(
-    nexusActions.loadAssistantsFailure,
-    nexusActions.createAssistantFailure,
-    nexusActions.updateAssistantFailure,
-    nexusActions.deleteAssistantFailure,
+    assistantsActions.loadAssistantsFailure,
+    assistantsActions.createAssistantFailure,
+    assistantsActions.updateAssistantFailure,
+    assistantsActions.deleteAssistantFailure,
     nexusActions.createConversationFailure,
     nexusActions.loadAssistantConversationsFailure,
     nexusActions.deleteConversationFailure,
@@ -73,7 +74,7 @@ export const uiReducer = createReducer(
     adminActions.loadUsageReportFailure,
     adminActions.loadUsageLimitsFailure,
     adminActions.saveUsageLimitsFailure,
-    nexusActions.setAssistantGroupsFailure,
+    assistantsActions.setAssistantGroupsFailure,
     documentsActions.loadDocumentAccessFailure,
     documentsActions.setDocumentGroupsFailure,
     documentsActions.deleteDocumentFailure,

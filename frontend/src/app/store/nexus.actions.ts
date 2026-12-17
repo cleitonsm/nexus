@@ -22,28 +22,8 @@ export const nexusActions = createActionGroup({
   source: "Nexus",
   events: {
     "Clear Error": emptyProps(),
-    "Load Assistants": emptyProps(),
-    "Load Assistants Success": props<{ assistants: Assistant[] }>(),
-    "Load Assistants Failure": props<{ error: string }>(),
 
-    "Create Assistant": props<{
-      name: string;
-      description: string | null;
-      initialPrompt: string | null;
-      documentFiles: File[];
-      documentMetadata: Record<string, string>;
-    }>(),
-    "Create Assistant Success": props<{ assistant: Assistant }>(),
-    "Create Assistant Failure": props<{ error: string }>(),
-    "Open Create Assistant Modal": emptyProps(),
-    "Close Create Assistant Modal": emptyProps(),
     /** SPEC-017: nome, descricao e prompt. */
-    "Update Assistant": props<{ assistantId: string; input: AssistantProfileInput }>(),
-    "Update Assistant Success": props<{ assistant: Assistant }>(),
-    "Update Assistant Failure": props<{ error: string }>(),
-    "Delete Assistant": props<{ assistantId: string }>(),
-    "Delete Assistant Success": props<{ assistantId: string }>(),
-    "Delete Assistant Failure": props<{ error: string }>(),
 
     "Select Assistant": props<{ assistantId: string }>(),
     /**
@@ -113,14 +93,8 @@ export const nexusActions = createActionGroup({
     "Submit Feedback Failure": props<{ messageId: string; error: string }>(),
 
 
-    "Set Assistant Groups": props<{ assistantId: string; groups: string[] }>(),
-    "Set Assistant Groups Success": props<{ assistantId: string; groups: string[] }>(),
-    "Set Assistant Groups Failure": props<{ error: string }>(),
     /** ``background``: consulta periodica (D4), sem o aviso de carregamento. */
     /** ``background``: consulta durante a reindexacao, sem aviso de carregamento. */
-    "Load Available Groups": emptyProps(),
-    "Load Available Groups Success": props<{ groups: string[] }>(),
     /** Sem a lista, a tela usa o campo de texto; nao e mostrado como erro. */
-    "Load Available Groups Failure": emptyProps()
   }
 });

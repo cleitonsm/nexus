@@ -34,92 +34,17 @@ import { chatStreamActions, interruptedChatActions, isTerminal } from "./chat-st
 import { nexusActions } from "./nexus.actions";
 import { selectActiveAssistantId, selectCurrentConversationId } from "./nexus.selectors";
 import { documentsActions } from "./documents/documents.actions";
+import { assistantsActions } from "./assistants/assistants.actions";
 
 function resolveError(error: unknown): string {
   return describeApiError(error);
 }
 
-export const loadAssistantsEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
-    actions$.pipe(
-      ofType(nexusActions.loadAssistants),
-      switchMap(() =>
-        api.listAssistants().pipe(
-          map((assistants) => nexusActions.loadAssistantsSuccess({ assistants })),
-          catchError((error) =>
-            of(nexusActions.loadAssistantsFailure({ error: resolveError(error) }))
-          )
-        )
-      )
-    ),
-  { functional: true }
-);
-
-export const createAssistantEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
-    actions$.pipe(
-      ofType(nexusActions.createAssistant),
-      switchMap(({ name, description, initialPrompt, documentFiles, documentMetadata }) =>
-        api.createAssistant({ name, description, initial_prompt: initialPrompt }).pipe(
-          mergeMap((assistant) =>
-            of(
-              nexusActions.createAssistantSuccess({ assistant }),
-              ...documentFiles.map((file) =>
-                documentsActions.uploadDocument({
-                  assistantId: assistant.id,
-                  file,
-                  metadata: documentMetadata
-                })
-              )
-            )
-          ),
-          catchError((error) =>
-            // SPEC-017: mesmos codigos da edicao (RN-51), em portugues.
-            of(nexusActions.createAssistantFailure({ error: describeProfileError(error) }))
-          )
-        )
-      )
-    ),
-  { functional: true }
-);
-
 /** SPEC-017: um envio por vez; o erro sai em portugues pelo ``code``. */
-export const updateAssistantEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
-    actions$.pipe(
-      ofType(nexusActions.updateAssistant),
-      exhaustMap(({ assistantId, input }) =>
-        api.updateAssistant(assistantId, input).pipe(
-          map((assistant) => nexusActions.updateAssistantSuccess({ assistant })),
-          catchError((error) =>
-            of(nexusActions.updateAssistantFailure({ error: describeProfileError(error) }))
-          )
-        )
-      )
-    ),
-  { functional: true }
-);
-
-export const deleteAssistantEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
-    actions$.pipe(
-      ofType(nexusActions.deleteAssistant),
-      switchMap(({ assistantId }) =>
-        api.deleteAssistant(assistantId).pipe(
-          map(() => nexusActions.deleteAssistantSuccess({ assistantId })),
-          catchError((error) =>
-            of(nexusActions.deleteAssistantFailure({ error: resolveError(error) }))
-          )
-        )
-      )
-    ),
-  { functional: true }
-);
-
 export const selectCreatedAssistantEffect = createEffect(
   (actions$ = inject(Actions)) =>
     actions$.pipe(
-      ofType(nexusActions.createAssistantSuccess),
+      ofType(assistantsActions.createAssistantSuccess),
       map(({ assistant }) => nexusActions.selectAssistant({ assistantId: assistant.id }))
     ),
   { functional: true }
@@ -343,51 +268,8 @@ export const submitFeedbackEffect = createEffect(
 );
 
 /** Baixa o JSONL dos itens validados; o arquivo vai para o conjunto de referencia. */
-export const setAssistantGroupsEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
-    actions$.pipe(
-      ofType(nexusActions.setAssistantGroups),
-      switchMap(({ assistantId, groups }) =>
-        api.setAssistantGroups(assistantId, groups).pipe(
-          map((result) =>
-            nexusActions.setAssistantGroupsSuccess({ assistantId, groups: result.groups })
-          ),
-          catchError((error) =>
-            of(nexusActions.setAssistantGroupsFailure({ error: resolveError(error) }))
-          )
-        )
-      )
-    ),
-  { functional: true }
-);
-
-/** Depois de enviar, substituir ou reprocessar, a lista e lida de novo. */
-/**
- * RNF-33, D4: enquanto houver documento pendente ou processando, a lista e
- * consultada de novo a cada 3 s. Para quando tudo terminou, quando outro
- * assistente e selecionado ou quando a tela de documentos e fechada.
- */
-/** Acompanha a reindexacao sem recarregar a pagina; para ao sair da tela. */
 /** Ao terminar a reindexacao, a lista de documentos reflete a nova base. */
-export const loadAvailableGroupsEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
-    actions$.pipe(
-      ofType(nexusActions.loadAvailableGroups),
-      switchMap(() =>
-        api.listGroups().pipe(
-          map((groups) => nexusActions.loadAvailableGroupsSuccess({ groups })),
-          catchError(() => of(nexusActions.loadAvailableGroupsFailure()))
-        )
-      )
-    ),
-  { functional: true }
-);
-
 export const nexusEffects = {
-  loadAssistantsEffect,
-  createAssistantEffect,
-  updateAssistantEffect,
-  deleteAssistantEffect,
   selectCreatedAssistantEffect,
   selectAssistantEffect,
   navigateToChatEffect,
@@ -397,7 +279,5 @@ export const nexusEffects = {
   loadConversationEffect,
   inferAssistantAndSendEffect,
   sendChatQuestionEffect,
-  setAssistantGroupsEffect,
-  loadAvailableGroupsEffect,
   submitFeedbackEffect
 };

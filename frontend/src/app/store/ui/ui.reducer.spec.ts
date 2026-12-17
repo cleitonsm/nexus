@@ -6,6 +6,7 @@ import { nexusActions } from "../nexus.actions";
 import { initialUiState, uiReducer } from "./ui.reducer";
 import { adminActions } from "../admin/admin.actions";
 import { documentsActions } from "../documents/documents.actions";
+import { assistantsActions } from "../assistants/assistants.actions";
 
 const shown = { error: "Erro anterior.", notice: "Aviso anterior." };
 
@@ -16,7 +17,7 @@ describe("mensagens gerais (SPEC-022, fatia ui)", () => {
 
   it("o início de uma ação apaga o erro de qualquer tela e mantém o aviso", () => {
     const starts = [
-      nexusActions.loadAssistants(),
+      assistantsActions.loadAssistants(),
       nexusActions.deleteConversation({ assistantId: "a1", conversationId: "c1" }),
       adminActions.loadAuditEvents({ filters: { userId: "", action: "", assistantId: "", from: "", to: "" } }),
       documentsActions.startReindex({ assistantId: "a1" })

@@ -20,13 +20,13 @@ import {
   selectActiveAssistantConversations,
   selectActiveDocumentAccess,
   selectActiveIndexStatus,
-  selectAvailableGroups,
   selectCurrentChatStream,
   selectCurrentCitationsByMessage,
   selectCurrentMessages
 } from "./nexus.selectors";
 import { initialUiState, uiReducer } from "./ui/ui.reducer";
 import { documentsActions } from "./documents/documents.actions";
+import { assistantsActions } from "./assistants/assistants.actions";
 
 const assistantConversation = (
   id: string,
@@ -144,22 +144,18 @@ describe("nexusReducer", () => {
     expect(nextState.loading.sendChat).toBe(false);
   });
 
-  it("selects a newly created assistant", () => {
+  it("makes a newly created assistant active with a blank chat", () => {
     const nextState = nexusReducer(
-      initialNexusState,
-      nexusActions.createAssistantSuccess({ assistant: assistant("assistant-1") })
+      { ...initialNexusState, activeAssistantId: "assistant-9", currentConversationId: "conv-9" },
+      assistantsActions.createAssistantSuccess({ assistant: assistant("assistant-1") })
     );
-
-    expect(nextState.assistants[0]?.id).toBe("assistant-1");
     expect(nextState.activeAssistantId).toBe("assistant-1");
     expect(nextState.currentConversationId).toBeNull();
-    expect(nextState.loading.createAssistant).toBe(false);
   });
 
   it("removes assistant related state when deleting assistant", () => {
     const state: NexusState = {
       ...initialNexusState,
-      assistants: [assistant("assistant-1"), assistant("assistant-2")],
       activeAssistantId: "assistant-1",
       currentConversationId: "conv-1",
       conversationHistoryByAssistant: {
@@ -170,20 +166,24 @@ describe("nexusReducer", () => {
       },
       messagesByConversation: {
         "conv-1": [chatMessage("msg-1", "user")]
-      },
-      loading: { ...initialNexusState.loading, deleteAssistant: true }
+      }
     };
 
     const nextState = nexusReducer(
       state,
-      nexusActions.deleteAssistantSuccess({ assistantId: "assistant-1" })
+      assistantsActions.deleteAssistantSuccess({ assistantId: "assistant-1", fallbackAssistantId: "assistant-2" })
     );
 
-    expect(nextState.assistants).toHaveLength(1);
     expect(nextState.activeAssistantId).toBe("assistant-2");
     expect(nextState.currentConversationId).toBeNull();
     expect(nextState.messagesByConversation["conv-1"]).toBeUndefined();
-    expect(nextState.loading.deleteAssistant).toBe(false);
+    expect(nextState.conversationHistoryByAssistant["assistant-1"]).toBeUndefined();
+    expect(
+      nexusReducer(
+        { ...state, activeAssistantId: "assistant-3" },
+        assistantsActions.deleteAssistantSuccess({ assistantId: "assistant-1", fallbackAssistantId: "assistant-2" })
+      ).activeAssistantId
+    ).toBe("assistant-3");
   });
 
   it("removes deleted conversation from active assistant history", () => {
@@ -330,42 +330,6 @@ describe("citations", () => {
   });
 });
 
-describe("access management (SPEC-004)", () => {
-  const documentAccess = (id: string, groups: string[] = []): DocumentAccess => ({
-    id,
-    assistant_id: "assistant-1",
-    source_name: `${id}.md`,
-    created_at: "2026-10-07T10:00:00Z",
-    chunk_count: 3,
-    groups,
-    status: "indexado",
-    version: 1,
-    failure_reason: null,
-    size_bytes: 100,
-    replaces_document_id: null,
-    content_hash: `hash-${id}`,
-    has_original: true
-  });
-
-  it("stores the groups returned for an assistant", () => {
-    const state = nexusReducer(
-      {
-        ...initialNexusState,
-        assistants: [assistant("assistant-1"), assistant("assistant-2")],
-        loading: { ...initialNexusState.loading, assistantGroups: true }
-      },
-      nexusActions.setAssistantGroupsSuccess({
-        assistantId: "assistant-1",
-        groups: ["financeiro", "rh"]
-      })
-    );
-
-    expect(state.assistants[0]?.groups).toEqual(["financeiro", "rh"]);
-    expect(state.assistants[1]?.groups).toBeUndefined();
-    expect(state.loading.assistantGroups).toBe(false);
-  });
-});
-
 describe("chat streaming and feedback (SPEC-006)", () => {
   const withConversation = (): NexusState => ({
     ...initialNexusState,
@@ -472,20 +436,6 @@ describe("chat streaming and feedback (SPEC-006)", () => {
   });
 });
 
-describe("available groups (PC-D6)", () => {
-  it("keeps the Keycloak groups and falls back to free text when unavailable", () => {
-    expect(selectAvailableGroups.projector(initialNexusState)).toBeNull();
-    const loaded = nexusReducer(
-      initialNexusState,
-      nexusActions.loadAvailableGroupsSuccess({ groups: ["financeiro", "rh"] })
-    );
-    expect(selectAvailableGroups.projector(loaded)).toEqual(["financeiro", "rh"]);
-    const failed = nexusReducer(loaded, nexusActions.loadAvailableGroupsFailure());
-    expect(failed.availableGroups).toBeNull();
-    expect(uiReducer(initialUiState, nexusActions.loadAvailableGroupsFailure()).error).toBeNull();
-  });
-});
-
 describe("chat stream cancellation (SPEC-006 D13)", () => {
   it("clears the streaming bubble and the waiting state", () => {
     let state = nexusReducer(
@@ -505,41 +455,5 @@ describe("chat stream cancellation (SPEC-006 D13)", () => {
     expect(state.chatStream).toBeNull();
     expect(state.loading.sendChat).toBe(false);
     expect(uiReducer(initialUiState, nexusActions.chatStreamCancelled()).error).toBeNull();
-  });
-});
-
-describe("updateAssistant (CT-136, SPEC-017)", () => {
-  it("troca o item na lista e mantem o ativo e a ordem", () => {
-    const state: NexusState = {
-      ...initialNexusState,
-      assistants: [assistant("assistant-1"), assistant("assistant-2")],
-      activeAssistantId: "assistant-2"
-    };
-    const loading = nexusReducer(
-      state,
-      nexusActions.updateAssistant({
-        assistantId: "assistant-2",
-        input: { name: "Novo nome", description: null, initial_prompt: "p" }
-      })
-    );
-    expect(loading.loading.updateAssistant).toBe(true);
-
-    const updated = { ...assistant("assistant-2"), name: "Novo nome", initial_prompt: "p" };
-    const next = nexusReducer(loading, nexusActions.updateAssistantSuccess({ assistant: updated }));
-
-    expect(next.assistants.map((item) => item.name)).toEqual(["Assistant assistant-1", "Novo nome"]);
-    expect(next.activeAssistantId).toBe("assistant-2");
-    expect(next.loading.updateAssistant).toBe(false);
-  });
-
-  it("guarda o erro e libera o botao na falha", () => {
-    const next = nexusReducer(
-      { ...initialNexusState, loading: { ...initialNexusState.loading, updateAssistant: true } },
-      nexusActions.updateAssistantFailure({ error: "O prompt pode ter até 4000 caracteres." })
-    );
-    expect(next.loading.updateAssistant).toBe(false);
-    expect(
-      uiReducer(initialUiState, nexusActions.updateAssistantFailure({ error: "O prompt pode ter até 4000 caracteres." })).error
-    ).toContain("4000");
   });
 });
