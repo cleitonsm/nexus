@@ -524,12 +524,18 @@ class DocumentSummary:
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "citations", tuple(self.citations))
+        self._check_counts()
+        self._check_stage()
+
+    def _check_counts(self) -> None:
         if self.batches_done < 0 or self.batches_total < 0:
             raise DomainValidationError("summary batches must not be negative.")
         if self.batches_done > self.batches_total:
             raise DomainValidationError("summary batches done must not pass total.")
         if self.document_tokens is not None and self.document_tokens < 0:
             raise DomainValidationError("summary document tokens must not be negative.")
+
+    def _check_stage(self) -> None:
         if self.stage is SummaryStage.READY and not (self.content or "").strip():
             raise DomainValidationError("a ready summary must have content.")
         if self.stage is SummaryStage.FAILED and not (self.failure_code or "").strip():
