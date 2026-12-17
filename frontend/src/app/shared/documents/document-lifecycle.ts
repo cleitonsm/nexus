@@ -1,4 +1,4 @@
-import { DocumentAccess, DocumentStatus } from "../models/nexus.models";
+import { DocumentAccess, DocumentStatus, UNEXPECTED_ERROR } from "../models/nexus.models";
 
 /** D4: intervalo da consulta enquanto houver documento pendente ou processando. */
 export const DOCUMENT_POLL_INTERVAL_MS = 3000;
@@ -94,7 +94,7 @@ function isDuplicateDetail(detail: unknown): detail is DuplicateDetail {
   );
 }
 
-export const UNEXPECTED_ERROR = "Falha inesperada ao processar a requisição.";
+export { UNEXPECTED_ERROR };
 
 /**
  * Mensagem para o usuario a partir do erro HTTP. O ``detail`` da API e texto,

@@ -1,6 +1,6 @@
 import { MenuVisibility } from "../../core/auth/access";
 import { describeApiError } from "../documents/document-lifecycle";
-import { Assistant } from "../models/nexus.models";
+import { Assistant, AssistantProfileInput } from "../models/nexus.models";
 
 /** SPEC-017 (RN-51, D3): os mesmos limites do dominio no backend. */
 export const MAX_ASSISTANT_NAME = 80;
@@ -22,12 +22,7 @@ export interface AssistantProfileDraft {
   initialPrompt: string;
 }
 
-/** Corpo do ``PUT /assistants/{id}``. */
-export interface AssistantProfileInput {
-  name: string;
-  description: string | null;
-  initial_prompt: string | null;
-}
+export type { AssistantProfileInput };
 
 const PROFILE_ERROR_MESSAGES: Readonly<Record<string, string>> = {
   assistant_name_required: "Informe o nome do assistente.",
