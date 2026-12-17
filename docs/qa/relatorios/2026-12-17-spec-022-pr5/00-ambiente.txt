@@ -1,0 +1,11 @@
+﻿commit: 08761a6a
+branch: feat/spec-022-assistants
+data: 2026-12-17T16:28:37
+
+NAME               IMAGE                                                                     COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+nexus-backend-1    sha256:1d4484061b751544afb2a3c219f289334cad1a3cee94368699f59bbf8ace88cb   "uvicorn src.api.mai…"   backend    5 hours ago      Up 5 hours (healthy)      127.0.0.1:8000->8000/tcp
+nexus-frontend-1   nexus-frontend                                                            "/docker-entrypoint.…"   frontend   15 minutes ago   Up 15 minutes (healthy)   0.0.0.0:4200->80/tcp, [::]:4200->80/tcp
+nexus-keycloak-1   sha256:5d576a28fdee22b9d69e8caf762093436d5885c97f89b2e11bfa0f755a3579da   "/opt/keycloak/bin/k…"   keycloak   31 hours ago     Up 5 hours (healthy)      127.0.0.1:8080->8080/tcp
+nexus-postgres-1   postgres:16-alpine                                                        "docker-entrypoint.s…"   postgres   31 hours ago     Up 5 hours (healthy)      127.0.0.1:5432->5432/tcp
+nexus-qdrant-1     qdrant/qdrant:v1.11.3                                                     "./entrypoint.sh"        qdrant     31 hours ago     Up 5 hours (healthy)      127.0.0.1:6333->6333/tcp
+nexus-worker-1     sha256:87cb06731465e93f8034ce2b884aea8ecd85eae6886de47a9c7be11b280565e6   "python -m src.cli.w…"   worker     5 hours ago      Up 5 hours                8000/tcp
