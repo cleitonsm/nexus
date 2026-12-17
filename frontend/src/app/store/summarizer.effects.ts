@@ -15,6 +15,7 @@ import {
   withLatestFrom
 } from "rxjs";
 
+import { ConversationsApiService } from "../core/services/conversations-api.service";
 import { NexusApiService } from "../core/services/nexus-api.service";
 import { describeApiError } from "../shared/documents/document-lifecycle";
 import {
@@ -44,7 +45,11 @@ export const loadSummarizerInfoEffect = createEffect(
 
 /** D7: sem conversa, cria a do resumidor e so entao envia o arquivo. */
 export const uploadSummaryDocumentEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
+  (
+    actions$ = inject(Actions),
+    api = inject(NexusApiService),
+    conversationsApi = inject(ConversationsApiService)
+  ) =>
     actions$.pipe(
       ofType(summarizerActions.uploadDocument),
       exhaustMap(({ conversationId, assistantId, file }) => {
@@ -54,7 +59,7 @@ export const uploadSummaryDocumentEffect = createEffect(
           );
         const flow = conversationId
           ? upload(conversationId)
-          : api.createConversation({ assistant_id: assistantId }).pipe(
+          : conversationsApi.createConversation({ assistant_id: assistantId }).pipe(
               mergeMap((conversation) =>
                 concat(
                   of(conversationsActions.createConversationSuccess({ assistantId, conversation })),
