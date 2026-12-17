@@ -21,7 +21,7 @@
 | P9 Verificação | Entregue: revisões de arquitetura e RAG sem bloqueante; mutação 92,5% e 88,5% | CT-188, CT-189, CT-191 |
 | P10 Validação | Entregue: `docs/qa/relatorios/2026-12-17-spec-023/`, duas rodadas | todos, com o CT-186 na pilha Docker |
 | P11 Documentação | Entregue | `verificar_spec.py --fase implementada` |
-| P12 PR e merge | Em andamento | CI |
+| P12 PR e merge | Entregue: PR #82 mesclado em 2026-12-17 | CI |
 
 ## 1. Ordem de execução
 
