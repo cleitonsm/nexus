@@ -13,7 +13,8 @@ Branch `feat/spec-022-conversations`, commit `b07be8ae`: fatia `conversations`, 
 
 ## Playwright
 
-- O CT-88 (seletor de idioma do Keycloak) é o defeito conhecido da issue #53. Falha igual em `main` desde a SPEC-021; a página é do Keycloak, fora do frontend.
+- O CT-88 (seletor de idioma do Keycloak) é o defeito conhecido da issue #53. Falha igual em `main` desde a SPEC-021; a página é do Keycloak, fora do frontend. Passou na [rodada 2](../2026-12-17-spec-022-pr6-rodada2/LEIAME.md), depois que o inglês foi ativado no realm local, e a #53 foi fechada.
+- Na rodada 2, o CT-151 falhou uma vez, de forma intermitente (issue #91).
 
 ## Conferência visual (CT-184)
 
