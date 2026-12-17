@@ -600,34 +600,40 @@ def progress_markdown(progress: SummaryProgress, source_name: str) -> str:
     """D34 e D36: resposta, sem LLM, enquanto o resumo nao esta disponivel."""
     name = f"**{source_name}**"
     stage = progress.stage
-    if stage is SummaryStage.UPLOADED:
-        return f"Recebi {name}. O processamento começa em instantes."
-    if stage is SummaryStage.EXTRACTING:
-        return f"Estou lendo {name}. Assim que terminar, você já pode fazer perguntas."
-    if stage is SummaryStage.INDEXING:
-        return f"Estou preparando {name} para as perguntas. Falta pouco."
     if stage is SummaryStage.SUMMARIZING:
-        step = (
-            f": parte {progress.done} de {progress.total}" if progress.total else ""
-        )
-        return (
-            f"Estou resumindo {name}{step}. O resumo aparece aqui sozinho quando "
-            "ficar pronto; enquanto isso, você já pode fazer perguntas sobre o documento."
-        )
-    if stage is SummaryStage.FAILED and progress.questions_available:
+        return _summarizing_markdown(progress, name)
+    if stage is SummaryStage.FAILED:
+        return _failed_markdown(progress, name)
+    return _STAGE_MARKDOWN.get(stage, "O documento {name} expirou e foi apagado.").format(name=name)
+
+
+_STAGE_MARKDOWN = {
+    SummaryStage.UPLOADED: "Recebi {name}. O processamento começa em instantes.",
+    SummaryStage.EXTRACTING: "Estou lendo {name}. Assim que terminar, você já pode fazer perguntas.",
+    SummaryStage.INDEXING: "Estou preparando {name} para as perguntas. Falta pouco.",
+    SummaryStage.READY: "O resumo de {name} está pronto. Peça \"resuma\" para vê-lo de novo.",
+}
+
+
+def _summarizing_markdown(progress: SummaryProgress, name: str) -> str:
+    step = f": parte {progress.done} de {progress.total}" if progress.total else ""
+    return (
+        f"Estou resumindo {name}{step}. O resumo aparece aqui sozinho quando "
+        "ficar pronto; enquanto isso, você já pode fazer perguntas sobre o documento."
+    )
+
+
+def _failed_markdown(progress: SummaryProgress, name: str) -> str:
+    if progress.questions_available:
         return (
             f"Não consegui gerar o resumo de {name}. Use **Tentar resumir de novo**. "
             "As perguntas sobre o documento continuam disponíveis."
         )
-    if stage is SummaryStage.FAILED:
-        detail = (progress.failure_detail or "").strip()
-        if progress.failure_code == DOCUMENT_TOO_LONG and detail:
-            return f"{detail} Envie um documento menor em uma **Nova conversa**."
-        reason = f" {detail}" if detail else ""
-        return (
-            f"Não consegui processar {name}.{reason} Envie o arquivo de novo em uma "
-            "**Nova conversa**."
-        )
-    if stage is SummaryStage.READY:
-        return f"O resumo de {name} está pronto. Peça \"resuma\" para vê-lo de novo."
-    return f"O documento {name} expirou e foi apagado."
+    detail = (progress.failure_detail or "").strip()
+    if progress.failure_code == DOCUMENT_TOO_LONG and detail:
+        return f"{detail} Envie um documento menor em uma **Nova conversa**."
+    reason = f" {detail}" if detail else ""
+    return (
+        f"Não consegui processar {name}.{reason} Envie o arquivo de novo em uma "
+        "**Nova conversa**."
+    )
