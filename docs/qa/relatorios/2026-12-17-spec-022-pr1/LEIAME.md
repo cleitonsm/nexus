@@ -9,7 +9,7 @@ Branch `feat/spec-022-store-por-fatia`, commit `e49c5a2d`: limites de pasta, as 
 | CT-180 | Arquivo de fatia ≤ 400 linhas; ciclomática ≤ 10 e cognitiva ≤ 15 | Funções: OK (ciclomática máxima 10, 0 acima de 15). Maior arquivo da store: 906 (`nexus.effects.ts`, ainda não dividido) — parcial: a meta de 400 linhas fecha no PR 5, quando `nexus.*` termina de ser dividido |
 | CT-182 | Build de produção com `strictTemplates` | OK ([log](02-build-producao.log)) |
 | CT-183 | Suíte Playwright completa (28 casos) | 26 passam, 1 pulado; falha só o CT-88 ([log](04-e2e.log)) |
-| CT-184 | Conferência visual: credenciais de LLM, auditoria, acesso rápido e um aviso de erro | ver abaixo |
+| CT-184 | Conferência visual: credenciais de LLM, auditoria, acesso rápido e um aviso de erro | **aprovada** pelo autor |
 
 ## Playwright
 
@@ -17,7 +17,7 @@ Branch `feat/spec-022-store-por-fatia`, commit `e49c5a2d`: limites de pasta, as 
 
 ## Conferência visual (CT-184)
 
-A confirmar pelo autor.
+Aprovada pelo autor em 2026-12-17: as telas funcionam como antes. A conferência foi feita no frontend do PR 6 (#90), que contém este PR e os anteriores.
 
 ## Achados
 
