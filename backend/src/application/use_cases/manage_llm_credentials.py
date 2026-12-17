@@ -406,14 +406,7 @@ class UpdateLLMCredentialUseCase(_CredentialUseCase):
         )
         self._ensure_unique_name(updated.name, except_id=current.id.value)
         api_key = _clean_key(data.api_key)
-        destination_changed = (
-            updated.provider != current.provider or updated.api_url != current.api_url
-        )
-        if destination_changed and api_key is None:
-            # D12: a chave nunca vai a um destino diferente do cadastrado.
-            raise DomainValidationError(
-                "api_key is required when provider or api_url changes."
-            )
+        _require_key_for_new_destination(current, updated, api_key)
         assistants = self._assistants.list_all()
         ensure_models_removable(current, updated, assistants)
         saved = self._credentials.save(
@@ -421,13 +414,7 @@ class UpdateLLMCredentialUseCase(_CredentialUseCase):
             encrypted_key=self._cipher.encrypt(api_key) if api_key else None,
             updated_by=data.user.id,
         )
-        previous = _snapshot(current)
-        details: dict[str, object] = dict(_snapshot(saved))
-        details.update({f"previous_{key}": value for key, value in previous.items()})
-        if saved.is_default:
-            details["falling_back_assistant_ids"] = [
-                item.value for item in assistants_falling_back(saved, assistants)
-            ]
+        details = _update_details(current, saved, assistants)
         self._audit(data.user, AuditAction.LLM_CREDENTIAL_UPDATED, saved.id.value, details)
         if api_key:
             self._audit(data.user, AuditAction.LLM_CREDENTIAL_KEY_ROTATED, saved.id.value, {})
@@ -436,6 +423,29 @@ class UpdateLLMCredentialUseCase(_CredentialUseCase):
             assistant_ids=[item.value for item in assistants_using(saved.id, assistants)],
             following_assistant_ids=self._followers(saved, assistants),
         )
+
+
+def _require_key_for_new_destination(
+    current: LLMCredential, updated: LLMCredential, api_key: str | None
+) -> None:
+    """D12: a chave nunca vai a um destino diferente do cadastrado."""
+    destination_changed = updated.provider != current.provider or updated.api_url != current.api_url
+    if destination_changed and api_key is None:
+        raise DomainValidationError(
+            "api_key is required when provider or api_url changes."
+        )
+
+
+def _update_details(
+    current: LLMCredential, saved: LLMCredential, assistants: list[Assistant]
+) -> dict[str, object]:
+    details: dict[str, object] = dict(_snapshot(saved))
+    details.update({f"previous_{key}": value for key, value in _snapshot(current).items()})
+    if saved.is_default:
+        details["falling_back_assistant_ids"] = [
+            item.value for item in assistants_falling_back(saved, assistants)
+        ]
+    return details
 
 
 class DeleteLLMCredentialUseCase(_CredentialUseCase):
