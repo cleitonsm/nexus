@@ -122,25 +122,31 @@ def effective_home_assistants(
         return _with_pinned(saved, visible, pinned_id)
     if not visible:
         return None
-    visible_set = set(visible)
-    if saved is not None:
-        kept = tuple(item for item in saved.assistant_ids if item in visible_set)
-        if kept:
-            if saved.default_id in kept:
-                default_id = saved.default_id
-                ordered = tuple(
-                    item for item in saved.display_order if item in visible_set
-                )
-            else:
-                # D8: o padrao sumiu; o primeiro que sobrou assume.
-                default_id, ordered = kept[0], kept
-            return EffectiveHomeAssistants(
-                assistant_ids=ordered, default_id=default_id, customized=True
-            )
+    customized = _saved_selection(saved, set(visible))
+    if customized is not None:
+        return customized
     first = tuple(dict.fromkeys(visible))[:MAX_HOME_ASSISTANTS]
     return EffectiveHomeAssistants(
         assistant_ids=first, default_id=first[0], customized=False
     )
+
+
+def _saved_selection(
+    saved: HomeAssistantSelection | None, visible_set: set[AssistantId]
+) -> EffectiveHomeAssistants | None:
+    """A seleção gravada, sem os que o usuário deixou de ver; ``None`` se nada sobrou."""
+    if saved is None:
+        return None
+    kept = tuple(item for item in saved.assistant_ids if item in visible_set)
+    if not kept:
+        return None
+    if saved.default_id in kept:
+        default_id = saved.default_id
+        ordered = tuple(item for item in saved.display_order if item in visible_set)
+    else:
+        # D8: o padrao sumiu; o primeiro que sobrou assume.
+        default_id, ordered = kept[0], kept
+    return EffectiveHomeAssistants(assistant_ids=ordered, default_id=default_id, customized=True)
 
 
 def _with_pinned(
