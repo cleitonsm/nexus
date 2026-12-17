@@ -11,6 +11,7 @@ import {
   selectError,
   selectLoadingState
 } from "../store/nexus.selectors";
+import { adminActions } from "../store/admin/admin.actions";
 
 /**
  * Conversas anteriores a autenticacao, sem dono (decisao PC-D5). So o
@@ -40,8 +41,8 @@ export class ArchivedConversationsPageComponent {
   );
 
   constructor() {
-    this.store.dispatch(nexusActions.closeArchivedConversation());
-    this.store.dispatch(nexusActions.loadArchivedConversations());
+    this.store.dispatch(adminActions.closeArchivedConversation());
+    this.store.dispatch(adminActions.loadArchivedConversations());
   }
 
   protected assistantName(assistantId: string): string {
@@ -54,12 +55,12 @@ export class ArchivedConversationsPageComponent {
 
   protected open(conversation: Conversation): void {
     this.store.dispatch(
-      nexusActions.openArchivedConversation({ conversationId: conversation.id })
+      adminActions.openArchivedConversation({ conversationId: conversation.id })
     );
   }
 
   protected close(): void {
-    this.store.dispatch(nexusActions.closeArchivedConversation());
+    this.store.dispatch(adminActions.closeArchivedConversation());
   }
 
   protected askDelete(conversation: Conversation): void {
@@ -73,7 +74,7 @@ export class ArchivedConversationsPageComponent {
   protected confirmDelete(conversation: Conversation): void {
     this.confirmingDelete.set(null);
     this.store.dispatch(
-      nexusActions.deleteArchivedConversation({ conversationId: conversation.id })
+      adminActions.deleteArchivedConversation({ conversationId: conversation.id })
     );
   }
 

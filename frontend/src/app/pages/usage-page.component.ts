@@ -13,6 +13,7 @@ import {
   selectUsageLimits,
   selectUsageReport
 } from "../store/nexus.selectors";
+import { adminActions } from "../store/admin/admin.actions";
 
 /** Teto aceito pela API para cada janela (MAX_LIMIT_VALUE). */
 const MAX_LIMIT = 1_000_000;
@@ -51,7 +52,7 @@ export class UsagePageComponent {
 
   constructor() {
     this.loadReport(this.periodDays);
-    this.store.dispatch(nexusActions.loadUsageLimits());
+    this.store.dispatch(adminActions.loadUsageLimits());
     effect(() => {
       const limits = this.limits();
       if (limits) {
@@ -65,7 +66,7 @@ export class UsagePageComponent {
     const to = new Date();
     const from = new Date(to.getTime() - days * 24 * 60 * 60 * 1000);
     this.store.dispatch(
-      nexusActions.loadUsageReport({ from: from.toISOString(), to: to.toISOString() })
+      adminActions.loadUsageReport({ from: from.toISOString(), to: to.toISOString() })
     );
   }
 
@@ -76,7 +77,7 @@ export class UsagePageComponent {
     }
     const { perMinute, perDay } = this.limitsForm.getRawValue();
     this.store.dispatch(
-      nexusActions.saveUsageLimits({
+      adminActions.saveUsageLimits({
         limits: { per_minute: Math.trunc(perMinute), per_day: Math.trunc(perDay) }
       })
     );

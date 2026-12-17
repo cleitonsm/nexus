@@ -83,22 +83,6 @@ export class NexusApiService {
   }
 
   /** PC-D5: conversas anteriores a autenticacao (so administrador). */
-  listArchivedConversations(): Observable<Conversation[]> {
-    return this.http.get<Conversation[]>(`${this.baseUrl}/admin/archived-conversations`);
-  }
-
-  getArchivedConversation(conversationId: string): Observable<ConversationDetail> {
-    return this.http.get<ConversationDetail>(
-      `${this.baseUrl}/admin/archived-conversations/${conversationId}`
-    );
-  }
-
-  deleteArchivedConversation(conversationId: string): Observable<void> {
-    return this.http.delete<void>(
-      `${this.baseUrl}/admin/archived-conversations/${conversationId}`
-    );
-  }
-
   getIndexStatus(assistantId: string): Observable<IndexStatus> {
     return this.http.get<IndexStatus>(`${this.baseUrl}/assistants/${assistantId}/index-status`);
   }
@@ -110,12 +94,6 @@ export class NexusApiService {
   setDocumentGroups(documentId: string, groups: string[]): Observable<DocumentAccess> {
     return this.http.put<DocumentAccess>(`${this.baseUrl}/documents/${documentId}/groups`, {
       groups
-    });
-  }
-
-  listAuditEvents(filters: AuditFilters): Observable<AuditEvent[]> {
-    return this.http.get<AuditEvent[]>(`${this.baseUrl}/admin/audit-events`, {
-      params: auditParams(filters)
     });
   }
 
@@ -292,51 +270,7 @@ export class NexusApiService {
   }
 
   /** RN-33: avaliacoes negativas para o curador. */
-  listFeedback(status: string, assistantId: string | null): Observable<MessageFeedback[]> {
-    let params = new HttpParams().set("status", status);
-    if (assistantId) {
-      params = params.set("assistant_id", assistantId);
-    }
-    return this.http.get<MessageFeedback[]>(`${this.baseUrl}/feedback`, { params });
-  }
-
-  reviewFeedback(feedbackId: string, review: FeedbackReview): Observable<MessageFeedback> {
-    return this.http.post<MessageFeedback>(
-      `${this.baseUrl}/feedback/${feedbackId}/review`,
-      review
-    );
-  }
-
   /** Itens validados no formato JSONL do conjunto de referencia (SPEC-001). */
-  exportFeedback(assistantId: string): Observable<Blob> {
-    return this.http.get(`${this.baseUrl}/feedback/export`, {
-      params: new HttpParams().set("assistant_id", assistantId),
-      responseType: "blob"
-    });
-  }
-
-  getUsageReport(from: string | null, to: string | null): Observable<UsageReport> {
-    let params = new HttpParams();
-    if (from) {
-      params = params.set("from", from);
-    }
-    if (to) {
-      params = params.set("to", to);
-    }
-    return this.http.get<UsageReport>(`${this.baseUrl}/admin/usage`, { params });
-  }
-
-  getUsageLimits(): Observable<UsageLimits> {
-    return this.http.get<UsageLimits>(`${this.baseUrl}/admin/usage-limits`);
-  }
-
-  saveUsageLimits(limits: UsageLimits): Observable<UsageLimits> {
-    return this.http.put<UsageLimits>(`${this.baseUrl}/admin/usage-limits`, {
-      per_minute: limits.per_minute,
-      per_day: limits.per_day
-    });
-  }
-
   // SPEC-013: credenciais de LLM (so administrador).
   listLlmCredentials(): Observable<LlmCredentialList> {
     return this.http.get<LlmCredentialList>(`${this.baseUrl}/admin/llm-credentials`);
@@ -414,30 +348,4 @@ export class NexusApiService {
       input
     );
   }
-}
-
-/** So os filtros preenchidos viram parametros; as datas vao em ISO 8601. */
-function auditParams(filters: AuditFilters): HttpParams {
-  const entries: Record<string, string> = {
-    user_id: filters.userId.trim(),
-    action: filters.action.trim(),
-    assistant_id: filters.assistantId.trim(),
-    from: toIso(filters.from),
-    to: toIso(filters.to)
-  };
-  let params = new HttpParams();
-  for (const [name, value] of Object.entries(entries)) {
-    if (value) {
-      params = params.set(name, value);
-    }
-  }
-  return params;
-}
-
-function toIso(localDateTime: string): string {
-  if (!localDateTime.trim()) {
-    return "";
-  }
-  const parsed = new Date(localDateTime);
-  return Number.isNaN(parsed.getTime()) ? "" : parsed.toISOString();
 }

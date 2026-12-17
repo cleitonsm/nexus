@@ -12,6 +12,7 @@ import {
   selectError,
   selectLoadingState
 } from "../store/nexus.selectors";
+import { adminActions } from "../store/admin/admin.actions";
 
 const ACTION_LABELS: Record<string, string> = {
   "auth.session_started": "Início de sessão",
@@ -78,7 +79,7 @@ export class AuditPageComponent {
   }
 
   protected search(): void {
-    this.store.dispatch(nexusActions.loadAuditEvents({ filters: this.filters.getRawValue() }));
+    this.store.dispatch(adminActions.loadAuditEvents({ filters: this.filters.getRawValue() }));
   }
 
   protected clearFilters(): void {

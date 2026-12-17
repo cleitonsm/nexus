@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { homeActions } from "../home/home.actions";
 import { nexusActions } from "../nexus.actions";
 import { initialUiState, uiReducer } from "./ui.reducer";
+import { adminActions } from "../admin/admin.actions";
 
 const shown = { error: "Erro anterior.", notice: "Aviso anterior." };
 
@@ -16,7 +17,7 @@ describe("mensagens gerais (SPEC-022, fatia ui)", () => {
     const starts = [
       nexusActions.loadAssistants(),
       nexusActions.deleteConversation({ assistantId: "a1", conversationId: "c1" }),
-      nexusActions.loadAuditEvents({ filters: { userId: "", action: "", assistantId: "", from: "", to: "" } }),
+      adminActions.loadAuditEvents({ filters: { userId: "", action: "", assistantId: "", from: "", to: "" } }),
       nexusActions.startReindex({ assistantId: "a1" })
     ];
     for (const action of starts) {
@@ -26,7 +27,7 @@ describe("mensagens gerais (SPEC-022, fatia ui)", () => {
 
   it("revisar avaliação e gravar limites apagam também o aviso", () => {
     expect(
-      uiReducer(shown, nexusActions.saveUsageLimits({ limits: { per_minute: 1, per_day: 2 } }))
+      uiReducer(shown, adminActions.saveUsageLimits({ limits: { per_minute: 1, per_day: 2 } }))
     ).toEqual(initialUiState);
   });
 
@@ -42,13 +43,13 @@ describe("mensagens gerais (SPEC-022, fatia ui)", () => {
     expect(uiReducer(initialUiState, nexusActions.inferAssistantAndSendFailure({ error: "local" }))).toBe(
       initialUiState
     );
-    expect(uiReducer(shown, nexusActions.loadUsageLimits())).toBe(shown);
+    expect(uiReducer(shown, adminActions.loadUsageLimits())).toBe(shown);
   });
 
   it("os sucessos administrativos mostram o aviso", () => {
     const limits = uiReducer(
       initialUiState,
-      nexusActions.saveUsageLimitsSuccess({ limits: { per_minute: 1, per_day: 2, source: "configurado" } })
+      adminActions.saveUsageLimitsSuccess({ limits: { per_minute: 1, per_day: 2, source: "configurado" } })
     );
     expect(limits.notice).toBe("Limites gravados; valem a partir da próxima pergunta.");
   });

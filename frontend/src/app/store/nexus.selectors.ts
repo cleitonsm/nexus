@@ -1,10 +1,19 @@
 import { createFeatureSelector, createSelector } from "@ngrx/store";
 
 import { Citation } from "../shared/models/nexus.models";
+import { selectAdminLoading } from "./admin/admin.selectors";
 import { NexusState, nexusFeatureKey } from "./nexus.reducer";
 
 /** SPEC-022: o erro e o aviso gerais moram na fatia ``ui``; os nomes continuam aqui. */
 export { selectError, selectNotice } from "./ui/ui.selectors";
+export {
+  selectArchivedConversations,
+  selectArchivedConversationDetail,
+  selectAuditEvents,
+  selectCuratorFeedback,
+  selectUsageReport,
+  selectUsageLimits
+} from "./admin/admin.selectors";
 export { selectHomeAssistantsDialog, selectHomeCards } from "./home/home.selectors";
 
 export const selectNexusState = createFeatureSelector<NexusState>(nexusFeatureKey);
@@ -69,10 +78,11 @@ export const selectInferAssistantError = createSelector(
 );
 
 
-export const selectLoadingState = createSelector(
-  selectNexusState,
-  (state) => state.loading
-);
+/** Carregamento de todas as acoes; cada fatia guarda o seu (SPEC-022). */
+export const selectLoadingState = createSelector(selectNexusState, selectAdminLoading, (state, admin) => ({
+  ...state.loading,
+  ...admin
+}));
 
 /** Documentos do assistente ativo com a restricao por grupo (RF-43). */
 export const selectActiveDocumentAccess = createSelector(selectNexusState, (state) => {
@@ -91,18 +101,6 @@ export const selectAvailableGroups = createSelector(
   (state) => state.availableGroups
 );
 
-export const selectArchivedConversations = createSelector(
-  selectNexusState,
-  (state) => state.archivedConversations
-);
-
-export const selectArchivedConversationDetail = createSelector(
-  selectNexusState,
-  (state) => state.archivedConversationDetail
-);
-
-export const selectAuditEvents = createSelector(selectNexusState, (state) => state.auditEvents);
-
 /** Resposta em streaming da conversa atual (ou de uma conversa nova). */
 export const selectCurrentChatStream = createSelector(selectNexusState, (state) => {
   const stream = state.chatStream;
@@ -119,14 +117,3 @@ export const selectFeedbackByMessage = createSelector(
   selectNexusState,
   (state) => state.feedbackByMessage
 );
-
-export const selectCuratorFeedback = createSelector(
-  selectNexusState,
-  (state) => state.curatorFeedback
-);
-
-export const selectUsageReport = createSelector(selectNexusState, (state) => state.usageReport);
-
-export const selectUsageLimits = createSelector(selectNexusState, (state) => state.usageLimits);
-
-
