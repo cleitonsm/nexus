@@ -1,7 +1,7 @@
 # SPEC-023 — Hotspots do backend: repositórios, portas e funções complexas
 
 **ID**: SPEC-20261215-023
-**Status**: **Aprovada** em 2026-12-17 por Cleiton Medeiros — D1 a D4 escolhidas pelo autor (as recomendações). Contexto atualizado em 2026-12-17 sobre a `main` em `ad407b0`, depois das SPECs 021 e 024.
+**Status**: **Implementada e validada** em 2026-12-17 ([validação](../../qa/relatorios/2026-12-17-spec-023/LEIAME.md)): menor MI 11,1, nenhuma função acima dos limites, duplicação da `api` 2,17%. Aprovada em 2026-12-17 por Cleiton Medeiros — D1 a D4 escolhidas pelo autor (as recomendações). Contexto atualizado em 2026-12-17 sobre a `main` em `ad407b0`, depois das SPECs 021 e 024.
 **Origem**: medição de manutenibilidade de 2026-12-15 ([resumo](../../qa/relatorios/manutenibilidade/2026-12-15-7af9e11/resumo.md)); [plano de melhoria](../../plano-de-melhoria-manutenibilidade.md), etapa 3.
 **Elaborado com apoio de IA generativa, pendente de revisão do autor**
 
@@ -83,6 +83,14 @@ Auditoria: os eventos do resumidor continuam iguais (CT-190). Observabilidade, p
 | CT-189 | duplicação ≤ 3% por camada | métrica |
 | CT-190 | eventos de auditoria do resumidor iguais aos de antes | unitário |
 | CT-191 | mutação de `document_summary.py` e `summarize_document.py` sem queda | mutação |
+
+## Resultado
+
+- `repositories.py` (MI 3,5) virou 5 módulos por agregado, e `interfaces.py` virou `domain/ports/` com 5 módulos; os imports antigos continuam valendo (CT-187) e o conteúdo movido é igual ao de antes, comparado pela árvore sintática.
+- As 28 funções acima dos limites caíram para 0 (ciclomática máxima 10, cognitiva máxima 15); menor MI do backend 11,1.
+- Duplicação: `api` 5,83% → 2,17%; infraestrutura 3,26% → 1,93% sem as migrações (D4).
+- Mutação: domínio 92,5%, aplicação 88,5%, sem queda em `document_summary.py` e `summarize_document.py` (CT-191).
+- 155 testes de integração no PostgreSQL 16 passaram (CT-186).
 
 ## Riscos
 

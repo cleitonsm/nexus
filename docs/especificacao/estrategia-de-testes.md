@@ -210,6 +210,13 @@ infraestrutura e poucos roteiros ponta a ponta.
 | CT-173 | Métrica | `chat_with_assistant.py` com WMC ≤ 50, MI ≥ 20 e nenhuma função acima de 10 de ciclomática ou 15 de cognitiva | SPEC-021 |
 | CT-174 | Avaliação | `nexus-docs`, `nexus-docs-ampliado` e `normativo-ficticio` sem regressão acima da tolerância | SPEC-021 |
 | CT-175 | E2E manual | Chat ponta a ponta na pilha real (resposta citada em streaming, fallback, resumidor); Playwright como regressão | SPEC-021 |
+| CT-185 | Unitário | Suíte inteira sem mudança de teste além de imports, depois da divisão de portas e repositórios e das 28 extrações | SPEC-023 |
+| CT-186 | Integração | Repositórios e rotas no PostgreSQL 16 real (`*_storage`, `*_api`, `api_routes`, `migrations`, `consistency_check`, `chat_citations`) | SPEC-023 |
+| CT-187 | Unitário | Imports antigos de `src.domain`, `src.domain.interfaces` e `infrastructure.database.repositories` continuam válidos | SPEC-023 |
+| CT-188 | Métrica | MI ≥ 10 em todo módulo do backend; ciclomática ≤ 10 e cognitiva ≤ 15 em toda função (`py_static.py`) | SPEC-023 |
+| CT-189 | Métrica | Duplicação ≤ 3% por camada, sem as migrações (`py_dup.py`) | SPEC-023 |
+| CT-190 | Unitário | Evento de auditoria do resumidor igual ao de referência, inclusive na retomada | SPEC-023 |
+| CT-191 | Mutação | `document_summary.py` e `summarize_document.py` sem queda de mutation score | SPEC-023 |
 | CT-192 | Unitário | Fronteiras de nomes e identificadores (`AssistantName` 79/80/81, `CollectionName` 62/63/64), `AuditQuery` e registros imutáveis (`frozen` e `slots` em todo dataclass de domínio e aplicação) | SPEC-024 |
 | CT-193 | Unitário | Limites de uso -1/0/máximo/máximo+1, janela de 60 s contra 59 s com `retry_at`, `UsageQuery` e relatório de consumo de 1 a 500 linhas | SPEC-024 |
 | CT-194 | Unitário | `document_summary.py`: palavras do resumo 300 a 1000, seção no máximo de 8 mil tokens, junção do último lote, grupos de consolidação e mensagens de progresso | SPEC-024 |

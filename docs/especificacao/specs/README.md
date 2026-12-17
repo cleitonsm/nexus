@@ -36,7 +36,7 @@ Desde a SPEC-020, o ciclo segue as fases F0 a F10 da skill `conducting-nexus-spe
 | SPEC-20261215-020 | Medição contínua de manutenibilidade e portão de qualidade | [`SPEC-020-medicao-continua-de-manutenibilidade.md`](SPEC-020-medicao-continua-de-manutenibilidade.md) | Implementada e validada (2026-12-15) | RF-125 a RF-128, RNF-42 |
 | SPEC-20261215-021 | LangGraph atrás de uma porta e decomposição do chat | [`SPEC-021-langgraph-atras-de-porta-e-decomposicao-do-chat.md`](SPEC-021-langgraph-atras-de-porta-e-decomposicao-do-chat.md) | Implementada e validada (2026-12-16) | RNF-43, RNF-44 |
 | SPEC-20261215-022 | Store NgRx por fatia e fronteiras do frontend | [`SPEC-022-store-ngrx-por-fatia-e-fronteiras-do-frontend.md`](SPEC-022-store-ngrx-por-fatia-e-fronteiras-do-frontend.md) | Rascunho (2026-12-15) | RNF-45 |
-| SPEC-20261215-023 | Hotspots do backend: repositórios, portas e funções complexas | [`SPEC-023-hotspots-do-backend.md`](SPEC-023-hotspots-do-backend.md) | Aprovada (2026-12-17) | RNF-46 |
+| SPEC-20261215-023 | Hotspots do backend: repositórios, portas e funções complexas | [`SPEC-023-hotspots-do-backend.md`](SPEC-023-hotspots-do-backend.md) | Implementada e validada (2026-12-17) | RNF-46 |
 | SPEC-20261215-024 | Testes de fronteira e reforço da mutação | [`SPEC-024-testes-de-fronteira-e-reforco-de-mutacao.md`](SPEC-024-testes-de-fronteira-e-reforco-de-mutacao.md) | Implementada e validada (2026-12-16) | RNF-47 |
 
 ## Status possíveis

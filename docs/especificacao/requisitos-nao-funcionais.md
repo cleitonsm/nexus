@@ -141,6 +141,12 @@ Os RNF-37 a RNF-41 estão na SPEC-018.
 | RNF-43 | `src/application` não importa `langgraph`; o chat e a inferência montam seus fluxos pela porta `WorkflowEngine`, e trocar o orquestrador muda só `infrastructure` e `composition.py` (fecha a ressalva do RNF-11). |
 | RNF-44 | `chat_with_assistant.py` tem WMC ≤ 50 e MI ≥ 20, e nenhuma função do arquivo passa de complexidade ciclomática 10 ou cognitiva 15. |
 
+## Hotspots do backend (SPEC-023)
+
+| ID     | Descrição |
+|--------|-----------|
+| RNF-46 | Nenhum módulo do backend com MI < 10; nenhuma função com complexidade ciclomática > 10 ou cognitiva > 15; duplicação de cada camada ≤ 3%, medida por `scripts/metrics/py_dup.py` sem as migrações Alembic; nenhum import existente quebra. |
+
 ## Testes de fronteira e mutação (SPEC-024)
 
 | ID     | Descrição |

@@ -1,7 +1,7 @@
 # Plano de Implementação — SPEC-023 Hotspots do backend
 
 **Spec**: [SPEC-20261215-023](SPEC-023-hotspots-do-backend.md) (Aprovada em 2026-12-17)
-**Status do plano**: Em andamento
+**Status do plano**: Concluído (2026-12-17)
 **Branch**: `feat/spec-023-hotspots-do-backend` · **Issue**: #81
 **Elaborado com apoio de IA generativa, pendente de revisão do autor**
 
@@ -10,18 +10,18 @@
 | Pacote | Situação | Verificado por |
 |---|---|---|
 | P0 Decisões | Entregue: D1 por agregado, D2 `domain/ports/`, D3 as 28 funções, D4 duplicação sem as migrações (2026-12-17) | `verificar_spec.py --fase aprovada` OK |
-| P1 Linha de base | Pendente | métricas de 2026-12-17, mutação de `document_summary` e `summarize_document`, eventos de auditoria do resumidor |
-| P2 Duplicação sem migrações | Pendente | teste de `py_dup.py` |
-| P3 Portas do domínio | Pendente | CT-185, CT-187 |
-| P4 Repositórios | Pendente | CT-185, CT-186, CT-187 |
-| P5 Funções do domínio (10) | Pendente | CT-185, CT-191 |
-| P6 Funções da aplicação (10) | Pendente | CT-185, CT-190, CT-191 |
-| P7 Funções da infraestrutura e da CLI (8) | Pendente | CT-185 |
-| P8 Duplicação da `api` | Pendente | CT-185, CT-189 |
-| P9 Verificação | Pendente | CT-188, CT-189, CT-191 |
-| P10 Validação | Pendente | todos, com o CT-186 na pilha Docker |
-| P11 Documentação | Pendente | `verificar_spec.py --fase implementada` |
-| P12 PR e merge | Pendente | CI |
+| P1 Linha de base | Entregue: métricas de 2026-12-17 e mutação da SPEC-024 como referência | métricas de 2026-12-17, mutação de `document_summary` e `summarize_document`, eventos de auditoria do resumidor |
+| P2 Duplicação sem migrações | Entregue: `py_dup.py` ignora `alembic/versions` | teste de `py_dup.py` |
+| P3 Portas do domínio | Entregue: `domain/ports/`, 5 módulos | CT-185, CT-187 |
+| P4 Repositórios | Entregue: `repositories/`, 5 módulos | CT-185, CT-186, CT-187 |
+| P5 Funções do domínio (10) | Entregue: um commit por função | CT-185, CT-191 |
+| P6 Funções da aplicação (10) | Entregue: um commit por função | CT-185, CT-190, CT-191 |
+| P7 Funções da infraestrutura e da CLI (8) | Entregue: um commit por função | CT-185 |
+| P8 Duplicação da `api` | Entregue: 5,83% → 2,17% | CT-185, CT-189 |
+| P9 Verificação | Entregue: revisões de arquitetura e RAG sem bloqueante; mutação 92,5% e 88,5% | CT-188, CT-189, CT-191 |
+| P10 Validação | Entregue: `docs/qa/relatorios/2026-12-17-spec-023/`, duas rodadas | todos, com o CT-186 na pilha Docker |
+| P11 Documentação | Entregue | `verificar_spec.py --fase implementada` |
+| P12 PR e merge | Em andamento | CI |
 
 ## 1. Ordem de execução
 
