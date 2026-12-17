@@ -77,29 +77,26 @@ def resolve_document_type(
     )
 
     if suffix:
-        if suffix not in _SUPPORTED_SUFFIXES:
-            return None
-        if not normalized_content_type:
-            return suffix
-        expected_content_types = _SUPPORTED_CONTENT_TYPES_BY_SUFFIX[suffix]
-        if normalized_content_type in expected_content_types:
-            return suffix
-        if normalized_content_type in {
-            "application/octet-stream",
-            "binary/octet-stream",
-        }:
-            return suffix
-        return None
-
+        return _type_by_suffix(suffix, normalized_content_type)
     if not normalized_content_type:
         return None
-
     for (
         candidate_suffix,
         allowed_types,
     ) in _SUPPORTED_CONTENT_TYPES_BY_SUFFIX.items():
         if normalized_content_type in allowed_types:
             return candidate_suffix
+    return None
+
+
+def _type_by_suffix(suffix: str, content_type: str) -> str | None:
+    """Com extensão, o content type só confirma (ou é genérico/ausente)."""
+    if suffix not in _SUPPORTED_SUFFIXES:
+        return None
+    if not content_type or content_type in _SUPPORTED_CONTENT_TYPES_BY_SUFFIX[suffix]:
+        return suffix
+    if content_type in {"application/octet-stream", "binary/octet-stream"}:
+        return suffix
     return None
 
 
