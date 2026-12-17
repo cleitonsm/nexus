@@ -9,7 +9,7 @@ Branch `feat/spec-022-conversations`, commit `b07be8ae`: fatia `conversations`, 
 | CT-180 | Arquivo de fatia ≤ 400 linhas; ciclomática ≤ 10 e cognitiva ≤ 15 | Funções: OK (ciclomática máxima 10, 0 acima de 15). Maior arquivo da store: 322 (`conversations.reducer.ts`) — OK |
 | CT-182 | Build de produção com `strictTemplates` | OK ([log](02-build-producao.log)) |
 | CT-183 | Suíte Playwright completa (28 casos) | 26 passam, 1 pulado; falha só o CT-88 ([log](04-e2e.log)) |
-| CT-184 | Conferência visual: chat: nova conversa, resposta em streaming, cancelar, avaliar, excluir e inferência | ver abaixo |
+| CT-184 | Conferência visual: chat: nova conversa, resposta em streaming, cancelar, avaliar, excluir e inferência | **aprovada** pelo autor |
 
 ## Playwright
 
@@ -18,7 +18,7 @@ Branch `feat/spec-022-conversations`, commit `b07be8ae`: fatia `conversations`, 
 
 ## Conferência visual (CT-184)
 
-A confirmar pelo autor.
+Aprovada pelo autor em 2026-12-17: as telas funcionam como antes. A conferência foi feita no frontend do PR 6 (#90), que contém este PR e os anteriores.
 
 ## Achados
 
