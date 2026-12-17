@@ -1,0 +1,656 @@
+{
+ "total": {
+  "arquivos_producao": 82,
+  "arquivos_teste": 34,
+  "sloc_producao": 8691,
+  "sloc_teste": 3975,
+  "funcoes": 1050,
+  "cc": {
+   "n": 1050,
+   "media": 1.6,
+   "mediana": 1,
+   "p90": 3,
+   "max": 10
+  },
+  "cc_acima_10": 0,
+  "cc_acima_20": 0,
+  "cognitiva_acima_15": 0,
+  "duplicacao_linhas": 12,
+  "duplicacao_pct": 0.14,
+  "violacoes": 0,
+  "dependencias_entre_features": 0
+ },
+ "por_grupo": {
+  "app(raiz)": {
+   "funcoes": 1,
+   "sloc": 73,
+   "cc": {
+    "n": 1,
+    "media": 1,
+    "mediana": 1,
+    "p90": 1,
+    "max": 1
+   },
+   "cc_acima_10": 0,
+   "cognitiva": {
+    "n": 1,
+    "media": 0,
+    "mediana": 0,
+    "p90": 0,
+    "max": 0
+   },
+   "cognitiva_acima_15": 0
+  },
+  "core": {
+   "funcoes": 119,
+   "sloc": 1073,
+   "cc": {
+    "n": 119,
+    "media": 1.72,
+    "mediana": 1,
+    "p90": 4,
+    "max": 8
+   },
+   "cc_acima_10": 0,
+   "cognitiva": {
+    "n": 119,
+    "media": 0.88,
+    "mediana": 0,
+    "p90": 3,
+    "max": 12
+   },
+   "cognitiva_acima_15": 0
+  },
+  "features": {
+   "funcoes": 62,
+   "sloc": 798,
+   "cc": {
+    "n": 62,
+    "media": 1.6,
+    "mediana": 1,
+    "p90": 3,
+    "max": 4
+   },
+   "cc_acima_10": 0,
+   "cognitiva": {
+    "n": 62,
+    "media": 0.87,
+    "mediana": 1,
+    "p90": 2,
+    "max": 5
+   },
+   "cognitiva_acima_15": 0
+  },
+  "pages": {
+   "funcoes": 174,
+   "sloc": 1259,
+   "cc": {
+    "n": 174,
+    "media": 1.68,
+    "mediana": 1,
+    "p90": 3,
+    "max": 7
+   },
+   "cc_acima_10": 0,
+   "cognitiva": {
+    "n": 174,
+    "media": 0.79,
+    "mediana": 0,
+    "p90": 2,
+    "max": 10
+   },
+   "cognitiva_acima_15": 0
+  },
+  "shared": {
+   "funcoes": 151,
+   "sloc": 2055,
+   "cc": {
+    "n": 151,
+    "media": 2.77,
+    "mediana": 2,
+    "p90": 6,
+    "max": 10
+   },
+   "cc_acima_10": 0,
+   "cognitiva": {
+    "n": 151,
+    "media": 1.79,
+    "mediana": 1,
+    "p90": 5,
+    "max": 14
+   },
+   "cognitiva_acima_15": 0
+  },
+  "shell": {
+   "funcoes": 45,
+   "sloc": 323,
+   "cc": {
+    "n": 45,
+    "media": 1.71,
+    "mediana": 1,
+    "p90": 3,
+    "max": 7
+   },
+   "cc_acima_10": 0,
+   "cognitiva": {
+    "n": 45,
+    "media": 0.82,
+    "mediana": 0,
+    "p90": 2,
+    "max": 7
+   },
+   "cognitiva_acima_15": 0
+  },
+  "store": {
+   "funcoes": 496,
+   "sloc": 3059,
+   "cc": {
+    "n": 496,
+    "media": 1.17,
+    "mediana": 1,
+    "p90": 2,
+    "max": 7
+   },
+   "cc_acima_10": 0,
+   "cognitiva": {
+    "n": 496,
+    "media": 0.29,
+    "mediana": 0,
+    "p90": 1,
+    "max": 9
+   },
+   "cognitiva_acima_15": 0
+  },
+  "src(raiz)": {
+   "funcoes": 2,
+   "sloc": 51,
+   "cc": {
+    "n": 2,
+    "media": 1,
+    "mediana": 1,
+    "p90": 1,
+    "max": 1
+   },
+   "cc_acima_10": 0,
+   "cognitiva": {
+    "n": 2,
+    "media": 0,
+    "mediana": 0,
+    "p90": 0,
+    "max": 0
+   },
+   "cognitiva_acima_15": 0
+  }
+ },
+ "martin": [
+  {
+   "pacote": "app(raiz)",
+   "arquivos": 2,
+   "ca": 1,
+   "ce": 12,
+   "I": 0.923
+  },
+  {
+   "pacote": "core/auth",
+   "arquivos": 8,
+   "ca": 12,
+   "ce": 2,
+   "I": 0.143
+  },
+  {
+   "pacote": "core/services",
+   "arquivos": 4,
+   "ca": 7,
+   "ce": 3,
+   "I": 0.3
+  },
+  {
+   "pacote": "features/assistants",
+   "arquivos": 3,
+   "ca": 1,
+   "ce": 8,
+   "I": 0.889
+  },
+  {
+   "pacote": "features/home",
+   "arquivos": 1,
+   "ca": 1,
+   "ce": 2,
+   "I": 0.667
+  },
+  {
+   "pacote": "pages",
+   "arquivos": 7,
+   "ca": 1,
+   "ce": 24,
+   "I": 0.96
+  },
+  {
+   "pacote": "shared/assistants",
+   "arquivos": 1,
+   "ca": 4,
+   "ce": 3,
+   "I": 0.429
+  },
+  {
+   "pacote": "shared/audit",
+   "arquivos": 3,
+   "ca": 1,
+   "ce": 1,
+   "I": 0.5
+  },
+  {
+   "pacote": "shared/chat",
+   "arquivos": 1,
+   "ca": 1,
+   "ce": 2,
+   "I": 0.667
+  },
+  {
+   "pacote": "shared/dialogs",
+   "arquivos": 2,
+   "ca": 1,
+   "ce": 0,
+   "I": 0
+  },
+  {
+   "pacote": "shared/documents",
+   "arquivos": 2,
+   "ca": 9,
+   "ce": 1,
+   "I": 0.1
+  },
+  {
+   "pacote": "shared/groups",
+   "arquivos": 2,
+   "ca": 1,
+   "ce": 1,
+   "I": 0.5
+  },
+  {
+   "pacote": "shared/home",
+   "arquivos": 1,
+   "ca": 3,
+   "ce": 1,
+   "I": 0.25
+  },
+  {
+   "pacote": "shared/icons",
+   "arquivos": 2,
+   "ca": 1,
+   "ce": 0,
+   "I": 0
+  },
+  {
+   "pacote": "shared/llm",
+   "arquivos": 1,
+   "ca": 4,
+   "ce": 1,
+   "I": 0.2
+  },
+  {
+   "pacote": "shared/models",
+   "arquivos": 2,
+   "ca": 37,
+   "ce": 0,
+   "I": 0
+  },
+  {
+   "pacote": "shared/pipes",
+   "arquivos": 2,
+   "ca": 1,
+   "ce": 0,
+   "I": 0
+  },
+  {
+   "pacote": "shared/summarizer",
+   "arquivos": 1,
+   "ca": 2,
+   "ce": 1,
+   "I": 0.333
+  },
+  {
+   "pacote": "shared/tooltip",
+   "arquivos": 2,
+   "ca": 1,
+   "ce": 0,
+   "I": 0
+  },
+  {
+   "pacote": "shell",
+   "arquivos": 2,
+   "ca": 1,
+   "ce": 11,
+   "I": 0.917
+  },
+  {
+   "pacote": "src(raiz)",
+   "arquivos": 2,
+   "ca": 0,
+   "ce": 19,
+   "I": 1
+  },
+  {
+   "pacote": "store",
+   "arquivos": 31,
+   "ca": 15,
+   "ce": 15,
+   "I": 0.5
+  }
+ ],
+ "violacoes": [],
+ "duplicacao_por_arquivo": [
+  [
+   "src/app/pages/feedback-page.component.ts",
+   6
+  ],
+  [
+   "src/app/pages/usage-page.component.ts",
+   6
+  ]
+ ],
+ "top_cc": [
+  {
+   "arquivo": "src/app/shared/documents/document-lifecycle.ts",
+   "pacote": "shared/documents",
+   "funcao": "describeApiError",
+   "linha": 103,
+   "linhas": 19,
+   "cc": 10,
+   "cognitiva": 8,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/llm/llm-config.ts",
+   "pacote": "shared/llm",
+   "funcao": "modelsFromRows",
+   "linha": 67,
+   "linhas": 35,
+   "cc": 10,
+   "cognitiva": 14,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/llm/llm-config.ts",
+   "pacote": "shared/llm",
+   "funcao": "parseConflict",
+   "linha": 202,
+   "linhas": 20,
+   "cc": 10,
+   "cognitiva": 7,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/models/server-sent-events.ts",
+   "pacote": "shared/models",
+   "funcao": "toEvent",
+   "linha": 73,
+   "linhas": 21,
+   "cc": 10,
+   "cognitiva": 6,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/summarizer/summarizer.ts",
+   "pacote": "shared/summarizer",
+   "funcao": "stageLabel",
+   "linha": 24,
+   "linhas": 20,
+   "cc": 10,
+   "cognitiva": 5,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/home/home-assistants.ts",
+   "pacote": "shared/home",
+   "funcao": "withPinned",
+   "linha": 82,
+   "linhas": 35,
+   "cc": 9,
+   "cognitiva": 9,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/llm/llm-config.ts",
+   "pacote": "shared/llm",
+   "funcao": "retrievalInputFrom",
+   "linha": 265,
+   "linhas": 31,
+   "cc": 9,
+   "cognitiva": 8,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/models/server-sent-events.ts",
+   "pacote": "shared/models",
+   "funcao": "parseEventBlock",
+   "linha": 45,
+   "linhas": 27,
+   "cc": 9,
+   "cognitiva": 12,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/core/auth/auth.service.ts",
+   "pacote": "core/auth",
+   "funcao": "renew",
+   "linha": 116,
+   "linhas": 26,
+   "cc": 8,
+   "cognitiva": 12,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/core/auth/oidc-client.ts",
+   "pacote": "core/auth",
+   "funcao": "requestTokens",
+   "linha": 145,
+   "linhas": 27,
+   "cc": 8,
+   "cognitiva": 8,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/documents/index-status.ts",
+   "pacote": "shared/documents",
+   "funcao": "indexNotices",
+   "linha": 26,
+   "linhas": 44,
+   "cc": 8,
+   "cognitiva": 7,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/home/home-assistants.ts",
+   "pacote": "shared/home",
+   "funcao": "resolveHomeCards",
+   "linha": 33,
+   "linhas": 27,
+   "cc": 8,
+   "cognitiva": 6,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/home/home-assistants.ts",
+   "pacote": "shared/home",
+   "funcao": "toggleAssistant",
+   "linha": 154,
+   "linhas": 15,
+   "cc": 8,
+   "cognitiva": 7,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/core/auth/oidc-client.ts",
+   "pacote": "core/auth",
+   "funcao": "completeLogin",
+   "linha": 81,
+   "linhas": 22,
+   "cc": 7,
+   "cognitiva": 6,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/pages/chat-page.component.ts",
+   "pacote": "pages",
+   "funcao": "sendQuestion",
+   "linha": 222,
+   "linhas": 41,
+   "cc": 7,
+   "cognitiva": 7,
+   "tipo": "MethodDeclaration"
+  }
+ ],
+ "top_cognitiva": [
+  {
+   "arquivo": "src/app/shared/llm/llm-config.ts",
+   "pacote": "shared/llm",
+   "funcao": "modelsFromRows",
+   "linha": 67,
+   "linhas": 35,
+   "cc": 10,
+   "cognitiva": 14,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/core/auth/auth.service.ts",
+   "pacote": "core/auth",
+   "funcao": "renew",
+   "linha": 116,
+   "linhas": 26,
+   "cc": 8,
+   "cognitiva": 12,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/models/server-sent-events.ts",
+   "pacote": "shared/models",
+   "funcao": "parseEventBlock",
+   "linha": 45,
+   "linhas": 27,
+   "cc": 9,
+   "cognitiva": 12,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/core/auth/auth.interceptor.ts",
+   "pacote": "core/auth",
+   "funcao": "authInterceptor",
+   "linha": 17,
+   "linhas": 32,
+   "cc": 2,
+   "cognitiva": 10,
+   "tipo": "ArrowFunction"
+  },
+  {
+   "arquivo": "src/app/pages/chat-page.component.ts",
+   "pacote": "pages",
+   "funcao": "constructor",
+   "linha": 158,
+   "linhas": 31,
+   "cc": 1,
+   "cognitiva": 10,
+   "tipo": "Constructor"
+  },
+  {
+   "arquivo": "src/app/shared/home/home-assistants.ts",
+   "pacote": "shared/home",
+   "funcao": "withPinned",
+   "linha": 82,
+   "linhas": 35,
+   "cc": 9,
+   "cognitiva": 9,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/store/nexus.reducer.ts",
+   "pacote": "store",
+   "funcao": "<anonima>",
+   "linha": 327,
+   "linhas": 26,
+   "cc": 2,
+   "cognitiva": 9,
+   "tipo": "ArrowFunction"
+  },
+  {
+   "arquivo": "src/app/core/auth/oidc-client.ts",
+   "pacote": "core/auth",
+   "funcao": "requestTokens",
+   "linha": 145,
+   "linhas": 27,
+   "cc": 8,
+   "cognitiva": 8,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/documents/document-lifecycle.ts",
+   "pacote": "shared/documents",
+   "funcao": "describeApiError",
+   "linha": 103,
+   "linhas": 19,
+   "cc": 10,
+   "cognitiva": 8,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/llm/llm-config.ts",
+   "pacote": "shared/llm",
+   "funcao": "retrievalInputFrom",
+   "linha": 265,
+   "linhas": 31,
+   "cc": 9,
+   "cognitiva": 8,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/core/auth/pkce.ts",
+   "pacote": "core/auth",
+   "funcao": "randomString",
+   "linha": 17,
+   "linhas": 15,
+   "cc": 5,
+   "cognitiva": 7,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/pages/chat-page.component.ts",
+   "pacote": "pages",
+   "funcao": "sendQuestion",
+   "linha": 222,
+   "linhas": 41,
+   "cc": 7,
+   "cognitiva": 7,
+   "tipo": "MethodDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/audit/assistant-update-summary.ts",
+   "pacote": "shared/audit",
+   "funcao": "assistantUpdateSummary",
+   "linha": 15,
+   "linhas": 20,
+   "cc": 6,
+   "cognitiva": 7,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/documents/index-status.ts",
+   "pacote": "shared/documents",
+   "funcao": "indexNotices",
+   "linha": 26,
+   "linhas": 44,
+   "cc": 8,
+   "cognitiva": 7,
+   "tipo": "FunctionDeclaration"
+  },
+  {
+   "arquivo": "src/app/shared/home/home-assistants.ts",
+   "pacote": "shared/home",
+   "funcao": "toggleAssistant",
+   "linha": 154,
+   "linhas": 15,
+   "cc": 8,
+   "cognitiva": 7,
+   "tipo": "FunctionDeclaration"
+  }
+ ]
+}
