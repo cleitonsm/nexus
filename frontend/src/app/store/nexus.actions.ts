@@ -12,7 +12,6 @@ import {
   IndexStatus,
   ReindexJob,
   FeedbackReview,
-  HomeAssistants,
   MessageFeedback,
   UsageLimits,
   UsageReport
@@ -53,14 +52,6 @@ export const nexusActions = createActionGroup({
      */
     "Apply Default Assistant": props<{ assistantId: string }>(),
 
-    "Load Home Assistants": emptyProps(),
-    "Load Home Assistants Success": props<{ homeAssistants: HomeAssistants }>(),
-    "Load Home Assistants Failure": props<{ error: string }>(),
-    "Open Home Assistants Dialog": emptyProps(),
-    "Close Home Assistants Dialog": emptyProps(),
-    "Save Home Assistants": props<{ assistantIds: string[]; defaultAssistantId: string }>(),
-    "Save Home Assistants Success": props<{ homeAssistants: HomeAssistants }>(),
-    "Save Home Assistants Failure": props<{ error: string }>(),
 
     "Create Conversation": props<{ assistantId: string }>(),
     "Create Conversation Success": props<{ assistantId: string; conversation: Conversation }>(),

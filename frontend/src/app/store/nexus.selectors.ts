@@ -1,11 +1,11 @@
 import { createFeatureSelector, createSelector } from "@ngrx/store";
 
-import { resolveHomeCards } from "../shared/home/home-assistants";
 import { Citation } from "../shared/models/nexus.models";
 import { NexusState, nexusFeatureKey } from "./nexus.reducer";
 
 /** SPEC-022: o erro e o aviso gerais moram na fatia ``ui``; os nomes continuam aqui. */
 export { selectError, selectNotice } from "./ui/ui.selectors";
+export { selectHomeAssistantsDialog, selectHomeCards } from "./home/home.selectors";
 
 export const selectNexusState = createFeatureSelector<NexusState>(nexusFeatureKey);
 
@@ -130,13 +130,3 @@ export const selectUsageReport = createSelector(selectNexusState, (state) => sta
 export const selectUsageLimits = createSelector(selectNexusState, (state) => state.usageLimits);
 
 
-/** SPEC-016 (RF-104): cartoes da tela inicial, padrao primeiro. */
-export const selectHomeCards = createSelector(selectNexusState, (state) =>
-  resolveHomeCards(state.assistants, state.homeAssistants)
-);
-
-export const selectHomeAssistantsDialog = createSelector(selectNexusState, (state) => ({
-  open: state.homeAssistantsDialogOpen,
-  saving: state.loading.saveHomeAssistants,
-  error: state.homeAssistantsError
-}));

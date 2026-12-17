@@ -36,6 +36,7 @@ import {
   selectSummaryDocuments
 } from "../store/summarizer.selectors";
 import { selectMenu } from "../store/auth.selectors";
+import { homeActions } from "../store/home/home.actions";
 import { nexusActions } from "../store/nexus.actions";
 import {
   selectActiveAssistantId,
@@ -433,15 +434,15 @@ export class ChatPageComponent implements AfterViewChecked, OnDestroy {
   }
 
   protected openHomeAssistantsDialog(): void {
-    this.store.dispatch(nexusActions.openHomeAssistantsDialog());
+    this.store.dispatch(homeActions.openHomeAssistantsDialog());
   }
 
   protected closeHomeAssistantsDialog(): void {
-    this.store.dispatch(nexusActions.closeHomeAssistantsDialog());
+    this.store.dispatch(homeActions.closeHomeAssistantsDialog());
   }
 
   protected saveHomeAssistants(choice: { assistantIds: string[]; defaultAssistantId: string }): void {
-    this.store.dispatch(nexusActions.saveHomeAssistants(choice));
+    this.store.dispatch(homeActions.saveHomeAssistants(choice));
   }
 
   protected selectAssistantCard(assistantId: string): void {
