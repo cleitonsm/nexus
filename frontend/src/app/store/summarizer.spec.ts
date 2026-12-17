@@ -11,7 +11,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NexusApiService } from "../core/services/nexus-api.service";
 import { SummaryDocument } from "../shared/models/nexus.models";
 import { SUMMARY_POLL_INTERVAL_MS } from "../shared/summarizer/summarizer";
-import { nexusActions } from "./nexus.actions";
+import { conversationsActions } from "./conversations/conversations.actions";
 import { summarizerActions } from "./summarizer.actions";
 import {
   loadSummaryDocumentEffect,
@@ -90,7 +90,7 @@ describe("summarizer effects (CT-150)", () => {
     const received = collect(uploadSummaryDocumentEffect(actions as unknown as Actions, api));
     actions.next(summarizerActions.uploadDocument({ conversationId: null, assistantId: "sys", file: FILE }));
     expect(received.map((action) => (action as { type: string }).type)).toEqual([
-      nexusActions.createConversationSuccess.type,
+      conversationsActions.createConversationSuccess.type,
       summarizerActions.uploadDocumentSuccess.type
     ]);
     expect(api.uploadConversationDocument).toHaveBeenCalledWith("nova", FILE);
@@ -150,6 +150,6 @@ describe("summarizer effects (CT-150)", () => {
     actions.next(ready("resumindo"));
     actions.next(ready("pronto"));
     actions.next(ready(null));
-    expect(received).toEqual([nexusActions.loadConversation({ conversationId: "c1" })]);
+    expect(received).toEqual([conversationsActions.loadConversation({ conversationId: "c1" })]);
   });
 });

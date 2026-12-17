@@ -28,9 +28,11 @@ import {
   selectLlmSavedCount,
   selectLlmTestResult
 } from "../store/llm-config.selectors";
-import { nexusActions } from "../store/nexus.actions";
-import { selectAssistants } from "../store/nexus.selectors";
-import { assistantsActions } from "../store/assistants/assistants.actions";
+import {
+  assistantsActions,
+  conversationsActions,
+  selectAssistants
+} from "../store";
 
 const EMPTY_ROW: ModelRow = { name: "", inputPrice: "", outputPrice: "" };
 

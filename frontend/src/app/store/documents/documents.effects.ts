@@ -17,7 +17,7 @@ import {
 import { DocumentsApiService } from "../../core/services/documents-api.service";
 import { DOCUMENT_POLL_INTERVAL_MS, describeApiError, hasDocumentsInProgress } from "../../shared/documents/document-lifecycle";
 import { INDEX_POLL_INTERVAL_MS, isReindexRunning } from "../../shared/documents/index-status";
-import { selectActiveAssistantId } from "../nexus.selectors";
+import { selectActiveAssistantId } from "../conversations/conversations.selectors";
 import { documentsActions } from "./documents.actions";
 
 function resolveError(error: unknown): string {

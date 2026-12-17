@@ -4,7 +4,7 @@ import {
   DocumentAccess,
   IndexStatus
 } from "../../shared/models/nexus.models";
-import { nexusActions } from "../nexus.actions";
+import { conversationsActions } from "../conversations/conversations.actions";
 import { documentsActions } from "./documents.actions";
 import { assistantsActions } from "../assistants/assistants.actions";
 

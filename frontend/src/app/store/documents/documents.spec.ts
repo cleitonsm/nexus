@@ -6,8 +6,8 @@ import "@angular/compiler";
 import { describe, expect, it } from "vitest";
 
 import { DocumentAccess, IndexStatus } from "../../shared/models/nexus.models";
-import { nexusActions } from "../nexus.actions";
-import { initialNexusState } from "../nexus.reducer";
+import { conversationsActions } from "../conversations/conversations.actions";
+import { initialConversationsState } from "../conversations/conversations.reducer";
 import { initialUiState, uiReducer } from "../ui/ui.reducer";
 import { documentsActions } from "./documents.actions";
 import { DocumentsState, documentsReducer, initialDocumentsState } from "./documents.reducer";
@@ -15,7 +15,7 @@ import { selectActiveDocumentAccess, selectActiveIndexStatus } from "./documents
 import { assistantsActions } from "../assistants/assistants.actions";
 
 function withActive(activeAssistantId: string | null, documents: DocumentsState) {
-  return { nexus: { ...initialNexusState, activeAssistantId }, documents };
+  return { conversations: { ...initialConversationsState, activeAssistantId }, documents };
 }
 
 describe("document access (SPEC-004)", () => {

@@ -13,9 +13,12 @@ import {
   profileFieldLength,
   profileInputFrom
 } from "../../shared/assistants/assistant-profile";
-import { nexusActions } from "../../store/nexus.actions";
-import { selectAssistants, selectLoadingState } from "../../store/nexus.selectors";
-import { assistantsActions } from "../../store/assistants/assistants.actions";
+import {
+  assistantsActions,
+  conversationsActions,
+  selectAssistants,
+  selectLoadingState
+} from "../../store";
 
 const EMPTY_DRAFT: AssistantProfileDraft = { name: "", description: "", initialPrompt: "" };
 

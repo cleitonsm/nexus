@@ -5,8 +5,8 @@ import { catchError, filter, map, of, switchMap, withLatestFrom } from "rxjs";
 
 import { HomeApiService } from "../../core/services/home-api.service";
 import { describeApiError } from "../../shared/documents/document-lifecycle";
-import { nexusActions } from "../nexus.actions";
-import { selectActiveAssistantId, selectCurrentConversationId } from "../nexus.selectors";
+import { conversationsActions } from "../conversations/conversations.actions";
+import { selectActiveAssistantId, selectCurrentConversationId } from "../conversations/conversations.selectors";
 import { homeActions } from "./home.actions";
 import { selectHomeCards } from "./home.selectors";
 import { assistantsActions } from "../assistants/assistants.actions";
@@ -90,7 +90,7 @@ export const applyDefaultAssistantEffect = createEffect(
         }
         return action.type === homeActions.saveHomeAssistantsSuccess.type || activeId === null;
       }),
-      map(([, cards]) => nexusActions.applyDefaultAssistant({ assistantId: cards.defaultId! }))
+      map(([, cards]) => conversationsActions.applyDefaultAssistant({ assistantId: cards.defaultId! }))
     ),
   { functional: true }
 );

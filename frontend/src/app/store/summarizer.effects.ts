@@ -22,7 +22,7 @@ import {
   describeSummarizerError,
   isFinalStage
 } from "../shared/summarizer/summarizer";
-import { nexusActions } from "./nexus.actions";
+import { conversationsActions } from "./conversations/conversations.actions";
 import { summarizerActions } from "./summarizer.actions";
 import { selectSummaryDocuments } from "./summarizer.selectors";
 
@@ -57,7 +57,7 @@ export const uploadSummaryDocumentEffect = createEffect(
           : api.createConversation({ assistant_id: assistantId }).pipe(
               mergeMap((conversation) =>
                 concat(
-                  of(nexusActions.createConversationSuccess({ assistantId, conversation })),
+                  of(conversationsActions.createConversationSuccess({ assistantId, conversation })),
                   upload(conversation.id)
                 )
               )
@@ -135,7 +135,7 @@ export const reloadMessagesWhenSummaryReadyEffect = createEffect(
         ({ document, previousStage }) =>
           document?.stage === "pronto" && previousStage !== null && previousStage !== "pronto"
       ),
-      map(({ conversationId }) => nexusActions.loadConversation({ conversationId }))
+      map(({ conversationId }) => conversationsActions.loadConversation({ conversationId }))
     ),
   { functional: true }
 );

@@ -1,12 +1,10 @@
 import { Injectable } from "@angular/core";
-import { HttpClient, HttpEventType, HttpParams } from "@angular/common/http";
-import { Observable, filter, mergeMap } from "rxjs";
+import { HttpClient } from "@angular/common/http";
+import { Observable } from "rxjs";
 
 import {
-  Assistant,
   AssistantLlm,
   AssistantLlmInput,
-  AssistantProfileInput,
   AssistantRetrieval,
   AssistantRetrievalInput,
   DefaultChangeImpact,
@@ -15,38 +13,10 @@ import {
   LlmCredentialList,
   LlmCredentialOption,
   LlmCredentialTestResult,
-  AuditEvent,
-  AuditFilters,
-  ChatResponse,
-  ChatStreamEvent,
-  Conversation,
-  ConversationDetail,
-  DocumentAccess,
-  IndexStatus,
-  ReindexJob,
-  FeedbackRating,
-  FeedbackReview,
   SummarizerInfo,
-  SummaryDocument,
-  MessageFeedback,
-  UsageLimits,
-  UsageReport
+  SummaryDocument
 } from "../../shared/models/nexus.models";
-import { ServerSentEventsReader } from "../../shared/models/server-sent-events";
 import { SessionUser } from "../auth/auth.models";
-
-interface CreateConversationPayload {
-  assistant_id: string;
-}
-
-interface ChatPayload {
-  question: string;
-  top_k: number;
-}
-
-interface InferAssistantPayload {
-  question: string;
-}
 
 @Injectable({ providedIn: "root" })
 export class NexusApiService {
@@ -58,17 +28,6 @@ export class NexusApiService {
     return this.http.get<SessionUser>(`${this.baseUrl}/me`);
   }
 
-  /** PC-D6: grupos do Keycloak (administrador e curador); 503 sem a lista. */
-  /** PC-D5: conversas anteriores a autenticacao (so administrador). */
-  inferAssistant(question: string): Observable<{ assistant_id: string | null }> {
-    const payload: InferAssistantPayload = { question };
-    return this.http.post<{ assistant_id: string | null }>(
-      `${this.baseUrl}/assistants/infer`,
-      payload
-    );
-  }
-
-  /** SPEC-017: substitui nome, descricao e prompt. */
   /** SPEC-018 (RF-119): finalidade e limites do resumidor. */
   getSummarizer(): Observable<SummarizerInfo> {
     return this.http.get<SummarizerInfo>(`${this.baseUrl}/summarizer`);
@@ -98,75 +57,6 @@ export class NexusApiService {
     );
   }
 
-  createConversation(payload: CreateConversationPayload): Observable<Conversation> {
-    return this.http.post<Conversation>(`${this.baseUrl}/conversations`, payload);
-  }
-
-  deleteConversation(conversationId: string): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/conversations/${conversationId}`);
-  }
-
-  getConversation(conversationId: string): Observable<ConversationDetail> {
-    return this.http.get<ConversationDetail>(
-      `${this.baseUrl}/conversations/${conversationId}`
-    );
-  }
-
-  listAssistantConversations(assistantId: string): Observable<Conversation[]> {
-    return this.http.get<Conversation[]>(
-      `${this.baseUrl}/assistants/${assistantId}/conversations`
-    );
-  }
-
-  sendChatMessage(conversationId: string, payload: ChatPayload): Observable<ChatResponse> {
-    return this.http.post<ChatResponse>(
-      `${this.baseUrl}/conversations/${conversationId}/chat`,
-      payload
-    );
-  }
-
-  /**
-   * RF-58: Server-Sent Events lidos pelo progresso do HttpClient, para que o
-   * interceptor de autenticacao continue valendo. Cada leitura entrega so os
-   * eventos completos ainda nao vistos.
-   */
-  streamChatMessage(conversationId: string, payload: ChatPayload): Observable<ChatStreamEvent> {
-    const reader = new ServerSentEventsReader();
-    return this.http
-      .post(`${this.baseUrl}/conversations/${conversationId}/chat/stream`, payload, {
-        observe: "events",
-        reportProgress: true,
-        responseType: "text",
-        headers: { Accept: "text/event-stream" }
-      })
-      .pipe(
-        filter(
-          (event) =>
-            event.type === HttpEventType.DownloadProgress ||
-            event.type === HttpEventType.Response
-        ),
-        mergeMap((event) =>
-          event.type === HttpEventType.Response
-            ? reader.finish(event.body ?? "")
-            : reader.read((event as { partialText?: string }).partialText ?? "")
-        )
-      );
-  }
-
-  /** RF-61: so quem fez a pergunta avalia; a ultima avaliacao vale. */
-  submitFeedback(
-    messageId: string,
-    rating: FeedbackRating,
-    comment: string | null
-  ): Observable<MessageFeedback> {
-    return this.http.post<MessageFeedback>(`${this.baseUrl}/messages/${messageId}/feedback`, {
-      rating,
-      comment
-    });
-  }
-
-  /** RN-33: avaliacoes negativas para o curador. */
-  /** Itens validados no formato JSONL do conjunto de referencia (SPEC-001). */
   // SPEC-013: credenciais de LLM (so administrador).
   listLlmCredentials(): Observable<LlmCredentialList> {
     return this.http.get<LlmCredentialList>(`${this.baseUrl}/admin/llm-credentials`);

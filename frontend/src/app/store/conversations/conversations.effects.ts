@@ -1,40 +1,28 @@
 import { inject } from "@angular/core";
 import { Router } from "@angular/router";
 import { Actions, createEffect, ofType } from "@ngrx/effects";
-import { Action, Store } from "@ngrx/store";
+import { Action } from "@ngrx/store";
 import {
   EMPTY,
   catchError,
   concat,
   defer,
-  exhaustMap,
   filter,
   map,
   mergeMap,
   of,
-  scan,
   switchMap,
   takeUntil,
-  tap,
-  timer,
-  withLatestFrom
+  tap
 } from "rxjs";
 
-import { NexusApiService } from "../core/services/nexus-api.service";
-import {
-  DOCUMENT_POLL_INTERVAL_MS,
-  describeApiError,
-  hasDocumentsInProgress
-} from "../shared/documents/document-lifecycle";
-import { describeProfileError } from "../shared/assistants/assistant-profile";
-import { describeChatError } from "../shared/chat/chat-stream";
-import { INDEX_POLL_INTERVAL_MS, isReindexRunning } from "../shared/documents/index-status";
-import { Conversation } from "../shared/models/nexus.models";
-import { chatStreamActions, interruptedChatActions, isTerminal } from "./chat-stream-flow";
-import { nexusActions } from "./nexus.actions";
-import { selectActiveAssistantId, selectCurrentConversationId } from "./nexus.selectors";
-import { documentsActions } from "./documents/documents.actions";
-import { assistantsActions } from "./assistants/assistants.actions";
+import { ConversationsApiService } from "../../core/services/conversations-api.service";
+import { describeApiError } from "../../shared/documents/document-lifecycle";
+import { describeChatError } from "../../shared/chat/chat-stream";
+import { Conversation } from "../../shared/models/nexus.models";
+import { chatStreamActions, interruptedChatActions, isTerminal } from "../chat-stream-flow";
+import { conversationsActions } from "./conversations.actions";
+import { assistantsActions } from "../assistants/assistants.actions";
 
 function resolveError(error: unknown): string {
   return describeApiError(error);
@@ -45,7 +33,7 @@ export const selectCreatedAssistantEffect = createEffect(
   (actions$ = inject(Actions)) =>
     actions$.pipe(
       ofType(assistantsActions.createAssistantSuccess),
-      map(({ assistant }) => nexusActions.selectAssistant({ assistantId: assistant.id }))
+      map(({ assistant }) => conversationsActions.selectAssistant({ assistantId: assistant.id }))
     ),
   { functional: true }
 );
@@ -59,9 +47,9 @@ export const navigateToChatEffect = createEffect(
   (actions$ = inject(Actions), router = inject(Router)) =>
     actions$.pipe(
       ofType(
-        nexusActions.selectAssistant,
-        nexusActions.selectConversation,
-        nexusActions.createConversationSuccess
+        conversationsActions.selectAssistant,
+        conversationsActions.selectConversation,
+        conversationsActions.createConversationSuccess
       ),
       filter(() => !isChatUrl(router.url)),
       tap(() => void router.navigateByUrl("/chat"))
@@ -75,14 +63,14 @@ function isChatUrl(url: string): boolean {
 }
 
 export const createConversationEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
+  (actions$ = inject(Actions), api = inject(ConversationsApiService)) =>
     actions$.pipe(
-      ofType(nexusActions.createConversation),
+      ofType(conversationsActions.createConversation),
       switchMap(({ assistantId }) =>
         api.createConversation({ assistant_id: assistantId }).pipe(
-          map((conversation) => nexusActions.createConversationSuccess({ assistantId, conversation })),
+          map((conversation) => conversationsActions.createConversationSuccess({ assistantId, conversation })),
           catchError((error) =>
-            of(nexusActions.createConversationFailure({ error: resolveError(error) }))
+            of(conversationsActions.createConversationFailure({ error: resolveError(error) }))
           )
         )
       )
@@ -93,23 +81,23 @@ export const createConversationEffect = createEffect(
 export const selectAssistantEffect = createEffect(
   (actions$ = inject(Actions)) =>
     actions$.pipe(
-      ofType(nexusActions.selectAssistant, nexusActions.applyDefaultAssistant),
-      map(({ assistantId }) => nexusActions.loadAssistantConversations({ assistantId }))
+      ofType(conversationsActions.selectAssistant, conversationsActions.applyDefaultAssistant),
+      map(({ assistantId }) => conversationsActions.loadAssistantConversations({ assistantId }))
     ),
   { functional: true }
 );
 
 export const loadAssistantConversationsEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
+  (actions$ = inject(Actions), api = inject(ConversationsApiService)) =>
     actions$.pipe(
-      ofType(nexusActions.loadAssistantConversations),
+      ofType(conversationsActions.loadAssistantConversations),
       switchMap(({ assistantId }) =>
         api.listAssistantConversations(assistantId).pipe(
           map((conversations) =>
-            nexusActions.loadAssistantConversationsSuccess({ assistantId, conversations })
+            conversationsActions.loadAssistantConversationsSuccess({ assistantId, conversations })
           ),
           catchError((error) =>
-            of(nexusActions.loadAssistantConversationsFailure({ error: resolveError(error) }))
+            of(conversationsActions.loadAssistantConversationsFailure({ error: resolveError(error) }))
           )
         )
       )
@@ -118,14 +106,14 @@ export const loadAssistantConversationsEffect = createEffect(
 );
 
 export const deleteConversationEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
+  (actions$ = inject(Actions), api = inject(ConversationsApiService)) =>
     actions$.pipe(
-      ofType(nexusActions.deleteConversation),
+      ofType(conversationsActions.deleteConversation),
       switchMap(({ assistantId, conversationId }) =>
         api.deleteConversation(conversationId).pipe(
-          map(() => nexusActions.deleteConversationSuccess({ assistantId, conversationId })),
+          map(() => conversationsActions.deleteConversationSuccess({ assistantId, conversationId })),
           catchError((error) =>
-            of(nexusActions.deleteConversationFailure({ error: resolveError(error) }))
+            of(conversationsActions.deleteConversationFailure({ error: resolveError(error) }))
           )
         )
       )
@@ -134,19 +122,19 @@ export const deleteConversationEffect = createEffect(
 );
 
 export const loadConversationEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
+  (actions$ = inject(Actions), api = inject(ConversationsApiService)) =>
     actions$.pipe(
-      ofType(nexusActions.loadConversation),
+      ofType(conversationsActions.loadConversation),
       switchMap(({ conversationId }) =>
         api.getConversation(conversationId).pipe(
           map((detail) =>
-            nexusActions.loadConversationSuccess({
+            conversationsActions.loadConversationSuccess({
               conversationId,
               messages: detail.messages
             })
           ),
           catchError((error) =>
-            of(nexusActions.loadConversationFailure({ error: resolveError(error) }))
+            of(conversationsActions.loadConversationFailure({ error: resolveError(error) }))
           )
         )
       )
@@ -156,27 +144,27 @@ export const loadConversationEffect = createEffect(
 
 /** ``mergeMap``: varios arquivos selecionados de uma vez sao todos enviados. */
 export const inferAssistantAndSendEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
+  (actions$ = inject(Actions), api = inject(ConversationsApiService)) =>
     actions$.pipe(
-      ofType(nexusActions.inferAssistantAndSend),
+      ofType(conversationsActions.inferAssistantAndSend),
       switchMap(({ question, topK }) =>
         api.inferAssistant(question).pipe(
           mergeMap(({ assistant_id: assistantId }) => {
             if (!assistantId) {
               return of(
-                nexusActions.inferAssistantAndSendFailure({
+                conversationsActions.inferAssistantAndSendFailure({
                   error: "Nao foi possivel inferir um assistente para esta pergunta."
                 })
               );
             }
             return of(
-              nexusActions.inferAssistantAndSendSuccess({
+              conversationsActions.inferAssistantAndSendSuccess({
                 assistantId,
                 question,
                 topK
               }),
-              nexusActions.selectAssistant({ assistantId }),
-              nexusActions.sendChatQuestion({
+              conversationsActions.selectAssistant({ assistantId }),
+              conversationsActions.sendChatQuestion({
                 assistantId,
                 conversationId: null,
                 question,
@@ -185,7 +173,7 @@ export const inferAssistantAndSendEffect = createEffect(
             );
           }),
           catchError((error) =>
-            of(nexusActions.inferAssistantAndSendFailure({ error: resolveError(error) }))
+            of(conversationsActions.inferAssistantAndSendFailure({ error: resolveError(error) }))
           )
         )
       )
@@ -194,16 +182,16 @@ export const inferAssistantAndSendEffect = createEffect(
 );
 
 export const sendChatQuestionEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
+  (actions$ = inject(Actions), api = inject(ConversationsApiService)) =>
     actions$.pipe(
-      ofType(nexusActions.sendChatQuestion),
+      ofType(conversationsActions.sendChatQuestion),
       switchMap(({ assistantId, conversationId, question, topK }) => {
         // RF-58: a pergunta aparece ja; a resposta chega em partes.
         let terminal = false;
         let cancelled = false;
         let createdConversation: Conversation | null = null;
         const cancel$ = actions$.pipe(
-          ofType(nexusActions.cancelChatStream),
+          ofType(conversationsActions.cancelChatStream),
           tap(() => (cancelled = true))
         );
         const stream = (targetConversationId: string, onDone: Action[] = []) =>
@@ -219,7 +207,7 @@ export const sendChatQuestionEffect = createEffect(
               // que a recarga das mensagens nao duplique a pergunta exibida.
               mergeMap((conversation) =>
                 stream(conversation.id, [
-                  nexusActions.createConversationSuccess({ assistantId, conversation })
+                  conversationsActions.createConversationSuccess({ assistantId, conversation })
                 ])
               )
             );
@@ -238,12 +226,12 @@ export const sendChatQuestionEffect = createEffect(
               )
         );
         return concat(
-          of(nexusActions.chatStreamStarted({ conversationId, question })),
+          of(conversationsActions.chatStreamStarted({ conversationId, question })),
           answer.pipe(takeUntil(cancel$)),
           ending
         ).pipe(
           catchError((error) =>
-            of(nexusActions.sendChatQuestionFailure({ error: describeChatError(error) }))
+            of(conversationsActions.sendChatQuestionFailure({ error: describeChatError(error) }))
           )
         );
       })
@@ -252,14 +240,14 @@ export const sendChatQuestionEffect = createEffect(
 );
 
 export const submitFeedbackEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
+  (actions$ = inject(Actions), api = inject(ConversationsApiService)) =>
     actions$.pipe(
-      ofType(nexusActions.submitFeedback),
+      ofType(conversationsActions.submitFeedback),
       mergeMap(({ messageId, rating, comment }) =>
         api.submitFeedback(messageId, rating, comment).pipe(
-          map((feedback) => nexusActions.submitFeedbackSuccess({ feedback })),
+          map((feedback) => conversationsActions.submitFeedbackSuccess({ feedback })),
           catchError((error) =>
-            of(nexusActions.submitFeedbackFailure({ messageId, error: resolveError(error) }))
+            of(conversationsActions.submitFeedbackFailure({ messageId, error: resolveError(error) }))
           )
         )
       )
@@ -269,7 +257,7 @@ export const submitFeedbackEffect = createEffect(
 
 /** Baixa o JSONL dos itens validados; o arquivo vai para o conjunto de referencia. */
 /** Ao terminar a reindexacao, a lista de documentos reflete a nova base. */
-export const nexusEffects = {
+export const conversationsEffects = {
   selectCreatedAssistantEffect,
   selectAssistantEffect,
   navigateToChatEffect,

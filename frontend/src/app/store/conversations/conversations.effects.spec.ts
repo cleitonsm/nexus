@@ -7,26 +7,30 @@
 import { Actions } from "@ngrx/effects";
 import { Router } from "@angular/router";
 import { Store } from "@ngrx/store";
-import { Observable, Subject, of, throwError } from "rxjs";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  Observable,
+  Subject,
+  of,
+  throwError
+} from "rxjs";
+import {
+  describe,
+  expect,
+  it,
+  vi
+} from "vitest";
 
-import { NexusApiService } from "../core/services/nexus-api.service";
-import { DOCUMENT_POLL_INTERVAL_MS } from "../shared/documents/document-lifecycle";
+import { ConversationsApiService } from "../../core/services/conversations-api.service";
 import {
   ChatResponse,
   ChatStreamEvent,
   Conversation,
   DocumentAccess
-} from "../shared/models/nexus.models";
-import { INTERRUPTED_ANSWER } from "./chat-stream-flow";
-import { nexusActions } from "./nexus.actions";
-import {
-  navigateToChatEffect,
-  sendChatQuestionEffect,
-  submitFeedbackEffect
-} from "./nexus.effects";
-import { documentsActions } from "./documents/documents.actions";
-import { assistantsActions } from "./assistants/assistants.actions";
+} from "../../shared/models/nexus.models";
+import { INTERRUPTED_ANSWER } from "../chat-stream-flow";
+import { conversationsActions } from "./conversations.actions";
+import { navigateToChatEffect, sendChatQuestionEffect, submitFeedbackEffect } from "./conversations.effects";
+import { assistantsActions } from "../assistants/assistants.actions";
 
 function documentAccess(overrides: Partial<DocumentAccess> = {}): DocumentAccess {
   return {
@@ -57,14 +61,14 @@ function actionsOf(stream: Subject<unknown>): Actions {
   return new Actions(stream as Observable<never>);
 }
 
-function api(overrides: Record<string, unknown>): NexusApiService {
-  return overrides as unknown as NexusApiService;
+function api(overrides: Record<string, unknown>): ConversationsApiService {
+  return overrides as unknown as ConversationsApiService;
 }
 
 function storeWithActive(assistantId: string | null): Store {
-  const nexus = { activeAssistantId: assistantId };
+  const conversations = { activeAssistantId: assistantId };
   return {
-    select: (selector: (state: unknown) => unknown) => of(selector({ nexus }))
+    select: (selector: (state: unknown) => unknown) => of(selector({ conversations }))
   } as unknown as Store;
 }
 
@@ -75,8 +79,8 @@ describe("submitFeedbackEffect", () => {
     const received = collect(
       submitFeedbackEffect(actionsOf(stream), api({ submitFeedback: () => of(feedback) }))
     );
-    stream.next(nexusActions.submitFeedback({ messageId: "m1", rating: "util", comment: null }));
-    expect(received[0].type).toBe(nexusActions.submitFeedbackSuccess.type);
+    stream.next(conversationsActions.submitFeedback({ messageId: "m1", rating: "util", comment: null }));
+    expect(received[0].type).toBe(conversationsActions.submitFeedbackSuccess.type);
   });
 
   it("devolve a falha com o id da mensagem para a tela mostrar o erro no lugar certo", () => {
@@ -87,9 +91,9 @@ describe("submitFeedbackEffect", () => {
         api({ submitFeedback: () => throwError(() => ({ error: { detail: "Sem acesso." } })) })
       )
     );
-    stream.next(nexusActions.submitFeedback({ messageId: "m7", rating: "nao_util", comment: "x" }));
+    stream.next(conversationsActions.submitFeedback({ messageId: "m7", rating: "nao_util", comment: "x" }));
     expect(received).toEqual([
-      nexusActions.submitFeedbackFailure({ messageId: "m7", error: "Sem acesso." })
+      conversationsActions.submitFeedbackFailure({ messageId: "m7", error: "Sem acesso." })
     ]);
   });
 });
@@ -127,7 +131,7 @@ describe("sendChatQuestionEffect (RF-58, D13)", () => {
       )
     );
     stream.next(
-      nexusActions.sendChatQuestion({ assistantId: "a1", conversationId, question: "?", topK: 5 })
+      conversationsActions.sendChatQuestion({ assistantId: "a1", conversationId, question: "?", topK: 5 })
     );
     return { received, stream };
   }
@@ -141,18 +145,18 @@ describe("sendChatQuestionEffect (RF-58, D13)", () => {
       )
     );
     expect(received.map((action) => action.type)).toEqual([
-      nexusActions.chatStreamStarted.type,
-      nexusActions.chatStreamDelta.type,
-      nexusActions.chatStreamDelta.type,
-      nexusActions.sendChatQuestionSuccess.type
+      conversationsActions.chatStreamStarted.type,
+      conversationsActions.chatStreamDelta.type,
+      conversationsActions.chatStreamDelta.type,
+      conversationsActions.sendChatQuestionSuccess.type
     ]);
   });
 
   it("cria a conversa quando nao ha uma e a torna atual so com a resposta pronta", () => {
     const { received } = send(of<ChatStreamEvent>({ kind: "done", response }), null);
     const types = received.map((action) => action.type);
-    expect(types.indexOf(nexusActions.createConversationSuccess.type)).toBeLessThan(
-      types.indexOf(nexusActions.sendChatQuestionSuccess.type)
+    expect(types.indexOf(conversationsActions.createConversationSuccess.type)).toBeLessThan(
+      types.indexOf(conversationsActions.sendChatQuestionSuccess.type)
     );
   });
 
@@ -160,14 +164,14 @@ describe("sendChatQuestionEffect (RF-58, D13)", () => {
     const { received } = send(
       of<ChatStreamEvent>({ kind: "error", status: 429, detail: "Limite de uso atingido." })
     );
-    expect(received.at(-1)).toEqual(nexusActions.sendChatQuestionFailure({ error: "Limite de uso atingido." }));
+    expect(received.at(-1)).toEqual(conversationsActions.sendChatQuestionFailure({ error: "Limite de uso atingido." }));
   });
 
   it("fim da conexao sem evento final recarrega a conversa e avisa o usuario", () => {
     const { received } = send(of<ChatStreamEvent>({ kind: "delta", text: "par" }));
     expect(received.slice(-2)).toEqual([
-      nexusActions.sendChatQuestionFailure({ error: INTERRUPTED_ANSWER }),
-      nexusActions.loadConversation({ conversationId: "c1" })
+      conversationsActions.sendChatQuestionFailure({ error: INTERRUPTED_ANSWER }),
+      conversationsActions.loadConversation({ conversationId: "c1" })
     ]);
   });
 
@@ -175,16 +179,16 @@ describe("sendChatQuestionEffect (RF-58, D13)", () => {
     const events = new Subject<ChatStreamEvent>();
     const { received, stream } = send(events.asObservable());
     events.next({ kind: "delta", text: "par" });
-    stream.next(nexusActions.cancelChatStream());
-    expect(received.map((action) => action.type)).toContain(nexusActions.chatStreamCancelled.type);
+    stream.next(conversationsActions.cancelChatStream());
+    expect(received.map((action) => action.type)).toContain(conversationsActions.chatStreamCancelled.type);
     expect(received.map((action) => action.type)).not.toContain(
-      nexusActions.sendChatQuestionFailure.type
+      conversationsActions.sendChatQuestionFailure.type
     );
   });
 
   it("falha de rede vira mensagem de erro do chat", () => {
     const { received } = send(throwError(() => ({ error: { detail: "Sem conexão." } })));
-    expect(received.at(-1)!.type).toBe(nexusActions.sendChatQuestionFailure.type);
+    expect(received.at(-1)!.type).toBe(conversationsActions.sendChatQuestionFailure.type);
   });
 });
 
@@ -197,9 +201,9 @@ describe("navigateToChatEffect", () => {
 
   const conversation = { id: "c1" } as Conversation;
   const triggers = [
-    nexusActions.selectAssistant({ assistantId: "a1" }),
-    nexusActions.selectConversation({ conversationId: "c1" }),
-    nexusActions.createConversationSuccess({ assistantId: "a1", conversation })
+    conversationsActions.selectAssistant({ assistantId: "a1" }),
+    conversationsActions.selectConversation({ conversationId: "c1" }),
+    conversationsActions.createConversationSuccess({ assistantId: "a1", conversation })
   ];
 
   it.each(triggers.map((action) => [action.type, action]))(
@@ -232,7 +236,7 @@ describe("navigateToChatEffect", () => {
 
     actions.next(assistantsActions.loadAssistants());
     // SPEC-016 (D5): aplicar o padrao no carregamento nao tira o usuario da tela.
-    actions.next(nexusActions.applyDefaultAssistant({ assistantId: "a1" }));
+    actions.next(conversationsActions.applyDefaultAssistant({ assistantId: "a1" }));
 
     expect(navigateByUrl).not.toHaveBeenCalled();
   });

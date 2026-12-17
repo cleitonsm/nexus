@@ -47,9 +47,9 @@ function api(overrides: Record<string, unknown>): DocumentsApiService {
 }
 
 function storeWithActive(assistantId: string | null): Store {
-  const nexus = { activeAssistantId: assistantId };
+  const conversations = { activeAssistantId: assistantId };
   return {
-    select: (selector: (state: unknown) => unknown) => of(selector({ nexus }))
+    select: (selector: (state: unknown) => unknown) => of(selector({ conversations }))
   } as unknown as Store;
 }
 

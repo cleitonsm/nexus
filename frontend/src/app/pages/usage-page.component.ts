@@ -4,16 +4,16 @@ import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { Store } from "@ngrx/store";
 
 import { UsageSummary } from "../shared/models/nexus.models";
-import { nexusActions } from "../store/nexus.actions";
 import {
+  adminActions,
+  uiActions,
   selectAssistants,
   selectError,
   selectLoadingState,
   selectNotice,
   selectUsageLimits,
   selectUsageReport
-} from "../store/nexus.selectors";
-import { adminActions } from "../store/admin/admin.actions";
+} from "../store";
 
 /** Teto aceito pela API para cada janela (MAX_LIMIT_VALUE). */
 const MAX_LIMIT = 1_000_000;
@@ -108,6 +108,6 @@ export class UsagePageComponent {
   }
 
   protected clearError(): void {
-    this.store.dispatch(nexusActions.clearError());
+    this.store.dispatch(uiActions.clearError());
   }
 }
