@@ -23,6 +23,8 @@ import { homeFeatureKey, homeReducer } from "./app/store/home/home.reducer";
 import { homeEffects } from "./app/store/home/home.effects";
 import { adminFeatureKey, adminReducer } from "./app/store/admin/admin.reducer";
 import { adminEffects } from "./app/store/admin/admin.effects";
+import { documentsFeatureKey, documentsReducer } from "./app/store/documents/documents.reducer";
+import { documentsEffects } from "./app/store/documents/documents.effects";
 
 bootstrapApplication(AppComponent, {
   providers: [
@@ -33,11 +35,12 @@ bootstrapApplication(AppComponent, {
       [uiFeatureKey]: uiReducer,
       [homeFeatureKey]: homeReducer,
       [adminFeatureKey]: adminReducer,
+      [documentsFeatureKey]: documentsReducer,
       [authFeatureKey]: authReducer,
       [llmConfigFeatureKey]: llmConfigReducer,
       [summarizerFeatureKey]: summarizerReducer
     }),
-    provideEffects(nexusEffects, homeEffects, adminEffects, authEffects, llmConfigEffects, summarizerEffects),
+    provideEffects(nexusEffects, homeEffects, adminEffects, documentsEffects, authEffects, llmConfigEffects, summarizerEffects),
     provideStoreDevtools({
       maxAge: 25,
       logOnly: !isDevMode()

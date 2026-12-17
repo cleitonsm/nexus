@@ -23,13 +23,11 @@ import { nexusActions } from "./nexus.actions";
 import {
   createAssistantEffect,
   navigateToChatEffect,
-  pollDocumentStatusEffect,
-  refreshDocumentAccessEffect,
   sendChatQuestionEffect,
   submitFeedbackEffect,
-  updateAssistantEffect,
-  uploadDocumentEffect
+  updateAssistantEffect
 } from "./nexus.effects";
+import { documentsActions } from "./documents/documents.actions";
 
 function documentAccess(overrides: Partial<DocumentAccess> = {}): DocumentAccess {
   return {
@@ -70,126 +68,6 @@ function storeWithActive(assistantId: string | null): Store {
     select: (selector: (state: unknown) => unknown) => of(selector({ nexus }))
   } as unknown as Store;
 }
-
-describe("uploadDocumentEffect (C16)", () => {
-  it("envia todos os arquivos selecionados, sem cancelar os anteriores", () => {
-    const stream = new Subject<unknown>();
-    const subjects = new Map<string, Subject<DocumentAccess>>();
-    const upload = vi.fn((_assistant: string, file: File) => {
-      const subject = new Subject<DocumentAccess>();
-      subjects.set(file.name, subject);
-      return subject.asObservable();
-    });
-    const received = collect(uploadDocumentEffect(actionsOf(stream), api({ uploadDocument: upload })));
-
-    for (const name of ["a.md", "b.md", "c.md"]) {
-      stream.next(
-        nexusActions.uploadDocument({ assistantId: "a1", file: new File(["x"], name), metadata: {} })
-      );
-    }
-    expect(upload).toHaveBeenCalledTimes(3);
-
-    subjects.get("c.md")!.next(documentAccess({ id: "c" }));
-    subjects.get("a.md")!.next(documentAccess({ id: "a" }));
-    subjects.get("b.md")!.next(documentAccess({ id: "b" }));
-    expect(received.map((action) => (action as { document: DocumentAccess }).document.id)).toEqual([
-      "c",
-      "a",
-      "b"
-    ]);
-  });
-
-  it("trata 409 de arquivo duplicado como falha com mensagem legivel, sem afetar os outros", () => {
-    const stream = new Subject<unknown>();
-    const duplicate = {
-      error: { detail: { code: "duplicate_document", source_name: "ferias.md" } },
-      status: 409
-    };
-    const upload = vi.fn((_assistant: string, file: File) =>
-      file.name === "dup.md" ? throwError(() => duplicate) : of(documentAccess({ id: file.name }))
-    );
-    const received = collect(uploadDocumentEffect(actionsOf(stream), api({ uploadDocument: upload })));
-
-    stream.next(
-      nexusActions.uploadDocument({ assistantId: "a1", file: new File(["x"], "dup.md"), metadata: {} })
-    );
-    stream.next(
-      nexusActions.uploadDocument({ assistantId: "a1", file: new File(["x"], "ok.md"), metadata: {} })
-    );
-
-    expect(received).toHaveLength(2);
-    expect(received[0].type).toBe(nexusActions.uploadDocumentFailure.type);
-    expect((received[0] as { error: string }).error).toContain("já foi enviado");
-    expect(received[1].type).toBe(nexusActions.uploadDocumentSuccess.type);
-  });
-
-  it("repassa os grupos informados e usa lista vazia quando nao ha", () => {
-    const stream = new Subject<unknown>();
-    const upload = vi.fn(() => of(documentAccess()));
-    collect(uploadDocumentEffect(actionsOf(stream), api({ uploadDocument: upload })));
-    const file = new File(["x"], "a.md");
-
-    stream.next(nexusActions.uploadDocument({ assistantId: "a1", file, metadata: {}, groups: ["rh"] }));
-    stream.next(nexusActions.uploadDocument({ assistantId: "a1", file, metadata: {} }));
-
-    expect(upload.mock.calls[0][3]).toEqual(["rh"]);
-    expect(upload.mock.calls[1][3]).toEqual([]);
-  });
-});
-
-describe("refreshDocumentAccessEffect", () => {
-  it("recarrega a lista do assistente do documento enviado", () => {
-    const stream = new Subject<unknown>();
-    const received = collect(refreshDocumentAccessEffect(actionsOf(stream)));
-    stream.next(nexusActions.uploadDocumentSuccess({ document: documentAccess({ assistant_id: "a9" }) }));
-    expect(received).toEqual([nexusActions.loadDocumentAccess({ assistantId: "a9" })]);
-  });
-});
-
-describe("pollDocumentStatusEffect (D4, RNF-33)", () => {
-  beforeEach(() => vi.useFakeTimers());
-  afterEach(() => vi.useRealTimers());
-
-  const inProgress = documentAccess({ status: "processando" });
-  const done = documentAccess({ status: "indexado" });
-
-  it("consulta de novo a cada 3 s enquanto houver documento em andamento", () => {
-    const stream = new Subject<unknown>();
-    const received = collect(pollDocumentStatusEffect(actionsOf(stream), storeWithActive("a1")));
-
-    stream.next(nexusActions.loadDocumentAccessSuccess({ assistantId: "a1", documents: [inProgress] }));
-    vi.advanceTimersByTime(DOCUMENT_POLL_INTERVAL_MS - 1);
-    expect(received).toHaveLength(0);
-    vi.advanceTimersByTime(1);
-    expect(received).toEqual([nexusActions.loadDocumentAccess({ assistantId: "a1", background: true })]);
-  });
-
-  it("nao consulta quando tudo terminou", () => {
-    const stream = new Subject<unknown>();
-    const received = collect(pollDocumentStatusEffect(actionsOf(stream), storeWithActive("a1")));
-    stream.next(nexusActions.loadDocumentAccessSuccess({ assistantId: "a1", documents: [done] }));
-    vi.advanceTimersByTime(DOCUMENT_POLL_INTERVAL_MS * 3);
-    expect(received).toHaveLength(0);
-  });
-
-  it("para ao sair da tela (stopDocumentPolling)", () => {
-    const stream = new Subject<unknown>();
-    const received = collect(pollDocumentStatusEffect(actionsOf(stream), storeWithActive("a1")));
-    stream.next(nexusActions.loadDocumentAccessSuccess({ assistantId: "a1", documents: [inProgress] }));
-    vi.advanceTimersByTime(DOCUMENT_POLL_INTERVAL_MS - 100);
-    stream.next(nexusActions.stopDocumentPolling());
-    vi.advanceTimersByTime(DOCUMENT_POLL_INTERVAL_MS * 3);
-    expect(received).toHaveLength(0);
-  });
-
-  it("nao consulta se outro assistente foi selecionado", () => {
-    const stream = new Subject<unknown>();
-    const received = collect(pollDocumentStatusEffect(actionsOf(stream), storeWithActive("outro")));
-    stream.next(nexusActions.loadDocumentAccessSuccess({ assistantId: "a1", documents: [inProgress] }));
-    vi.advanceTimersByTime(DOCUMENT_POLL_INTERVAL_MS * 2);
-    expect(received).toHaveLength(0);
-  });
-});
 
 describe("submitFeedbackEffect", () => {
   it("devolve sucesso com o feedback gravado", () => {

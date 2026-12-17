@@ -33,6 +33,7 @@ import { Conversation } from "../shared/models/nexus.models";
 import { chatStreamActions, interruptedChatActions, isTerminal } from "./chat-stream-flow";
 import { nexusActions } from "./nexus.actions";
 import { selectActiveAssistantId, selectCurrentConversationId } from "./nexus.selectors";
+import { documentsActions } from "./documents/documents.actions";
 
 function resolveError(error: unknown): string {
   return describeApiError(error);
@@ -64,7 +65,7 @@ export const createAssistantEffect = createEffect(
             of(
               nexusActions.createAssistantSuccess({ assistant }),
               ...documentFiles.map((file) =>
-                nexusActions.uploadDocument({
+                documentsActions.uploadDocument({
                   assistantId: assistant.id,
                   file,
                   metadata: documentMetadata
@@ -229,22 +230,6 @@ export const loadConversationEffect = createEffect(
 );
 
 /** ``mergeMap``: varios arquivos selecionados de uma vez sao todos enviados. */
-export const uploadDocumentEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
-    actions$.pipe(
-      ofType(nexusActions.uploadDocument),
-      mergeMap(({ assistantId, file, metadata, groups }) =>
-        api.uploadDocument(assistantId, file, metadata, groups ?? []).pipe(
-          map((document) => nexusActions.uploadDocumentSuccess({ document })),
-          catchError((error) =>
-            of(nexusActions.uploadDocumentFailure({ error: resolveError(error) }))
-          )
-        )
-      )
-    ),
-  { functional: true }
-);
-
 export const inferAssistantAndSendEffect = createEffect(
   (actions$ = inject(Actions), api = inject(NexusApiService)) =>
     actions$.pipe(
@@ -376,150 +361,14 @@ export const setAssistantGroupsEffect = createEffect(
   { functional: true }
 );
 
-export const loadDocumentAccessEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
-    actions$.pipe(
-      ofType(nexusActions.loadDocumentAccess),
-      switchMap(({ assistantId }) =>
-        api.listDocuments(assistantId).pipe(
-          map((documents) =>
-            nexusActions.loadDocumentAccessSuccess({ assistantId, documents })
-          ),
-          catchError((error) =>
-            of(nexusActions.loadDocumentAccessFailure({ error: resolveError(error) }))
-          )
-        )
-      )
-    ),
-  { functional: true }
-);
-
 /** Depois de enviar, substituir ou reprocessar, a lista e lida de novo. */
-export const refreshDocumentAccessEffect = createEffect(
-  (actions$ = inject(Actions)) =>
-    actions$.pipe(
-      ofType(
-        nexusActions.uploadDocumentSuccess,
-        nexusActions.replaceDocumentSuccess,
-        nexusActions.reprocessDocumentSuccess
-      ),
-      map(({ document }) =>
-        nexusActions.loadDocumentAccess({ assistantId: document.assistant_id })
-      )
-    ),
-  { functional: true }
-);
-
 /**
  * RNF-33, D4: enquanto houver documento pendente ou processando, a lista e
  * consultada de novo a cada 3 s. Para quando tudo terminou, quando outro
  * assistente e selecionado ou quando a tela de documentos e fechada.
  */
-export const pollDocumentStatusEffect = createEffect(
-  (actions$ = inject(Actions), store = inject(Store)) =>
-    actions$.pipe(
-      ofType(nexusActions.loadDocumentAccessSuccess),
-      switchMap(({ assistantId, documents }) =>
-        hasDocumentsInProgress(documents)
-          ? timer(DOCUMENT_POLL_INTERVAL_MS).pipe(
-              takeUntil(
-                actions$.pipe(
-                  ofType(nexusActions.stopDocumentPolling, nexusActions.loadDocumentAccess)
-                )
-              ),
-              withLatestFrom(store.select(selectActiveAssistantId)),
-              filter(([, activeAssistantId]) => activeAssistantId === assistantId),
-              map(() => nexusActions.loadDocumentAccess({ assistantId, background: true }))
-            )
-          : of()
-      )
-    ),
-  { functional: true }
-);
-
-export const loadIndexStatusEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
-    actions$.pipe(
-      ofType(nexusActions.loadIndexStatus),
-      switchMap(({ assistantId }) =>
-        api.getIndexStatus(assistantId).pipe(
-          map((status) => nexusActions.loadIndexStatusSuccess({ status })),
-          catchError((error) =>
-            of(nexusActions.loadIndexStatusFailure({ error: resolveError(error) }))
-          )
-        )
-      )
-    ),
-  { functional: true }
-);
-
-export const startReindexEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
-    actions$.pipe(
-      ofType(nexusActions.startReindex),
-      mergeMap(({ assistantId }) =>
-        api.startReindex(assistantId).pipe(
-          map((job) => nexusActions.startReindexSuccess({ job })),
-          catchError((error) =>
-            of(nexusActions.startReindexFailure({ error: resolveError(error) }))
-          )
-        )
-      )
-    ),
-  { functional: true }
-);
-
 /** Acompanha a reindexacao sem recarregar a pagina; para ao sair da tela. */
-export const pollIndexStatusEffect = createEffect(
-  (actions$ = inject(Actions), store = inject(Store)) =>
-    actions$.pipe(
-      ofType(nexusActions.loadIndexStatusSuccess, nexusActions.startReindexSuccess),
-      map((action) =>
-        "job" in action
-          ? { assistantId: action.job.assistant_id, running: action.job.status === "running" }
-          : { assistantId: action.status.assistant_id, running: isReindexRunning(action.status) }
-      ),
-      switchMap(({ assistantId, running }) =>
-        running
-          ? timer(INDEX_POLL_INTERVAL_MS).pipe(
-              takeUntil(
-                actions$.pipe(ofType(nexusActions.stopDocumentPolling, nexusActions.loadIndexStatus))
-              ),
-              withLatestFrom(store.select(selectActiveAssistantId)),
-              filter(([, activeAssistantId]) => activeAssistantId === assistantId),
-              map(() => nexusActions.loadIndexStatus({ assistantId, background: true }))
-            )
-          : of()
-      )
-    ),
-  { functional: true }
-);
-
 /** Ao terminar a reindexacao, a lista de documentos reflete a nova base. */
-export const reloadDocumentsAfterReindexEffect = createEffect(
-  (actions$ = inject(Actions)) =>
-    actions$.pipe(
-      ofType(nexusActions.loadIndexStatusSuccess),
-      filter(({ status }) => status.last_reindex !== null),
-      map(({ status }) => ({
-        assistantId: status.assistant_id,
-        jobId: status.last_reindex!.id,
-        running: isReindexRunning(status)
-      })),
-      // So a transicao de "em andamento" para concluida ou falha dispara a recarga.
-      scan(
-        (previous, current) => ({
-          ...current,
-          finished: previous.jobId === current.jobId && previous.running && !current.running
-        }),
-        { assistantId: "", jobId: "", running: false, finished: false }
-      ),
-      filter(({ finished }) => finished),
-      map(({ assistantId }) => nexusActions.loadDocumentAccess({ assistantId, background: true }))
-    ),
-  { functional: true }
-);
-
 export const loadAvailableGroupsEffect = createEffect(
   (actions$ = inject(Actions), api = inject(NexusApiService)) =>
     actions$.pipe(
@@ -528,70 +377,6 @@ export const loadAvailableGroupsEffect = createEffect(
         api.listGroups().pipe(
           map((groups) => nexusActions.loadAvailableGroupsSuccess({ groups })),
           catchError(() => of(nexusActions.loadAvailableGroupsFailure()))
-        )
-      )
-    ),
-  { functional: true }
-);
-
-export const deleteDocumentEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
-    actions$.pipe(
-      ofType(nexusActions.deleteDocument),
-      mergeMap(({ assistantId, documentId }) =>
-        api.deleteDocument(documentId).pipe(
-          map(() => nexusActions.deleteDocumentSuccess({ assistantId, documentId })),
-          catchError((error) =>
-            of(nexusActions.deleteDocumentFailure({ error: resolveError(error) }))
-          )
-        )
-      )
-    ),
-  { functional: true }
-);
-
-export const replaceDocumentEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
-    actions$.pipe(
-      ofType(nexusActions.replaceDocument),
-      mergeMap(({ documentId, file }) =>
-        api.replaceDocument(documentId, file).pipe(
-          map((document) => nexusActions.replaceDocumentSuccess({ document })),
-          catchError((error) =>
-            of(nexusActions.replaceDocumentFailure({ error: resolveError(error) }))
-          )
-        )
-      )
-    ),
-  { functional: true }
-);
-
-export const reprocessDocumentEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
-    actions$.pipe(
-      ofType(nexusActions.reprocessDocument),
-      mergeMap(({ documentId }) =>
-        api.reprocessDocument(documentId).pipe(
-          map((document) => nexusActions.reprocessDocumentSuccess({ document })),
-          catchError((error) =>
-            of(nexusActions.reprocessDocumentFailure({ error: resolveError(error) }))
-          )
-        )
-      )
-    ),
-  { functional: true }
-);
-
-export const setDocumentGroupsEffect = createEffect(
-  (actions$ = inject(Actions), api = inject(NexusApiService)) =>
-    actions$.pipe(
-      ofType(nexusActions.setDocumentGroups),
-      mergeMap(({ documentId, groups }) =>
-        api.setDocumentGroups(documentId, groups).pipe(
-          map((document) => nexusActions.setDocumentGroupsSuccess({ document })),
-          catchError((error) =>
-            of(nexusActions.setDocumentGroupsFailure({ error: resolveError(error) }))
-          )
         )
       )
     ),
@@ -610,21 +395,9 @@ export const nexusEffects = {
   loadAssistantConversationsEffect,
   deleteConversationEffect,
   loadConversationEffect,
-  uploadDocumentEffect,
   inferAssistantAndSendEffect,
   sendChatQuestionEffect,
   setAssistantGroupsEffect,
-  loadDocumentAccessEffect,
-  refreshDocumentAccessEffect,
-  pollDocumentStatusEffect,
-  loadIndexStatusEffect,
-  startReindexEffect,
-  pollIndexStatusEffect,
-  reloadDocumentsAfterReindexEffect,
   loadAvailableGroupsEffect,
-  deleteDocumentEffect,
-  replaceDocumentEffect,
-  reprocessDocumentEffect,
-  setDocumentGroupsEffect,
   submitFeedbackEffect
 };

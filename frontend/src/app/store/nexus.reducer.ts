@@ -25,11 +25,6 @@ export interface NexusState {
   selectedConversationByAssistant: Record<string, string | null>;
   currentConversationId: string | null;
   messagesByConversation: Record<string, ChatMessage[]>;
-  documents: DocumentAccess[];
-  /** Documentos de cada assistente com a restricao por grupo (RF-43). */
-  documentAccessByAssistant: Record<string, DocumentAccess[]>;
-  /** Estado do indice de busca por assistente (RF-31, PC-D2). */
-  indexStatusByAssistant: Record<string, IndexStatus>;
   /** Grupos do Keycloak (PC-D6); ``null`` quando a lista nao esta disponivel. */
   availableGroups: string[] | null;
   createAssistantModalOpen: boolean;
@@ -45,15 +40,9 @@ export interface NexusState {
     deleteAssistant: boolean;
     createConversation: boolean;
     deleteConversation: boolean;
-    uploadDocument: boolean;
     sendChat: boolean;
     inferAssistant: boolean;
     assistantGroups: boolean;
-    documentAccess: boolean;
-    documentAction: boolean;
-    documentGroups: boolean;
-    indexStatus: boolean;
-    startReindex: boolean;
   };
 }
 
@@ -70,9 +59,6 @@ export const initialNexusState: NexusState = {
   selectedConversationByAssistant: {},
   currentConversationId: null,
   messagesByConversation: {},
-  documents: [],
-  documentAccessByAssistant: {},
-  indexStatusByAssistant: {},
   availableGroups: null,
   createAssistantModalOpen: false,
   inferAssistantError: null,
@@ -85,15 +71,9 @@ export const initialNexusState: NexusState = {
     deleteAssistant: false,
     createConversation: false,
     deleteConversation: false,
-    uploadDocument: false,
     sendChat: false,
     inferAssistant: false,
-    assistantGroups: false,
-    documentAccess: false,
-    documentAction: false,
-    documentGroups: false,
-    indexStatus: false,
-    startReindex: false
+    assistantGroups: false
   }
 };
 
@@ -191,7 +171,6 @@ export const nexusReducer = createReducer(
       selectedConversationByAssistant,
       currentConversationId: nextConversationId,
       messagesByConversation,
-      documents: state.documents.filter((document) => document.assistant_id !== assistantId),
       loading: { ...state.loading, deleteAssistant: false }
     };
   }),
@@ -319,20 +298,6 @@ export const nexusReducer = createReducer(
     ...state
   })),
 
-  on(nexusActions.uploadDocument, (state) => ({
-    ...state,
-    loading: { ...state.loading, uploadDocument: true }
-  })),
-  on(nexusActions.uploadDocumentSuccess, (state, { document }) => ({
-    ...state,
-    documents: [document, ...state.documents],
-    loading: { ...state.loading, uploadDocument: false }
-  })),
-  on(nexusActions.uploadDocumentFailure, (state, { error }) => ({
-    ...state,
-    loading: { ...state.loading, uploadDocument: false }
-  })),
-
   on(nexusActions.sendChatQuestion, (state) => ({
     ...state,
     loading: { ...state.loading, sendChat: true }
@@ -453,128 +418,6 @@ export const nexusReducer = createReducer(
     loading: { ...state.loading, assistantGroups: false }
   })),
 
-  on(nexusActions.loadDocumentAccess, (state, { background }) =>
-    // A consulta periodica nao pisca o aviso nem apaga um erro sendo exibido.
-    background
-      ? state
-      : { ...state, loading: { ...state.loading, documentAccess: true } }
-  ),
-  on(nexusActions.loadDocumentAccessSuccess, (state, { assistantId, documents }) => ({
-    ...state,
-    documentAccessByAssistant: {
-      ...state.documentAccessByAssistant,
-      [assistantId]: documents
-    },
-    loading: { ...state.loading, documentAccess: false }
-  })),
-  on(nexusActions.loadDocumentAccessFailure, (state, { error }) => ({
-    ...state,
-    loading: { ...state.loading, documentAccess: false }
-  })),
-
-  on(nexusActions.setDocumentGroups, (state) => ({
-    ...state,
-    loading: { ...state.loading, documentGroups: true }
-  })),
-  on(nexusActions.setDocumentGroupsSuccess, (state, { document }) => ({
-    ...state,
-    documentAccessByAssistant: {
-      ...state.documentAccessByAssistant,
-      [document.assistant_id]: (
-        state.documentAccessByAssistant[document.assistant_id] ?? []
-      ).map((item) => (item.id === document.id ? document : item))
-    },
-    loading: { ...state.loading, documentGroups: false }
-  })),
-  on(nexusActions.setDocumentGroupsFailure, (state, { error }) => ({
-    ...state,
-    loading: { ...state.loading, documentGroups: false }
-  })),
-
-  on(
-    nexusActions.deleteDocument,
-    nexusActions.replaceDocument,
-    nexusActions.reprocessDocument,
-    (state) => ({
-      ...state,
-      loading: { ...state.loading, documentAction: true },
-    })
-  ),
-  on(nexusActions.deleteDocumentSuccess, (state, { assistantId, documentId }) => ({
-    ...state,
-    documentAccessByAssistant: {
-      ...state.documentAccessByAssistant,
-      // A nova versao pendente sai junto com a vigente (RF-50).
-      [assistantId]: (state.documentAccessByAssistant[assistantId] ?? []).filter(
-        (item) => item.id !== documentId && item.replaces_document_id !== documentId
-      )
-    },
-    loading: { ...state.loading, documentAction: false }
-  })),
-  on(
-    nexusActions.replaceDocumentSuccess,
-    nexusActions.reprocessDocumentSuccess,
-    (state, { document }) => ({
-      ...state,
-      documentAccessByAssistant: {
-        ...state.documentAccessByAssistant,
-        [document.assistant_id]: upsertDocument(
-          state.documentAccessByAssistant[document.assistant_id] ?? [],
-          document
-        )
-      },
-      loading: { ...state.loading, documentAction: false }
-    })
-  ),
-  on(
-    nexusActions.deleteDocumentFailure,
-    nexusActions.replaceDocumentFailure,
-    nexusActions.reprocessDocumentFailure,
-    (state, { error }) => ({
-      ...state,
-      loading: { ...state.loading, documentAction: false },
-    })
-  ),
-
-  on(nexusActions.loadIndexStatus, (state, { background }) =>
-    background
-      ? state
-      : { ...state, loading: { ...state.loading, indexStatus: true } }
-  ),
-  on(nexusActions.loadIndexStatusSuccess, (state, { status }) => ({
-    ...state,
-    indexStatusByAssistant: {
-      ...state.indexStatusByAssistant,
-      [status.assistant_id]: status
-    },
-    loading: { ...state.loading, indexStatus: false }
-  })),
-  on(nexusActions.loadIndexStatusFailure, (state, { error }) => ({
-    ...state,
-    loading: { ...state.loading, indexStatus: false }
-  })),
-  on(nexusActions.startReindex, (state) => ({
-    ...state,
-    loading: { ...state.loading, startReindex: true }
-  })),
-  on(nexusActions.startReindexSuccess, (state, { job }) => {
-    const current = state.indexStatusByAssistant[job.assistant_id];
-    return {
-      ...state,
-      indexStatusByAssistant: current
-        ? {
-            ...state.indexStatusByAssistant,
-            [job.assistant_id]: { ...current, last_reindex: job }
-          }
-        : state.indexStatusByAssistant,
-      loading: { ...state.loading, startReindex: false }
-    };
-  }),
-  on(nexusActions.startReindexFailure, (state, { error }) => ({
-    ...state,
-    loading: { ...state.loading, startReindex: false }
-  })),
-
   on(nexusActions.loadAvailableGroupsSuccess, (state, { groups }) => ({
     ...state,
     availableGroups: groups
@@ -584,12 +427,3 @@ export const nexusReducer = createReducer(
     availableGroups: null
   }))
 );
-
-function upsertDocument(
-  documents: readonly DocumentAccess[],
-  document: DocumentAccess
-): DocumentAccess[] {
-  return documents.some((item) => item.id === document.id)
-    ? documents.map((item) => (item.id === document.id ? document : item))
-    : [document, ...documents];
-}

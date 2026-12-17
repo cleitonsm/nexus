@@ -71,32 +71,12 @@ export class NexusApiService {
     );
   }
 
-  listDocuments(assistantId: string): Observable<DocumentAccess[]> {
-    return this.http.get<DocumentAccess[]>(
-      `${this.baseUrl}/assistants/${assistantId}/documents`
-    );
-  }
-
   /** PC-D6: grupos do Keycloak (administrador e curador); 503 sem a lista. */
   listGroups(): Observable<string[]> {
     return this.http.get<string[]>(`${this.baseUrl}/groups`);
   }
 
   /** PC-D5: conversas anteriores a autenticacao (so administrador). */
-  getIndexStatus(assistantId: string): Observable<IndexStatus> {
-    return this.http.get<IndexStatus>(`${this.baseUrl}/assistants/${assistantId}/index-status`);
-  }
-
-  startReindex(assistantId: string): Observable<ReindexJob> {
-    return this.http.post<ReindexJob>(`${this.baseUrl}/assistants/${assistantId}/reindex`, {});
-  }
-
-  setDocumentGroups(documentId: string, groups: string[]): Observable<DocumentAccess> {
-    return this.http.put<DocumentAccess>(`${this.baseUrl}/documents/${documentId}/groups`, {
-      groups
-    });
-  }
-
   listAssistants(): Observable<Assistant[]> {
     return this.http.get<Assistant[]>(`${this.baseUrl}/assistants`);
   }
@@ -126,53 +106,8 @@ export class NexusApiService {
   }
 
   /** RF-48: a API responde 202 com o documento pendente; o worker o indexa. */
-  uploadDocument(
-    assistantId: string,
-    file: File,
-    metadata?: Record<string, string>,
-    groups: string[] = []
-  ): Observable<DocumentAccess> {
-    const formData = new FormData();
-    formData.set("file", file, file.name);
-    if (metadata && Object.keys(metadata).length > 0) {
-      formData.set("metadata", JSON.stringify(metadata));
-    }
-    // Restricao ja no envio (D8 da SPEC-004): os trechos nascem restritos.
-    if (groups.length > 0) {
-      formData.set("groups", JSON.stringify(groups));
-    }
-    return this.http.post<DocumentAccess>(
-      `${this.baseUrl}/assistants/${assistantId}/documents`,
-      formData
-    );
-  }
-
-  getDocument(documentId: string): Observable<DocumentAccess> {
-    return this.http.get<DocumentAccess>(`${this.baseUrl}/documents/${documentId}`);
-  }
-
-  deleteDocument(documentId: string): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/documents/${documentId}`);
-  }
-
   /** RF-51: nova versao; a atual continua respondendo ate a nova ser indexada. */
-  replaceDocument(documentId: string, file: File): Observable<DocumentAccess> {
-    const formData = new FormData();
-    formData.set("file", file, file.name);
-    return this.http.put<DocumentAccess>(
-      `${this.baseUrl}/documents/${documentId}/content`,
-      formData
-    );
-  }
-
   /** RF-54: reprocessa a partir do original guardado, sem novo envio. */
-  reprocessDocument(documentId: string): Observable<DocumentAccess> {
-    return this.http.post<DocumentAccess>(
-      `${this.baseUrl}/documents/${documentId}/reprocess`,
-      {}
-    );
-  }
-
   /** SPEC-018 (RF-119): finalidade e limites do resumidor. */
   getSummarizer(): Observable<SummarizerInfo> {
     return this.http.get<SummarizerInfo>(`${this.baseUrl}/summarizer`);

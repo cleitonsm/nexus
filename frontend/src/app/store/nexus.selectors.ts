@@ -2,10 +2,16 @@ import { createFeatureSelector, createSelector } from "@ngrx/store";
 
 import { Citation } from "../shared/models/nexus.models";
 import { selectAdminLoading } from "./admin/admin.selectors";
+import { selectDocumentsLoading } from "./documents/documents.selectors";
 import { NexusState, nexusFeatureKey } from "./nexus.reducer";
 
 /** SPEC-022: o erro e o aviso gerais moram na fatia ``ui``; os nomes continuam aqui. */
 export { selectError, selectNotice } from "./ui/ui.selectors";
+export {
+  selectDocuments,
+  selectActiveDocumentAccess,
+  selectActiveIndexStatus
+} from "./documents/documents.selectors";
 export {
   selectArchivedConversations,
   selectArchivedConversationDetail,
@@ -66,7 +72,6 @@ export const selectActiveAssistantConversations = createSelector(selectNexusStat
   return state.conversationHistoryByAssistant[state.activeAssistantId] ?? [];
 });
 
-export const selectDocuments = createSelector(selectNexusState, (state) => state.documents);
 export const selectCreateAssistantModalOpen = createSelector(
   selectNexusState,
   (state) => state.createAssistantModalOpen
@@ -79,23 +84,14 @@ export const selectInferAssistantError = createSelector(
 
 
 /** Carregamento de todas as acoes; cada fatia guarda o seu (SPEC-022). */
-export const selectLoadingState = createSelector(selectNexusState, selectAdminLoading, (state, admin) => ({
-  ...state.loading,
-  ...admin
-}));
-
-/** Documentos do assistente ativo com a restricao por grupo (RF-43). */
-export const selectActiveDocumentAccess = createSelector(selectNexusState, (state) => {
-  if (!state.activeAssistantId) {
-    return [];
-  }
-  return state.documentAccessByAssistant[state.activeAssistantId] ?? [];
-});
-
-export const selectActiveIndexStatus = createSelector(selectNexusState, (state) =>
-  state.activeAssistantId ? state.indexStatusByAssistant[state.activeAssistantId] ?? null : null
+export const selectLoadingState = createSelector(
+  selectNexusState,
+  selectAdminLoading,
+  selectDocumentsLoading,
+  (state, admin, documents) => ({ ...state.loading, ...admin, ...documents })
 );
 
+/** Documentos do assistente ativo com a restricao por grupo (RF-43). */
 export const selectAvailableGroups = createSelector(
   selectNexusState,
   (state) => state.availableGroups
