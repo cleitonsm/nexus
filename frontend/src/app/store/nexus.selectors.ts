@@ -4,6 +4,9 @@ import { resolveHomeCards } from "../shared/home/home-assistants";
 import { Citation } from "../shared/models/nexus.models";
 import { NexusState, nexusFeatureKey } from "./nexus.reducer";
 
+/** SPEC-022: o erro e o aviso gerais moram na fatia ``ui``; os nomes continuam aqui. */
+export { selectError, selectNotice } from "./ui/ui.selectors";
+
 export const selectNexusState = createFeatureSelector<NexusState>(nexusFeatureKey);
 
 export const selectAssistants = createSelector(
@@ -65,7 +68,6 @@ export const selectInferAssistantError = createSelector(
   (state) => state.inferAssistantError
 );
 
-export const selectError = createSelector(selectNexusState, (state) => state.error);
 
 export const selectLoadingState = createSelector(
   selectNexusState,
@@ -127,7 +129,6 @@ export const selectUsageReport = createSelector(selectNexusState, (state) => sta
 
 export const selectUsageLimits = createSelector(selectNexusState, (state) => state.usageLimits);
 
-export const selectNotice = createSelector(selectNexusState, (state) => state.notice);
 
 /** SPEC-016 (RF-104): cartoes da tela inicial, padrao primeiro. */
 export const selectHomeCards = createSelector(selectNexusState, (state) =>

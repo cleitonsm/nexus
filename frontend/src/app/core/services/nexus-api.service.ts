@@ -2,12 +2,11 @@ import { Injectable } from "@angular/core";
 import { HttpClient, HttpEventType, HttpParams } from "@angular/common/http";
 import { Observable, filter, mergeMap } from "rxjs";
 
-import { AssistantProfileInput } from "../../shared/assistants/assistant-profile";
-
 import {
   Assistant,
   AssistantLlm,
   AssistantLlmInput,
+  AssistantProfileInput,
   AssistantRetrieval,
   AssistantRetrievalInput,
   DefaultChangeImpact,
@@ -34,7 +33,7 @@ import {
   UsageLimits,
   UsageReport
 } from "../../shared/models/nexus.models";
-import { ServerSentEventsReader } from "../../shared/chat/chat-stream";
+import { ServerSentEventsReader } from "../../shared/models/server-sent-events";
 import { SessionUser } from "../auth/auth.models";
 
 interface CreateAssistantPayload {

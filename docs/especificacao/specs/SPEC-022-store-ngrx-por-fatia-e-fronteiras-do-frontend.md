@@ -1,17 +1,17 @@
 # SPEC-022 — Store NgRx por fatia e fronteiras do frontend
 
 **ID**: SPEC-20261215-022
-**Status**: **Rascunho** — aguarda as decisões D1 a D3 do autor.
+**Status**: **Aprovada** em 2026-12-17 por Cleiton Medeiros — D1 a D3 escolhidas pelo autor (as recomendações). Contexto conferido em 2026-12-17 sobre a `main` em `45e7d34`, depois das SPECs 021, 023 e 024 (que não tocaram o frontend).
 **Origem**: medição de manutenibilidade de 2026-12-15 ([resumo](../../qa/relatorios/manutenibilidade/2026-12-15-7af9e11/resumo.md)); [plano de melhoria](../../plano-de-melhoria-manutenibilidade.md), etapa 5.
 **Elaborado com apoio de IA generativa, pendente de revisão do autor**
 
 ## Contexto e problema
 
-1. O estado de assistentes, conversas, mensagens, documentos, acesso rápido, auditoria, uso e feedback mora numa fatia única `nexus.*`: `nexus.actions.ts` (100 actions, 200 linhas), `nexus.reducer.ts` (869 linhas, CC total 156), `nexus.effects.ts` (906 linhas, CC total 186, o arquivo mais complexo do frontend) e `nexus.selectors.ts`.
+1. O estado de assistentes, conversas, mensagens, documentos, acesso rápido, auditoria, uso e feedback mora numa fatia única `nexus.*`: `nexus.actions.ts` (um só `createActionGroup` com 100 eventos), `nexus.reducer.ts` (869 linhas, CC total 156), `nexus.effects.ts` (906 linhas, CC total 186, o arquivo mais complexo do frontend) e `nexus.selectors.ts` (141 linhas). Os testes dela somam 1.428 linhas (`nexus.reducer.spec.ts` e `nexus.effects.spec.ts`), e 18 imports fora de `store/` apontam para `store/nexus.*`.
 2. Esses quatro arquivos e `core/services/nexus-api.service.ts` mudam juntos em **81% a 97%** dos commits que tocam um deles (acoplamento temporal). Toda SPEC com tela mexe nos cinco, o que aumenta o conflito entre branches e o custo de revisão.
 3. As SPECs 013 e 018 já criaram fatias próprias (`llm-config.*` e `summarizer.*`) e são o padrão a seguir.
 4. Há 2 violações das regras de pasta do `docs/arquitetura/frontend-angular-ngrx.md`: `core/services/nexus-api.service.ts` importa `shared/assistants/assistant-profile.ts` e `shared/chat/chat-stream.ts`.
-5. `pages/llm-credentials-page.component.ts` tem a função `save` com complexidade ciclomática 20 e cognitiva 16, a pior do frontend; `pages/chat-page.component.ts` é hotspot (13 commits, CC total 107).
+5. Três funções passam dos limites da skill `developing-nexus-code`: `save` de `pages/llm-credentials-page.component.ts` (ciclomática 20, cognitiva 16, a pior do frontend), `summary` de `pages/audit-page.component.ts` (11 e 10) e `resolveHomeCards` de `shared/home/home-assistants.ts` (12 e 10). `pages/chat-page.component.ts` é hotspot (13 commits, CC total 107).
 
 ## Objetivo
 
@@ -19,16 +19,16 @@ Dividir a fatia `nexus.*` por assunto, sem mudar nenhuma tela, e zerar as viola�
 
 ## Escopo
 
-- Dentro: fatias novas, seletores com os mesmos nomes públicos, effects divididos, serviços HTTP por assunto, a função `save` e o `chat-page`.
+- Dentro: fatias novas, seletores com os mesmos nomes públicos, effects divididos, serviços HTTP por assunto, as três funções acima dos limites e o `chat-page`.
 - Fora: mudança visual ou de texto; `auth.*`, `llm-config.*` e `summarizer.*`.
 
 ## Decisões
 
 | # | Questão | Opções | Recomendação | Escolha |
 |---|---|---|---|---|
-| D1 | Divisão das fatias | (a) `assistants`, `conversations` (conversas e mensagens), `documents`, `home`, `admin` (auditoria, uso, arquivadas, feedback); (b) uma por tela | **(a)**, por assunto: a tela de chat usa assistentes e conversas, e o assunto muda menos que a tela | |
-| D2 | `nexus-api.service.ts` | dividir por assunto, como as fatias; manter um só | **Dividir**, para a mudança de uma fatia tocar um serviço só | |
-| D3 | Onde ficam os tipos e funções hoje em `shared/assistants` e `shared/chat` usados pelo `core` | mover para `shared/models`; mover para `core` | **`shared/models`**, a exceção que a regra já permite | |
+| D1 | Divisão das fatias | (a) `assistants`, `conversations` (conversas e mensagens), `documents`, `home`, `admin` (auditoria, uso, arquivadas, feedback); (b) uma por tela | **(a)**, por assunto: a tela de chat usa assistentes e conversas, e o assunto muda menos que a tela || Por assunto, uma fatia por PR (2026-12-17) |
+| D2 | `nexus-api.service.ts` | dividir por assunto, como as fatias; manter um só | **Dividir**, para a mudança de uma fatia tocar um serviço só || Dividir por assunto (2026-12-17) |
+| D3 | Onde ficam os tipos e funções hoje em `shared/assistants` e `shared/chat` usados pelo `core` | mover para `shared/models`; mover para `core` | **`shared/models`**, a exceção que a regra já permite || `shared/models` (2026-12-17) |
 
 **Custo × benefício das recomendações**: D1 (a) cinco fatias por assunto, entregues uma por PR, reduzem o conflito entre branches; (b) uma por tela duplicaria estado entre telas que usam os mesmos dados. D2: dividir o serviço soma arquivos, mas faz a mudança de uma fatia tocar um serviço só. D3: mover os tipos para `shared/models` custa poucas linhas e usa a exceção que a regra já prevê.
 
@@ -55,7 +55,7 @@ Cenário: telas preservadas
 
 - Uma pasta por fatia em `store/<assunto>/` com `actions`, `reducer`, `effects`, `selectors` e a spec Vitest, como `summarizer.*`.
 - Os seletores usados pelos componentes continuam exportados com o mesmo nome por um `store/index.ts`, para a troca não tocar nos componentes de uma vez.
-- `save` da tela de credenciais vira funções puras em `shared/llm/llm-config.ts`.
+- `save` da tela de credenciais vira funções puras em `shared/llm/llm-config.ts`; `summary` da auditoria e `resolveHomeCards` são divididas em passos no próprio arquivo.
 
 ## Impacto arquitetural
 

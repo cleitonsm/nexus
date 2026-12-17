@@ -52,8 +52,6 @@ export interface NexusState {
   curatorFeedback: MessageFeedback[];
   usageReport: UsageReport | null;
   usageLimits: UsageLimits | null;
-  /** Aviso de sucesso das telas administrativas (ex.: limites gravados). */
-  notice: string | null;
   loading: {
     assistants: boolean;
     createAssistant: boolean;
@@ -81,7 +79,6 @@ export interface NexusState {
     archivedAction: boolean;
     saveHomeAssistants: boolean;
   };
-  error: string | null;
 }
 
 export interface MessageFeedbackState {
@@ -114,7 +111,6 @@ export const initialNexusState: NexusState = {
   curatorFeedback: [],
   usageReport: null,
   usageLimits: null,
-  notice: null,
   loading: {
     assistants: false,
     createAssistant: false,
@@ -141,13 +137,11 @@ export const initialNexusState: NexusState = {
     archivedConversations: false,
     archivedAction: false,
     saveHomeAssistants: false
-  },
-  error: null
+  }
 };
 
 export const nexusReducer = createReducer(
   initialNexusState,
-  on(nexusActions.clearError, (state) => ({ ...state, error: null, notice: null })),
   on(nexusActions.openCreateAssistantModal, (state) => ({
     ...state,
     createAssistantModalOpen: true
@@ -160,7 +154,6 @@ export const nexusReducer = createReducer(
   on(nexusActions.loadAssistants, (state) => ({
     ...state,
     loading: { ...state.loading, assistants: true },
-    error: null
   })),
   on(nexusActions.loadAssistantsSuccess, (state, { assistants }) => ({
     ...state,
@@ -170,13 +163,11 @@ export const nexusReducer = createReducer(
   on(nexusActions.loadAssistantsFailure, (state, { error }) => ({
     ...state,
     loading: { ...state.loading, assistants: false },
-    error
   })),
 
   on(nexusActions.createAssistant, (state) => ({
     ...state,
     loading: { ...state.loading, createAssistant: true },
-    error: null
   })),
   on(nexusActions.createAssistantSuccess, (state, { assistant }) => ({
     ...state,
@@ -188,12 +179,10 @@ export const nexusReducer = createReducer(
   on(nexusActions.createAssistantFailure, (state, { error }) => ({
     ...state,
     loading: { ...state.loading, createAssistant: false },
-    error
   })),
   on(nexusActions.updateAssistant, (state) => ({
     ...state,
     loading: { ...state.loading, updateAssistant: true },
-    error: null
   })),
   // SPEC-017 (RF-110): trocar o item atualiza barra lateral, cartoes e modal.
   on(nexusActions.updateAssistantSuccess, (state, { assistant }) => ({
@@ -204,12 +193,10 @@ export const nexusReducer = createReducer(
   on(nexusActions.updateAssistantFailure, (state, { error }) => ({
     ...state,
     loading: { ...state.loading, updateAssistant: false },
-    error
   })),
   on(nexusActions.deleteAssistant, (state) => ({
     ...state,
     loading: { ...state.loading, deleteAssistant: true },
-    error: null
   })),
   on(nexusActions.deleteAssistantSuccess, (state, { assistantId }) => {
     const remainingAssistants = state.assistants.filter((assistant) => assistant.id !== assistantId);
@@ -254,7 +241,6 @@ export const nexusReducer = createReducer(
   on(nexusActions.deleteAssistantFailure, (state, { error }) => ({
     ...state,
     loading: { ...state.loading, deleteAssistant: false },
-    error
   })),
 
   // SPEC-010 (D5): selecionar um assistente abre o chat em branco; as recentes
@@ -306,7 +292,6 @@ export const nexusReducer = createReducer(
   on(nexusActions.createConversation, (state) => ({
     ...state,
     loading: { ...state.loading, createConversation: true },
-    error: null
   })),
   on(nexusActions.createConversationSuccess, (state, { assistantId, conversation }) => {
     const existing = state.conversationHistoryByAssistant[assistantId] ?? [];
@@ -328,11 +313,9 @@ export const nexusReducer = createReducer(
   on(nexusActions.createConversationFailure, (state, { error }) => ({
     ...state,
     loading: { ...state.loading, createConversation: false },
-    error
   })),
   on(nexusActions.loadAssistantConversations, (state) => ({
     ...state,
-    error: null
   })),
   // SPEC-010 (D5): recarregar as recentes nao abre nem troca a conversa atual.
   // Assim a lista que chega depois de uma conversa recem-criada nao a fecha.
@@ -345,7 +328,6 @@ export const nexusReducer = createReducer(
   })),
   on(nexusActions.loadAssistantConversationsFailure, (state, { error }) => ({
     ...state,
-    error
   })),
   on(nexusActions.selectConversation, (state, { conversationId }) => {
     if (!state.activeAssistantId) {
@@ -363,7 +345,6 @@ export const nexusReducer = createReducer(
   on(nexusActions.deleteConversation, (state) => ({
     ...state,
     loading: { ...state.loading, deleteConversation: true },
-    error: null
   })),
   on(nexusActions.deleteConversationSuccess, (state, { assistantId, conversationId }) => {
     const remainingConversations = (state.conversationHistoryByAssistant[assistantId] ?? []).filter(
@@ -399,7 +380,6 @@ export const nexusReducer = createReducer(
   on(nexusActions.deleteConversationFailure, (state, { error }) => ({
     ...state,
     loading: { ...state.loading, deleteConversation: false },
-    error
   })),
 
   on(nexusActions.loadConversationSuccess, (state, { conversationId, messages }) => ({
@@ -411,13 +391,11 @@ export const nexusReducer = createReducer(
   })),
   on(nexusActions.loadConversationFailure, (state, { error }) => ({
     ...state,
-    error
   })),
 
   on(nexusActions.uploadDocument, (state) => ({
     ...state,
     loading: { ...state.loading, uploadDocument: true },
-    error: null
   })),
   on(nexusActions.uploadDocumentSuccess, (state, { document }) => ({
     ...state,
@@ -427,19 +405,16 @@ export const nexusReducer = createReducer(
   on(nexusActions.uploadDocumentFailure, (state, { error }) => ({
     ...state,
     loading: { ...state.loading, uploadDocument: false },
-    error
   })),
 
   on(nexusActions.sendChatQuestion, (state) => ({
     ...state,
     loading: { ...state.loading, sendChat: true },
-    error: null
   })),
   on(nexusActions.inferAssistantAndSend, (state) => ({
     ...state,
     inferAssistantError: null,
     loading: { ...state.loading, inferAssistant: true },
-    error: null
   })),
   on(nexusActions.inferAssistantAndSendSuccess, (state, { assistantId }) => ({
     ...state,
@@ -489,7 +464,6 @@ export const nexusReducer = createReducer(
     ...state,
     chatStream: null,
     loading: { ...state.loading, sendChat: false },
-    error
   })),
   on(nexusActions.chatStreamStarted, (state, { conversationId, question }) => ({
     ...state,
@@ -540,7 +514,6 @@ export const nexusReducer = createReducer(
   on(nexusActions.loadCuratorFeedback, (state) => ({
     ...state,
     loading: { ...state.loading, curatorFeedback: true },
-    error: null
   })),
   on(nexusActions.loadCuratorFeedbackSuccess, (state, { items }) => ({
     ...state,
@@ -550,33 +523,24 @@ export const nexusReducer = createReducer(
   on(nexusActions.loadCuratorFeedbackFailure, (state, { error }) => ({
     ...state,
     loading: { ...state.loading, curatorFeedback: false },
-    error
   })),
   on(nexusActions.reviewFeedback, (state) => ({
     ...state,
     loading: { ...state.loading, reviewFeedback: true },
-    error: null,
-    notice: null
   })),
   on(nexusActions.reviewFeedbackSuccess, (state, { feedback }) => ({
     ...state,
     // Revisada, sai da fila de pendentes.
     curatorFeedback: state.curatorFeedback.filter((item) => item.id !== feedback.id),
-    loading: { ...state.loading, reviewFeedback: false },
-    notice:
-      feedback.status === "validado"
-        ? "Avaliação validada: entra no conjunto de referência na próxima exportação."
-        : "Avaliação descartada."
+    loading: { ...state.loading, reviewFeedback: false }
   })),
   on(nexusActions.reviewFeedbackFailure, (state, { error }) => ({
     ...state,
     loading: { ...state.loading, reviewFeedback: false },
-    error
   })),
   on(nexusActions.exportFeedback, (state) => ({
     ...state,
     loading: { ...state.loading, exportFeedback: true },
-    error: null
   })),
   on(nexusActions.exportFeedbackSuccess, (state) => ({
     ...state,
@@ -585,13 +549,11 @@ export const nexusReducer = createReducer(
   on(nexusActions.exportFeedbackFailure, (state, { error }) => ({
     ...state,
     loading: { ...state.loading, exportFeedback: false },
-    error
   })),
 
   on(nexusActions.loadUsageReport, (state) => ({
     ...state,
     loading: { ...state.loading, usageReport: true },
-    error: null
   })),
   on(nexusActions.loadUsageReportSuccess, (state, { report }) => ({
     ...state,
@@ -601,7 +563,6 @@ export const nexusReducer = createReducer(
   on(nexusActions.loadUsageReportFailure, (state, { error }) => ({
     ...state,
     loading: { ...state.loading, usageReport: false },
-    error
   })),
   on(nexusActions.loadUsageLimits, (state) => ({
     ...state,
@@ -615,31 +576,25 @@ export const nexusReducer = createReducer(
   on(nexusActions.loadUsageLimitsFailure, (state, { error }) => ({
     ...state,
     loading: { ...state.loading, usageLimits: false },
-    error
   })),
   on(nexusActions.saveUsageLimits, (state) => ({
     ...state,
     loading: { ...state.loading, saveUsageLimits: true },
-    error: null,
-    notice: null
   })),
   on(nexusActions.saveUsageLimitsSuccess, (state, { limits }) => ({
     ...state,
     usageLimits: limits,
-    loading: { ...state.loading, saveUsageLimits: false },
-    notice: "Limites gravados; valem a partir da próxima pergunta."
+    loading: { ...state.loading, saveUsageLimits: false }
   })),
   on(nexusActions.saveUsageLimitsFailure, (state, { error }) => ({
     ...state,
     loading: { ...state.loading, saveUsageLimits: false },
-    error
   })),
 
 
   on(nexusActions.setAssistantGroups, (state) => ({
     ...state,
     loading: { ...state.loading, assistantGroups: true },
-    error: null
   })),
   on(nexusActions.setAssistantGroupsSuccess, (state, { assistantId, groups }) => ({
     ...state,
@@ -651,14 +606,13 @@ export const nexusReducer = createReducer(
   on(nexusActions.setAssistantGroupsFailure, (state, { error }) => ({
     ...state,
     loading: { ...state.loading, assistantGroups: false },
-    error
   })),
 
   on(nexusActions.loadDocumentAccess, (state, { background }) =>
     // A consulta periodica nao pisca o aviso nem apaga um erro sendo exibido.
     background
       ? state
-      : { ...state, loading: { ...state.loading, documentAccess: true }, error: null }
+      : { ...state, loading: { ...state.loading, documentAccess: true } }
   ),
   on(nexusActions.loadDocumentAccessSuccess, (state, { assistantId, documents }) => ({
     ...state,
@@ -671,13 +625,11 @@ export const nexusReducer = createReducer(
   on(nexusActions.loadDocumentAccessFailure, (state, { error }) => ({
     ...state,
     loading: { ...state.loading, documentAccess: false },
-    error
   })),
 
   on(nexusActions.setDocumentGroups, (state) => ({
     ...state,
     loading: { ...state.loading, documentGroups: true },
-    error: null
   })),
   on(nexusActions.setDocumentGroupsSuccess, (state, { document }) => ({
     ...state,
@@ -692,7 +644,6 @@ export const nexusReducer = createReducer(
   on(nexusActions.setDocumentGroupsFailure, (state, { error }) => ({
     ...state,
     loading: { ...state.loading, documentGroups: false },
-    error
   })),
 
   on(
@@ -702,7 +653,6 @@ export const nexusReducer = createReducer(
     (state) => ({
       ...state,
       loading: { ...state.loading, documentAction: true },
-      error: null
     })
   ),
   on(nexusActions.deleteDocumentSuccess, (state, { assistantId, documentId }) => ({
@@ -738,7 +688,6 @@ export const nexusReducer = createReducer(
     (state, { error }) => ({
       ...state,
       loading: { ...state.loading, documentAction: false },
-      error
     })
   ),
 
@@ -758,12 +707,10 @@ export const nexusReducer = createReducer(
   on(nexusActions.loadIndexStatusFailure, (state, { error }) => ({
     ...state,
     loading: { ...state.loading, indexStatus: false },
-    error
   })),
   on(nexusActions.startReindex, (state) => ({
     ...state,
     loading: { ...state.loading, startReindex: true },
-    error: null
   })),
   on(nexusActions.startReindexSuccess, (state, { job }) => {
     const current = state.indexStatusByAssistant[job.assistant_id];
@@ -781,7 +728,6 @@ export const nexusReducer = createReducer(
   on(nexusActions.startReindexFailure, (state, { error }) => ({
     ...state,
     loading: { ...state.loading, startReindex: false },
-    error
   })),
 
   on(nexusActions.loadAvailableGroupsSuccess, (state, { groups }) => ({
@@ -795,7 +741,6 @@ export const nexusReducer = createReducer(
   on(nexusActions.loadArchivedConversations, (state) => ({
     ...state,
     loading: { ...state.loading, archivedConversations: true },
-    error: null
   })),
   on(nexusActions.loadArchivedConversationsSuccess, (state, { conversations }) => ({
     ...state,
@@ -805,12 +750,10 @@ export const nexusReducer = createReducer(
   on(nexusActions.loadArchivedConversationsFailure, (state, { error }) => ({
     ...state,
     loading: { ...state.loading, archivedConversations: false },
-    error
   })),
   on(nexusActions.openArchivedConversation, nexusActions.deleteArchivedConversation, (state) => ({
     ...state,
     loading: { ...state.loading, archivedAction: true },
-    error: null
   })),
   on(nexusActions.openArchivedConversationSuccess, (state, { conversation }) => ({
     ...state,
@@ -838,14 +781,12 @@ export const nexusReducer = createReducer(
     (state, { error }) => ({
       ...state,
       loading: { ...state.loading, archivedAction: false },
-      error
     })
   ),
 
   on(nexusActions.loadAuditEvents, (state) => ({
     ...state,
     loading: { ...state.loading, auditEvents: true },
-    error: null
   })),
   on(nexusActions.loadAuditEventsSuccess, (state, { events }) => ({
     ...state,
@@ -855,7 +796,6 @@ export const nexusReducer = createReducer(
   on(nexusActions.loadAuditEventsFailure, (state, { error }) => ({
     ...state,
     loading: { ...state.loading, auditEvents: false },
-    error
   }))
 );
 

@@ -18,6 +18,7 @@ import { summarizerEffects } from "./app/store/summarizer.effects";
 import { summarizerFeatureKey, summarizerReducer } from "./app/store/summarizer.reducer";
 import { nexusEffects } from "./app/store/nexus.effects";
 import { nexusFeatureKey, nexusReducer } from "./app/store/nexus.reducer";
+import { uiFeatureKey, uiReducer } from "./app/store/ui/ui.reducer";
 
 bootstrapApplication(AppComponent, {
   providers: [
@@ -25,6 +26,7 @@ bootstrapApplication(AppComponent, {
     provideRouter(appRoutes),
     provideStore({
       [nexusFeatureKey]: nexusReducer,
+      [uiFeatureKey]: uiReducer,
       [authFeatureKey]: authReducer,
       [llmConfigFeatureKey]: llmConfigReducer,
       [summarizerFeatureKey]: summarizerReducer

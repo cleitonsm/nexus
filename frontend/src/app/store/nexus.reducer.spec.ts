@@ -29,6 +29,7 @@ import {
   selectCurrentMessages,
   selectHomeCards
 } from "./nexus.selectors";
+import { initialUiState, uiReducer } from "./ui/ui.reducer";
 
 const assistantConversation = (
   id: string,
@@ -245,7 +246,7 @@ describe("home assistants (CT-128, SPEC-016)", () => {
     const failed = nexusReducer(state, nexusActions.saveHomeAssistantsFailure({ error: "limite" }));
     expect(failed.homeAssistantsDialogOpen).toBe(true);
     expect(failed.homeAssistantsError).toBe("limite");
-    expect(failed.error).toBeNull();
+    expect(uiReducer(initialUiState, nexusActions.saveHomeAssistantsFailure({ error: "limite" })).error).toBeNull();
 
     const saved = nexusReducer(state, nexusActions.saveHomeAssistantsSuccess({ homeAssistants: home }));
     expect(saved.homeAssistantsDialogOpen).toBe(false);
@@ -446,7 +447,10 @@ describe("access management (SPEC-004)", () => {
       nexusActions.setDocumentGroupsFailure({ error: "Você não tem permissão para esta operação." })
     );
 
-    expect(state.error).toBe("Você não tem permissão para esta operação.");
+    expect(
+      uiReducer(initialUiState, nexusActions.setDocumentGroupsFailure({ error: "Você não tem permissão para esta operação." }))
+        .error
+    ).toBe("Você não tem permissão para esta operação.");
     expect(state.loading.documentGroups).toBe(false);
   });
 
@@ -499,20 +503,23 @@ describe("document lifecycle (SPEC-005)", () => {
     );
 
   it("background polling neither shows the loading notice nor clears an error", () => {
-    const state = { ...loaded([document("doc-1")]), error: "Arquivo duplicado." };
+    const state = loaded([document("doc-1")]);
+    const shown = { ...initialUiState, error: "Arquivo duplicado." };
     const polled = nexusReducer(
       state,
       nexusActions.loadDocumentAccess({ assistantId: "assistant-1", background: true })
     );
     expect(polled.loading.documentAccess).toBe(false);
-    expect(polled.error).toBe("Arquivo duplicado.");
+    expect(
+      uiReducer(shown, nexusActions.loadDocumentAccess({ assistantId: "assistant-1", background: true })).error
+    ).toBe("Arquivo duplicado.");
 
     const explicit = nexusReducer(
       state,
       nexusActions.loadDocumentAccess({ assistantId: "assistant-1" })
     );
     expect(explicit.loading.documentAccess).toBe(true);
-    expect(explicit.error).toBeNull();
+    expect(uiReducer(shown, nexusActions.loadDocumentAccess({ assistantId: "assistant-1" })).error).toBeNull();
   });
 
   it("removes a deleted document together with its pending version", () => {
@@ -562,7 +569,10 @@ describe("document lifecycle (SPEC-005)", () => {
       nexusActions.deleteDocumentFailure({ error: "a reindex is in progress for this assistant." })
     );
     expect(state.loading.documentAction).toBe(false);
-    expect(state.error).toBe("a reindex is in progress for this assistant.");
+    expect(
+      uiReducer(initialUiState, nexusActions.deleteDocumentFailure({ error: "a reindex is in progress for this assistant." }))
+        .error
+    ).toBe("a reindex is in progress for this assistant.");
   });
 });
 
@@ -633,7 +643,12 @@ describe("chat streaming and feedback (SPEC-006)", () => {
       nexusActions.sendChatQuestionFailure({ error: "Você atingiu o limite de 20 perguntas por minuto." })
     );
     expect(state.chatStream).toBeNull();
-    expect(state.error).toContain("limite");
+    expect(
+      uiReducer(
+        initialUiState,
+        nexusActions.sendChatQuestionFailure({ error: "Você atingiu o limite de 20 perguntas por minuto." })
+      ).error
+    ).toContain("limite");
   });
 
   it("selects the stream only for the current or a new conversation", () => {
@@ -687,7 +702,10 @@ describe("chat streaming and feedback (SPEC-006)", () => {
       nexusActions.reviewFeedbackSuccess({ feedback: { ...pending, status: "validado" } })
     );
     expect(state.curatorFeedback).toEqual([]);
-    expect(state.notice).toContain("validada");
+    expect(
+      uiReducer(initialUiState, nexusActions.reviewFeedbackSuccess({ feedback: { ...pending, status: "validado" } }))
+        .notice
+    ).toContain("validada");
   });
 
   it("keeps the saved usage limits and confirms the change", () => {
@@ -698,8 +716,12 @@ describe("chat streaming and feedback (SPEC-006)", () => {
       })
     );
     expect(state.usageLimits?.per_minute).toBe(5);
-    expect(state.notice).toContain("próxima pergunta");
-    expect(nexusReducer(state, nexusActions.clearError()).notice).toBeNull();
+    const ui = uiReducer(
+      initialUiState,
+      nexusActions.saveUsageLimitsSuccess({ limits: { per_minute: 5, per_day: 100, source: "configurado" } })
+    );
+    expect(ui.notice).toContain("próxima pergunta");
+    expect(uiReducer(ui, nexusActions.clearError()).notice).toBeNull();
   });
 });
 
@@ -773,7 +795,9 @@ describe("index status (RF-31, PC-D2)", () => {
       nexusActions.startReindexFailure({ error: "a reindex is already running." })
     );
     expect(refused.loading.startReindex).toBe(false);
-    expect(refused.error).toBe("a reindex is already running.");
+    expect(uiReducer(initialUiState, nexusActions.startReindexFailure({ error: "a reindex is already running." })).error).toBe(
+      "a reindex is already running."
+    );
   });
 });
 
@@ -840,7 +864,9 @@ describe("archived conversations (PC-D5)", () => {
       nexusActions.deleteArchivedConversationFailure({ error: "forbidden" })
     );
     expect(refused.loading.archivedAction).toBe(false);
-    expect(refused.error).toBe("forbidden");
+    expect(uiReducer(initialUiState, nexusActions.deleteArchivedConversationFailure({ error: "forbidden" })).error).toBe(
+      "forbidden"
+    );
   });
 });
 
@@ -854,7 +880,7 @@ describe("available groups (PC-D6)", () => {
     expect(selectAvailableGroups.projector(loaded)).toEqual(["financeiro", "rh"]);
     const failed = nexusReducer(loaded, nexusActions.loadAvailableGroupsFailure());
     expect(failed.availableGroups).toBeNull();
-    expect(failed.error).toBeNull();
+    expect(uiReducer(initialUiState, nexusActions.loadAvailableGroupsFailure()).error).toBeNull();
   });
 });
 
@@ -876,7 +902,7 @@ describe("chat stream cancellation (SPEC-006 D13)", () => {
     state = nexusReducer(state, nexusActions.chatStreamCancelled());
     expect(state.chatStream).toBeNull();
     expect(state.loading.sendChat).toBe(false);
-    expect(state.error).toBeNull();
+    expect(uiReducer(initialUiState, nexusActions.chatStreamCancelled()).error).toBeNull();
   });
 });
 
@@ -910,6 +936,8 @@ describe("updateAssistant (CT-136, SPEC-017)", () => {
       nexusActions.updateAssistantFailure({ error: "O prompt pode ter até 4000 caracteres." })
     );
     expect(next.loading.updateAssistant).toBe(false);
-    expect(next.error).toContain("4000");
+    expect(
+      uiReducer(initialUiState, nexusActions.updateAssistantFailure({ error: "O prompt pode ter até 4000 caracteres." })).error
+    ).toContain("4000");
   });
 });

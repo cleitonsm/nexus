@@ -47,21 +47,7 @@ export function resolveHomeCards(
     .map((id) => byId.get(id))
     .filter((assistant): assistant is Assistant => assistant !== undefined);
   if (kept.length > 0) {
-    const defaultId =
-      home?.default_assistant_id && byId.has(home.default_assistant_id) &&
-      kept.some((assistant) => assistant.id === home.default_assistant_id)
-        ? home.default_assistant_id
-        : kept[0].id;
-    const ordered = [
-      ...kept.filter((assistant) => assistant.id === defaultId),
-      ...kept.filter((assistant) => assistant.id !== defaultId)
-    ];
-    return {
-      assistants: ordered,
-      defaultId,
-      max,
-      customized: home?.customized ?? false
-    };
+    return savedCards(kept, home, max);
   }
   const first = assistants.slice(0, max);
   return {
@@ -69,6 +55,23 @@ export function resolveHomeCards(
     defaultId: first[0]?.id ?? null,
     max,
     customized: false
+  };
+}
+
+/** Os cartoes gravados que ainda existem, com o padrao primeiro (RN-49). */
+function savedCards(kept: Assistant[], home: HomeAssistants | null, max: number): HomeCards {
+  const savedDefault = home?.default_assistant_id;
+  const defaultId =
+    savedDefault && kept.some((assistant) => assistant.id === savedDefault) ? savedDefault : kept[0].id;
+  const ordered = [
+    ...kept.filter((assistant) => assistant.id === defaultId),
+    ...kept.filter((assistant) => assistant.id !== defaultId)
+  ];
+  return {
+    assistants: ordered,
+    defaultId,
+    max,
+    customized: home?.customized ?? false
   };
 }
 

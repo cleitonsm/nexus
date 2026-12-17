@@ -7,6 +7,7 @@ import {
   AssistantRetrievalInput,
   LlmCredential,
   LlmCredentialConflict,
+  LlmCredentialInput,
   LlmModel,
   LlmProvider,
   LlmSource
@@ -109,6 +110,85 @@ function normalizePrice(raw: string): string | null | undefined {
     return undefined;
   }
   return value;
+}
+
+/** Campos do formulario de credencial (SPEC-013), como o ``getRawValue`` devolve. */
+export interface CredentialFormValue {
+  name: string;
+  provider: LlmProvider;
+  apiUrl: string;
+  defaultModel: string;
+  apiKey: string;
+  makeDefault: boolean;
+}
+
+export interface CredentialFormContext {
+  creating: boolean;
+  current: LlmCredential | null;
+  providerUrls: Record<string, string>;
+}
+
+/** Modelo padrao que vale: o escolhido ou, sem escolha, o primeiro da lista. */
+export function chosenDefaultModel(value: CredentialFormValue, models: LlmModel[]): string {
+  return value.defaultModel || models[0]?.name || "";
+}
+
+/**
+ * Erros do formulario de credencial, na ordem em que a tela os mostra: os da
+ * lista de modelos primeiro, depois nome, URL, modelo padrao e chave (D12).
+ */
+export function credentialFormErrors(
+  value: CredentialFormValue,
+  models: LlmModel[],
+  rowErrors: string[],
+  context: CredentialFormContext
+): string[] {
+  const errors = [...rowErrors];
+  const defaultModel = chosenDefaultModel(value, models);
+  if (!value.name.trim()) {
+    errors.push("Informe o nome da credencial.");
+  }
+  if (value.provider === "custom" && !value.apiUrl.trim()) {
+    errors.push("Informe a URL do endpoint compatível com chat completions.");
+  }
+  if (models.length && !models.some((model) => model.name === defaultModel)) {
+    errors.push("O modelo padrão precisa estar na lista de modelos.");
+  }
+  const keyError = credentialKeyError(value, context);
+  if (keyError) {
+    errors.push(keyError);
+  }
+  return errors;
+}
+
+function credentialKeyError(value: CredentialFormValue, context: CredentialFormContext): string | null {
+  if (value.apiKey.trim()) {
+    return null;
+  }
+  if (context.creating) {
+    return "Informe a chave de API.";
+  }
+  if (
+    context.current &&
+    destinationChanged(context.current, value.provider, value.apiUrl, context.providerUrls)
+  ) {
+    return "Ao trocar o provedor ou a URL, informe a chave de API do novo destino.";
+  }
+  return null;
+}
+
+/** Corpo do envio; a chave vazia mantem a gravada. */
+export function credentialInputFrom(value: CredentialFormValue, models: LlmModel[]): LlmCredentialInput {
+  const apiKey = value.apiKey.trim();
+  return {
+    name: value.name.trim(),
+    provider: value.provider,
+    api_url: value.provider === "custom" ? value.apiUrl.trim() : null,
+    models,
+    default_model: chosenDefaultModel(value, models),
+    api_key: apiKey || null,
+    make_default: value.makeDefault
+  };
 }
 
 export function priceLabel(model: LlmModel, currency: string): string {

@@ -6,6 +6,8 @@ import { Store } from "@ngrx/store";
 import {
   LLM_PROVIDERS,
   ModelRow,
+  credentialFormErrors,
+  credentialInputFrom,
   describeConflict,
   destinationChanged,
   effectiveUrl,
@@ -194,44 +196,19 @@ export class LlmCredentialsPageComponent {
       return;
     }
     const value = this.form.getRawValue();
-    const { models, errors } = modelsFromRows(this.modelRows());
-    const defaultModel = value.defaultModel || models[0]?.name || "";
-    if (!value.name.trim()) {
-      errors.push("Informe o nome da credencial.");
-    }
-    if (value.provider === "custom" && !value.apiUrl.trim()) {
-      errors.push("Informe a URL do endpoint compatível com chat completions.");
-    }
-    if (models.length && !models.some((model) => model.name === defaultModel)) {
-      errors.push("O modelo padrão precisa estar na lista de modelos.");
-    }
+    const { models, errors: rowErrors } = modelsFromRows(this.modelRows());
     const creating = this.editing() === "new";
     const current = this.editingCredential();
-    const apiKey = value.apiKey.trim();
-    if (creating && !apiKey) {
-      errors.push("Informe a chave de API.");
-    }
-    if (
-      !creating &&
-      current &&
-      !apiKey &&
-      destinationChanged(current, value.provider, value.apiUrl, this.providerUrls())
-    ) {
-      errors.push("Ao trocar o provedor ou a URL, informe a chave de API do novo destino.");
-    }
+    const errors = credentialFormErrors(value, models, rowErrors, {
+      creating,
+      current,
+      providerUrls: this.providerUrls()
+    });
     this.formErrors.set(errors);
     if (errors.length) {
       return;
     }
-    const input = {
-      name: value.name.trim(),
-      provider: value.provider,
-      api_url: value.provider === "custom" ? value.apiUrl.trim() : null,
-      models,
-      default_model: defaultModel,
-      api_key: apiKey || null,
-      make_default: value.makeDefault
-    };
+    const input = credentialInputFrom(value, models);
     if (creating) {
       this.store.dispatch(llmConfigActions.createCredential({ input }));
     } else if (current) {

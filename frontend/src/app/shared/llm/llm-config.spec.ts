@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 
 import { AssistantRetrieval, LlmCredential } from "../models/nexus.models";
 import {
+  CredentialFormValue,
+  credentialFormErrors,
+  credentialInputFrom,
   describeConflict,
   destinationChanged,
   effectiveUrl,
@@ -174,5 +177,73 @@ describe("retrieval draft (RF-91, D6, T3)", () => {
     expect(
       retrievalInputFrom({ hybrid: "", candidates: "", topK: "15", minScore: "" }, stored).errors
     ).toEqual([]);
+  });
+});
+
+describe("formulário de credencial (SPEC-022, extraído de save)", () => {
+  const MODELS = [{ name: "gpt-4o-mini", input_per_1k: null, output_per_1k: null }];
+
+  function value(overrides: Partial<CredentialFormValue> = {}): CredentialFormValue {
+    return {
+      name: " OpenAI ",
+      provider: "openai",
+      apiUrl: "",
+      defaultModel: "",
+      apiKey: " sk-ficticia ",
+      makeDefault: false,
+      ...overrides
+    };
+  }
+
+  const creating = { creating: true, current: null, providerUrls: URLS };
+  const editing = { creating: false, current: credential(), providerUrls: URLS };
+
+  it("aceita uma credencial nova completa", () => {
+    expect(credentialFormErrors(value(), MODELS, [], creating)).toEqual([]);
+  });
+
+  it("mantém a ordem: linhas de modelo, nome, URL, modelo padrão e chave", () => {
+    const errors = credentialFormErrors(
+      value({ name: " ", provider: "custom", defaultModel: "outro", apiKey: "" }),
+      MODELS,
+      ["Erro da linha 1."],
+      creating
+    );
+    expect(errors).toEqual([
+      "Erro da linha 1.",
+      "Informe o nome da credencial.",
+      "Informe a URL do endpoint compatível com chat completions.",
+      "O modelo padrão precisa estar na lista de modelos.",
+      "Informe a chave de API."
+    ]);
+  });
+
+  it("sem modelos, o modelo padrão não é exigido", () => {
+    expect(credentialFormErrors(value({ defaultModel: "qualquer" }), [], [], creating)).toEqual([]);
+  });
+
+  it("na edição, a chave vazia só é erro quando o destino muda (D12)", () => {
+    expect(credentialFormErrors(value({ apiKey: "" }), MODELS, [], editing)).toEqual([]);
+    expect(credentialFormErrors(value({ apiKey: "", provider: "gemini" }), MODELS, [], editing)).toEqual([
+      "Ao trocar o provedor ou a URL, informe a chave de API do novo destino."
+    ]);
+    expect(
+      credentialFormErrors(value({ apiKey: "", provider: "gemini" }), MODELS, [], { ...editing, current: null })
+    ).toEqual([]);
+  });
+
+  it("monta o envio com o modelo padrão e a chave aparados", () => {
+    expect(credentialInputFrom(value(), MODELS)).toEqual({
+      name: "OpenAI",
+      provider: "openai",
+      api_url: null,
+      models: MODELS,
+      default_model: "gpt-4o-mini",
+      api_key: "sk-ficticia",
+      make_default: false
+    });
+    expect(
+      credentialInputFrom(value({ provider: "custom", apiUrl: " https://llm.exemplo.test/v1 ", apiKey: " " }), MODELS)
+    ).toMatchObject({ api_url: "https://llm.exemplo.test/v1", api_key: null });
   });
 });

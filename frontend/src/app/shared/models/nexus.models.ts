@@ -1,3 +1,13 @@
+/** Mensagem padrao quando o erro da API nao traz texto proprio. */
+export const UNEXPECTED_ERROR = "Falha inesperada ao processar a requisição.";
+
+/** Corpo do ``PUT /assistants/{id}`` (SPEC-017); aqui para o ``core`` usar (SPEC-022, D3). */
+export interface AssistantProfileInput {
+  name: string;
+  description: string | null;
+  initial_prompt: string | null;
+}
+
 export interface Assistant {
   id: string;
   name: string;
