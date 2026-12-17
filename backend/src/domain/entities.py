@@ -133,6 +133,16 @@ class Document:
     expires_at: datetime | None = None
 
     def __post_init__(self) -> None:
+        self._normalize_owner()
+        if not self.source_name.strip():
+            raise DomainValidationError("document source_name must not be empty.")
+        if not self.content_hash.strip():
+            raise DomainValidationError("document content_hash must not be empty.")
+        self._check_counts()
+        if self.replaces_document_id == self.id:
+            raise DomainValidationError("a document cannot replace itself.")
+
+    def _normalize_owner(self) -> None:
         if self.owner_user_id is not None:
             owner = self.owner_user_id.strip()
             if not owner:
@@ -142,10 +152,8 @@ class Document:
             raise DomainValidationError(
                 "a document bound to a conversation must have an owner."
             )
-        if not self.source_name.strip():
-            raise DomainValidationError("document source_name must not be empty.")
-        if not self.content_hash.strip():
-            raise DomainValidationError("document content_hash must not be empty.")
+
+    def _check_counts(self) -> None:
         if self.chunk_count < 0:
             raise DomainValidationError("document chunk_count must not be negative.")
         if self.attempts < 0:
@@ -154,8 +162,6 @@ class Document:
             raise DomainValidationError("document version must be at least 1.")
         if self.size_bytes is not None and self.size_bytes < 0:
             raise DomainValidationError("document size_bytes must not be negative.")
-        if self.replaces_document_id == self.id:
-            raise DomainValidationError("a document cannot replace itself.")
 
     @property
     def is_indexed(self) -> bool:
