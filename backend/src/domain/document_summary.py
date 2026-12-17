@@ -327,11 +327,7 @@ def plan_summary_batches(sections: Sequence[SectionTokens]) -> tuple[SummaryBatc
     (a infraestrutura divide o paragrafo enorme por frases antes). Documento
     abaixo do minimo e um lote unico (D19).
     """
-    for section in sections:
-        if any(tokens > SUMMARY_BATCH_MAX_TOKENS for tokens in section.paragraph_tokens):
-            raise DomainValidationError(
-                "split paragraphs above the batch maximum before planning."
-            )
+    _require_split_paragraphs(sections)
     pieces = [
         piece
         for section in sections
@@ -341,6 +337,19 @@ def plan_summary_batches(sections: Sequence[SectionTokens]) -> tuple[SummaryBatc
     ]
     if not pieces:
         raise DomainValidationError("document has no text to summarize.")
+    batches = _join_short_last_batch(_fill_batches(pieces))
+    return tuple(SummaryBatch(pieces=tuple(batch)) for batch in batches)
+
+
+def _require_split_paragraphs(sections: Sequence[SectionTokens]) -> None:
+    for section in sections:
+        if any(tokens > SUMMARY_BATCH_MAX_TOKENS for tokens in section.paragraph_tokens):
+            raise DomainValidationError(
+                "split paragraphs above the batch maximum before planning."
+            )
+
+
+def _fill_batches(pieces: Sequence[BatchPiece]) -> list[list[BatchPiece]]:
     batches: list[list[BatchPiece]] = []
     current: list[BatchPiece] = []
     running = 0
@@ -351,16 +360,19 @@ def plan_summary_batches(sections: Sequence[SectionTokens]) -> tuple[SummaryBatc
         current.append(piece)
         running += piece.tokens
     batches.append(current)
-    if len(batches) > 1:
-        last, previous = batches[-1], batches[-2]
-        last_tokens = sum(piece.tokens for piece in last)
-        previous_tokens = sum(piece.tokens for piece in previous)
-        if (
-            last_tokens < SUMMARY_BATCH_MIN_TOKENS
-            and last_tokens + previous_tokens <= SUMMARY_BATCH_MAX_TOKENS
-        ):
-            batches[-2:] = [previous + last]
-    return tuple(SummaryBatch(pieces=tuple(batch)) for batch in batches)
+    return batches
+
+
+def _join_short_last_batch(batches: list[list[BatchPiece]]) -> list[list[BatchPiece]]:
+    """D19: o último lote abaixo do mínimo junta-se ao anterior se couber no máximo."""
+    if len(batches) < 2:
+        return batches
+    last, previous = batches[-1], batches[-2]
+    last_tokens = sum(piece.tokens for piece in last)
+    previous_tokens = sum(piece.tokens for piece in previous)
+    if last_tokens < SUMMARY_BATCH_MIN_TOKENS and last_tokens + previous_tokens <= SUMMARY_BATCH_MAX_TOKENS:
+        return [*batches[:-2], previous + last]
+    return batches
 
 
 def plan_consolidation_groups(mini_summary_tokens: Sequence[int]) -> tuple[tuple[int, ...], ...]:
