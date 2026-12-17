@@ -62,6 +62,7 @@ from src.domain import (
     LLMGateway,
     MessageId,
     MessageRole,
+    SectionText,
     SummaryBatch,
     SummaryStage,
     SummarySectionSplitter,
@@ -86,6 +87,40 @@ _MINI_TOKENS_PER_WORD = 15
 def _utc_now() -> datetime:
     return datetime.now(UTC)
 
+
+
+class _UsageTotal:
+    """Soma do consumo das chamadas em paralelo; só a thread principal soma."""
+
+    __slots__ = ("total",)
+
+    def __init__(self) -> None:
+        self.total = TokenUsage()
+
+    def add(self, usage: TokenUsage) -> None:
+        self.total = self.total + usage
+
+
+def _batch_context(batch: SummaryBatch, texts: list[str]) -> list[ContextChunk]:
+    return [
+        ContextChunk(number=number, text=text, section_path=piece.title, page=piece.page_start)
+        for number, (piece, text) in enumerate(zip(batch.pieces, texts), start=1)
+    ]
+
+
+def _titles_only(context: list[ContextChunk]) -> list[ContextChunk]:
+    return [
+        ContextChunk(
+            number=item.number,
+            text=item.section_path or f"Parte {item.number}",
+            document_id=item.document_id,
+            chunk_id=item.chunk_id,
+            source_name=item.source_name,
+            section_path=item.section_path,
+            page=item.page,
+        )
+        for item in context
+    ]
 
 def _mini_words(batch: SummaryBatch) -> int:
     return max(_MINI_WORDS_MIN, min(_MINI_WORDS_MAX, batch.tokens // _MINI_TOKENS_PER_WORD))
@@ -167,57 +202,61 @@ class SummarizeDocumentUseCase:
     # -- resumo ------------------------------------------------------------
 
     def _summarize(self, job: IngestionJob, document: Document, llm: LLMGateway):
+        sections = self._read_sections(document)
+        batches = plan_summary_batches([section.as_tokens() for section in sections])
+        usage = _UsageTotal()
+        flags = self._summarize_batches(job, document, llm, sections, batches, usage)
+        minis = self._summaries.list_sections(document.id)
+        context = sections_as_context(document, minis)
+        words = target_summary_words(sum(item.input_tokens for item in minis))
+        groups = plan_consolidation_groups([self._counter.count(item.content) for item in minis])
+        if len(groups) > 1:
+            result = self._consolidate_in_groups(job, llm, context, groups, words, usage)
+        else:
+            result = complete_summary(
+                llm, context, instruction=CONSOLIDATION_INSTRUCTION, prompt=consolidation_prompt(words)
+            )
+        usage.add(result.usage)
+        self._hold(job)
+        return result.text, result.citations, usage.total, flags, len(batches)
+
+    def _read_sections(self, document: Document) -> list[SectionText]:
         raw_content = self._storage.load(document.storage_key or "")
         extracted = self._indexer.extract(
             source_name=document.source_name, content_type=None, raw_content=raw_content
         )
-        sections = self._splitter.split(extracted)
-        batches = plan_summary_batches([section.as_tokens() for section in sections])
+        return self._splitter.split(extracted)
+
+    def _summarize_batches(
+        self,
+        job: IngestionJob,
+        document: Document,
+        llm: LLMGateway,
+        sections: list[SectionText],
+        batches: list[SummaryBatch],
+        usage: _UsageTotal,
+    ) -> int:
+        """Mini-resumo de cada lote ainda não salvo; devolve os trechos com injeção."""
         by_index = {section.index: section for section in sections}
         done = {item.position for item in self._summaries.list_sections(document.id)}
-        usage = TokenUsage()
-        flags = 0
         total = len(batches)
         self._summaries.set_stage(
             document.id, SummaryStage.SUMMARIZING, batches_done=len(done), batches_total=total
         )
+        flags = 0
         calls: list[tuple[int, Callable[[], SummaryCompletion]]] = []
         for position, batch in enumerate(batches):
             if position in done:
                 continue
             texts = [by_index[piece.section_index].text_for(piece) for piece in batch.pieces]
             flags += sum(1 for text in texts if detect_prompt_injection(text))
-            context = [
-                ContextChunk(
-                    number=number,
-                    text=text,
-                    section_path=piece.title,
-                    page=piece.page_start,
-                )
-                for number, (piece, text) in enumerate(zip(batch.pieces, texts), start=1)
-            ]
-            calls.append(
-                (
-                    position,
-                    _call(llm, context, MINI_SUMMARY_INSTRUCTION, mini_summary_prompt(_mini_words(batch))),
-                )
-            )
+            prompt = mini_summary_prompt(_mini_words(batch))
+            calls.append((position, _call(llm, _batch_context(batch, texts), MINI_SUMMARY_INSTRUCTION, prompt)))
 
         def save_mini(position: int, result: SummaryCompletion) -> None:
-            nonlocal usage
-            usage = usage + result.usage
+            usage.add(result.usage)
             self._hold(job)
-            batch = batches[position]
-            self._summaries.save_section(
-                DocumentSummarySection(
-                    document_id=document.id,
-                    position=position,
-                    title=_batch_title(batch),
-                    input_tokens=batch.tokens,
-                    content=result.text,
-                    page_start=batch.pieces[0].page_start,
-                )
-            )
+            self._save_mini(document, position, batches[position], result.text)
             done.add(position)
             self._summaries.set_stage(
                 document.id,
@@ -227,63 +266,51 @@ class SummarizeDocumentUseCase:
             )
 
         _in_parallel(calls, save_mini)
-        minis = self._summaries.list_sections(document.id)
-        context = sections_as_context(document, minis)
-        words = target_summary_words(sum(item.input_tokens for item in minis))
-        groups = plan_consolidation_groups([self._counter.count(item.content) for item in minis])
-        if len(groups) > 1:
-            # D23: terceiro nivel; os marcadores apontam para os mini-resumos.
-            condensed: dict[int, str] = {}
+        return flags
 
-            def keep_group(position: int, result: SummaryCompletion) -> None:
-                nonlocal usage
-                usage = usage + result.usage
-                condensed[position] = result.text
-                self._hold(job)
+    def _save_mini(self, document: Document, position: int, batch: SummaryBatch, text: str) -> None:
+        self._summaries.save_section(
+            DocumentSummarySection(
+                document_id=document.id,
+                position=position,
+                title=_batch_title(batch),
+                input_tokens=batch.tokens,
+                content=text,
+                page_start=batch.pieces[0].page_start,
+            )
+        )
 
-            group_words = max(150, words // len(groups))
-            _in_parallel(
-                [
-                    (
-                        position,
-                        _call(
-                            llm,
-                            [context[index] for index in group],
-                            GROUP_INSTRUCTION,
-                            group_prompt(group_words),
-                        ),
-                    )
-                    for position, group in enumerate(groups)
-                ],
-                keep_group,
-            )
-            # Os textos condensados vao no pedido; os trechos levam so o titulo
-            # de cada parte, para o marcador [n] continuar resolvendo a citacao.
-            final_context = [
-                ContextChunk(
-                    number=item.number,
-                    text=item.section_path or f"Parte {item.number}",
-                    document_id=item.document_id,
-                    chunk_id=item.chunk_id,
-                    source_name=item.source_name,
-                    section_path=item.section_path,
-                    page=item.page,
-                )
-                for item in context
-            ]
-            prompt = consolidation_prompt(words) + "\n\nTextos condensados:\n\n" + "\n\n".join(
-                condensed[position] for position in range(len(groups))
-            )
-            result = complete_summary(
-                llm, final_context, instruction=CONSOLIDATION_INSTRUCTION, prompt=prompt
-            )
-        else:
-            result = complete_summary(
-                llm, context, instruction=CONSOLIDATION_INSTRUCTION, prompt=consolidation_prompt(words)
-            )
-        usage = usage + result.usage
-        self._hold(job)
-        return result.text, result.citations, usage, flags, total
+    def _consolidate_in_groups(
+        self,
+        job: IngestionJob,
+        llm: LLMGateway,
+        context: list[ContextChunk],
+        groups: list[list[int]],
+        words: int,
+        usage: _UsageTotal,
+    ) -> SummaryCompletion:
+        """D23: terceiro nível; os marcadores apontam para os mini-resumos."""
+        condensed: dict[int, str] = {}
+
+        def keep_group(position: int, result: SummaryCompletion) -> None:
+            usage.add(result.usage)
+            condensed[position] = result.text
+            self._hold(job)
+
+        group_words = max(150, words // len(groups))
+        calls = [
+            (position, _call(llm, [context[index] for index in group], GROUP_INSTRUCTION, group_prompt(group_words)))
+            for position, group in enumerate(groups)
+        ]
+        _in_parallel(calls, keep_group)
+        # Os textos condensados vao no pedido; os trechos levam so o titulo
+        # de cada parte, para o marcador [n] continuar resolvendo a citacao.
+        prompt = consolidation_prompt(words) + "\n\nTextos condensados:\n\n" + "\n\n".join(
+            condensed[position] for position in range(len(groups))
+        )
+        return complete_summary(
+            llm, _titles_only(context), instruction=CONSOLIDATION_INSTRUCTION, prompt=prompt
+        )
 
     def _hold(self, job: IngestionJob) -> None:
         if not self._queue.renew(job, self._clock()):
