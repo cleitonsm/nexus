@@ -155,26 +155,37 @@ def _with_pinned(
     pinned_id: AssistantId,
 ) -> EffectiveHomeAssistants:
     slots = tuple(item for item in dict.fromkeys(visible) if item != pinned_id)
-    slot_set = set(slots)
-    if saved is not None:
-        kept = tuple(item for item in saved.assistant_ids if item in slot_set)
-        if kept or saved.default_id == pinned_id:
-            ordered = tuple(item for item in saved.display_order if item in slot_set)
-            ordered = ordered[: slot_limit(pinned_id)]
-            if saved.default_id in ordered or saved.default_id == pinned_id:
-                default_id = saved.default_id
-            else:
-                default_id = pinned_id  # RN-57: recuo para o resumidor
-            return EffectiveHomeAssistants(
-                assistant_ids=(pinned_id,) + ordered,
-                default_id=default_id,
-                customized=True,
-                pinned_id=pinned_id,
-            )
+    customized = _saved_with_pinned(saved, slots, pinned_id)
+    if customized is not None:
+        return customized
     first = slots[: slot_limit(pinned_id)]
     return EffectiveHomeAssistants(
         assistant_ids=(pinned_id,) + first,
         default_id=pinned_id,
         customized=False,
+        pinned_id=pinned_id,
+    )
+
+
+def _saved_with_pinned(
+    saved: HomeAssistantSelection | None,
+    slots: tuple[AssistantId, ...],
+    pinned_id: AssistantId,
+) -> EffectiveHomeAssistants | None:
+    if saved is None:
+        return None
+    slot_set = set(slots)
+    kept = tuple(item for item in saved.assistant_ids if item in slot_set)
+    if not kept and saved.default_id != pinned_id:
+        return None
+    ordered = tuple(item for item in saved.display_order if item in slot_set)[: slot_limit(pinned_id)]
+    if saved.default_id in ordered or saved.default_id == pinned_id:
+        default_id = saved.default_id
+    else:
+        default_id = pinned_id  # RN-57: recuo para o resumidor
+    return EffectiveHomeAssistants(
+        assistant_ids=(pinned_id,) + ordered,
+        default_id=default_id,
+        customized=True,
         pinned_id=pinned_id,
     )
