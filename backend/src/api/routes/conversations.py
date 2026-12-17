@@ -70,6 +70,7 @@ from src.application.use_cases import (
 from src.domain import (
     AssistantId,
     AuthenticatedUser,
+    Conversation,
     DocumentRepository,
     DomainValidationError,
     IndexOutdatedError,
@@ -99,6 +100,28 @@ archived_router = APIRouter(
 )
 
 
+def _invalid(exc: Exception) -> HTTPException:
+    return HTTPException(
+        status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+        detail=str(exc),
+    )
+
+
+def _detail_response(conversation: Conversation, removed: frozenset[str]) -> ConversationDetailResponse:
+    return ConversationDetailResponse(
+        id=conversation.id.value,
+        assistant_id=conversation.assistant_id.value,
+        created_at=conversation.created_at,
+        updated_at=conversation.updated_at,
+        messages=[
+            _message_response(
+                MessageDTO.from_entity(message, removed_documents=removed)
+            )
+            for message in conversation.messages
+        ],
+    )
+
+
 def _not_found(exc: Exception) -> HTTPException:
     """Conversa inexistente e conversa de outra pessoa respondem igual (RN-24)."""
     return HTTPException(
@@ -126,10 +149,7 @@ def create_conversation(
     try:
         assistant_id = AssistantId(payload.assistant_id)
     except DomainValidationError as exc:
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=str(exc),
-        ) from exc
+        raise _invalid(exc) from exc
 
     assistant = assistant_repository.get_by_id(assistant_id)
     if assistant is None:
@@ -143,10 +163,7 @@ def create_conversation(
             RegisterConversationInput(user=user, assistant_id=assistant_id.value)
         )
     except DomainValidationError as exc:
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=str(exc),
-        ) from exc
+        raise _invalid(exc) from exc
     return ConversationResponse(
         id=result.conversation.id,
         assistant_id=result.conversation.assistant_id,
@@ -171,25 +188,11 @@ def get_conversation(
             ConversationRefInput(user=user, conversation_id=conversation_id)
         )
     except DomainValidationError as exc:
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=str(exc),
-        ) from exc
+        raise _invalid(exc) from exc
     except ConversationNotFoundError as exc:
         raise _not_found(exc) from exc
     removed = use_case.removed_sources(conversation)
-    return ConversationDetailResponse(
-        id=conversation.id.value,
-        assistant_id=conversation.assistant_id.value,
-        created_at=conversation.created_at,
-        updated_at=conversation.updated_at,
-        messages=[
-            _message_response(
-                MessageDTO.from_entity(message, removed_documents=removed)
-            )
-            for message in conversation.messages
-        ],
-    )
+    return _detail_response(conversation, removed)
 
 
 @router.delete(
@@ -211,10 +214,7 @@ def delete_conversation(
             ConversationRefInput(user=user, conversation_id=conversation_id)
         )
     except DomainValidationError as exc:
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=str(exc),
-        ) from exc
+        raise _invalid(exc) from exc
     except ConversationNotFoundError as exc:
         raise _not_found(exc) from exc
     return Response(status_code=status.HTTP_204_NO_CONTENT)
@@ -245,23 +245,12 @@ def add_message(
     except ConversationNotFoundError as exc:
         raise _not_found(exc) from exc
     except DomainValidationError as exc:
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=str(exc),
-        ) from exc
+        raise _invalid(exc) from exc
 
     return _message_response(saved)
 
 
-@router.post(
-    "/{conversation_id}/chat",
-    response_model=ChatResponse,
-    status_code=status.HTTP_201_CREATED,
-)
-def chat_with_assistant(
-    conversation_id: str,
-    payload: ChatRequest,
-    user: AuthenticatedUser = Depends(get_current_user),
+def _chat_use_case(
     access_control: AccessControl = Depends(get_access_control),
     assistant_repository: PostgresAssistantRepository = Depends(
         get_assistant_repository
@@ -278,9 +267,9 @@ def chat_with_assistant(
     metrics: MetricsRecorder = Depends(get_metrics),
     summarizer: SummarizerChat = Depends(get_summarizer_chat),
     workflow_engine: WorkflowEngine = Depends(get_workflow_engine),
-) -> ChatResponse:
-    """Resposta completa de uma vez; mantida para testes e para a avaliacao."""
-    use_case = ChatWithAssistantUseCase(
+) -> ChatWithAssistantUseCase:
+    """Dependência das duas rotas de chat, com e sem streaming."""
+    return ChatWithAssistantUseCase(
         assistant_repository=assistant_repository,
         conversation_repository=conversation_repository,
         context_retriever=context_retriever,
@@ -294,6 +283,20 @@ def chat_with_assistant(
         summarizer=summarizer,
         workflow_engine=workflow_engine,
     )
+
+
+@router.post(
+    "/{conversation_id}/chat",
+    response_model=ChatResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+def chat_with_assistant(
+    conversation_id: str,
+    payload: ChatRequest,
+    user: AuthenticatedUser = Depends(get_current_user),
+    use_case: ChatWithAssistantUseCase = Depends(_chat_use_case),
+) -> ChatResponse:
+    """Resposta completa de uma vez; mantida para testes e para a avaliacao."""
     try:
         result = use_case.execute(_chat_input(user, conversation_id, payload))
     except (ConversationNotFoundError, IndexOutdatedError, ValueError, RuntimeError) as exc:
@@ -311,22 +314,7 @@ def chat_with_assistant_stream(
     payload: ChatRequest,
     user: AuthenticatedUser = Depends(get_current_user),
     session: Session = Depends(get_session),
-    access_control: AccessControl = Depends(get_access_control),
-    assistant_repository: PostgresAssistantRepository = Depends(
-        get_assistant_repository
-    ),
-    conversation_repository: PostgresConversationRepository = Depends(
-        get_conversation_repository
-    ),
-    context_retriever: ContextRetriever = Depends(get_context_retriever),
-    answer_generator: GroundedAnswerGenerator = Depends(get_answer_generator),
-    runtime_resolver: AssistantRuntimeResolver = Depends(get_assistant_runtime_resolver),
-    token_counter: TokenCounter = Depends(get_token_counter),
-    usage_governance: UsageGovernance | None = Depends(get_usage_governance),
-    tracer: Tracer = Depends(get_tracer),
-    metrics: MetricsRecorder = Depends(get_metrics),
-    summarizer: SummarizerChat = Depends(get_summarizer_chat),
-    workflow_engine: WorkflowEngine = Depends(get_workflow_engine),
+    use_case: ChatWithAssistantUseCase = Depends(_chat_use_case),
 ) -> StreamingResponse:
     """RF-58: Server-Sent Events.
 
@@ -336,20 +324,6 @@ def chat_with_assistant_stream(
     diferente do transmitido, como o fallback), ``done`` (resposta completa
     com as citacoes, no formato da rota sem streaming) e ``error``.
     """
-    use_case = ChatWithAssistantUseCase(
-        assistant_repository=assistant_repository,
-        conversation_repository=conversation_repository,
-        context_retriever=context_retriever,
-        answer_generator=answer_generator,
-        token_counter=token_counter,
-        access_control=access_control,
-        usage_governance=usage_governance,
-        tracer=tracer,
-        metrics=metrics,
-        runtime_resolver=runtime_resolver,
-        summarizer=summarizer,
-        workflow_engine=workflow_engine,
-    )
     try:
         events = _in_one_context(
             use_case.start_stream(_chat_input(user, conversation_id, payload))
@@ -392,10 +366,7 @@ def _chat_error(exc: Exception) -> HTTPException:
     if isinstance(exc, IndexOutdatedError):
         return HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc))
     if isinstance(exc, ValueError):
-        return HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=str(exc),
-        )
+        return _invalid(exc)
     # Nao repete o texto da excecao do provedor ao usuario (fix-14).
     logger.warning("chat.upstream_failed", exc_info=exc)
     return HTTPException(
@@ -519,27 +490,13 @@ def get_archived_conversation(
             ArchivedConversationInput(user=user, conversation_id=conversation_id)
         )
     except DomainValidationError as exc:
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=str(exc),
-        ) from exc
+        raise _invalid(exc) from exc
     except ConversationNotFoundError as exc:
         raise _not_found(exc) from exc
     removed = GetConversationUseCase(
         repository, access_control, document_repository
     ).removed_sources(conversation)
-    return ConversationDetailResponse(
-        id=conversation.id.value,
-        assistant_id=conversation.assistant_id.value,
-        created_at=conversation.created_at,
-        updated_at=conversation.updated_at,
-        messages=[
-            _message_response(
-                MessageDTO.from_entity(message, removed_documents=removed)
-            )
-            for message in conversation.messages
-        ],
-    )
+    return _detail_response(conversation, removed)
 
 
 @archived_router.delete(
@@ -558,10 +515,7 @@ def delete_archived_conversation(
             ArchivedConversationInput(user=user, conversation_id=conversation_id)
         )
     except DomainValidationError as exc:
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=str(exc),
-        ) from exc
+        raise _invalid(exc) from exc
     except ConversationNotFoundError as exc:
         raise _not_found(exc) from exc
     return Response(status_code=status.HTTP_204_NO_CONTENT)
