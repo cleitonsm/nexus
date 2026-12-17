@@ -5,6 +5,7 @@ import { Roles } from "../core/auth/auth.models";
 import { ChatMessage, Citation, DocumentAccess } from "../shared/models/nexus.models";
 import { initialAuthState } from "./auth.reducer";
 import { selectMenu } from "./auth.selectors";
+import { initialDocumentsState } from "./documents/documents.reducer";
 import { initialNexusState } from "./nexus.reducer";
 import {
   selectActiveDocumentAccess,
@@ -80,13 +81,16 @@ describe("citacoes por mensagem (RF-38)", () => {
 
 describe("documentos do assistente ativo", () => {
   it("devolve a lista do assistente ativo com o estado de cada documento", () => {
-    const state = nexus({
-      activeAssistantId: "a1",
-      documentAccessByAssistant: {
-        a1: [documentAccess("d1", "indexado"), documentAccess("d2", "processando")],
-        a2: [documentAccess("d3", "falhou")]
+    const state = {
+      ...nexus({ activeAssistantId: "a1" }),
+      documents: {
+        ...initialDocumentsState,
+        documentAccessByAssistant: {
+          a1: [documentAccess("d1", "indexado"), documentAccess("d2", "processando")],
+          a2: [documentAccess("d3", "falhou")]
+        }
       }
-    });
+    };
     expect(selectActiveDocumentAccess(state).map((item) => item.status)).toEqual([
       "indexado",
       "processando"
@@ -94,7 +98,9 @@ describe("documentos do assistente ativo", () => {
   });
 
   it("sem assistente ativo a lista e vazia", () => {
-    expect(selectActiveDocumentAccess(nexus({ activeAssistantId: null }))).toEqual([]);
+    expect(
+      selectActiveDocumentAccess({ ...nexus({ activeAssistantId: null }), documents: initialDocumentsState })
+    ).toEqual([]);
   });
 });
 

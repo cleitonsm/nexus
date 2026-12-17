@@ -5,6 +5,7 @@ import { homeActions } from "../home/home.actions";
 import { nexusActions } from "../nexus.actions";
 import { initialUiState, uiReducer } from "./ui.reducer";
 import { adminActions } from "../admin/admin.actions";
+import { documentsActions } from "../documents/documents.actions";
 
 const shown = { error: "Erro anterior.", notice: "Aviso anterior." };
 
@@ -18,7 +19,7 @@ describe("mensagens gerais (SPEC-022, fatia ui)", () => {
       nexusActions.loadAssistants(),
       nexusActions.deleteConversation({ assistantId: "a1", conversationId: "c1" }),
       adminActions.loadAuditEvents({ filters: { userId: "", action: "", assistantId: "", from: "", to: "" } }),
-      nexusActions.startReindex({ assistantId: "a1" })
+      documentsActions.startReindex({ assistantId: "a1" })
     ];
     for (const action of starts) {
       expect(uiReducer(shown, action)).toEqual({ error: null, notice: "Aviso anterior." });
@@ -32,13 +33,13 @@ describe("mensagens gerais (SPEC-022, fatia ui)", () => {
   });
 
   it("a consulta periódica de documentos não apaga o erro exibido", () => {
-    expect(uiReducer(shown, nexusActions.loadDocumentAccess({ assistantId: "a1", background: true }))).toBe(shown);
-    expect(uiReducer(shown, nexusActions.loadDocumentAccess({ assistantId: "a1" })).error).toBeNull();
+    expect(uiReducer(shown, documentsActions.loadDocumentAccess({ assistantId: "a1", background: true }))).toBe(shown);
+    expect(uiReducer(shown, documentsActions.loadDocumentAccess({ assistantId: "a1" })).error).toBeNull();
   });
 
   it("as falhas gerais mostram o erro; as locais não mexem nele", () => {
     expect(uiReducer(initialUiState, nexusActions.loadConversationFailure({ error: "sumiu" })).error).toBe("sumiu");
-    expect(uiReducer(initialUiState, nexusActions.loadIndexStatusFailure({ error: "índice" })).error).toBe("índice");
+    expect(uiReducer(initialUiState, documentsActions.loadIndexStatusFailure({ error: "índice" })).error).toBe("índice");
     expect(uiReducer(initialUiState, homeActions.saveHomeAssistantsFailure({ error: "local" }))).toBe(initialUiState);
     expect(uiReducer(initialUiState, nexusActions.inferAssistantAndSendFailure({ error: "local" }))).toBe(
       initialUiState

@@ -2,6 +2,7 @@ import { createReducer, on } from "@ngrx/store";
 
 import { nexusActions } from "../nexus.actions";
 import { adminActions } from "../admin/admin.actions";
+import { documentsActions } from "../documents/documents.actions";
 
 /**
  * Mensagens gerais das telas (SPEC-022): o erro e o aviso que todas as telas
@@ -34,18 +35,18 @@ export const uiReducer = createReducer(
     nexusActions.createConversation,
     nexusActions.loadAssistantConversations,
     nexusActions.deleteConversation,
-    nexusActions.uploadDocument,
+    documentsActions.uploadDocument,
     nexusActions.sendChatQuestion,
     nexusActions.inferAssistantAndSend,
     adminActions.loadCuratorFeedback,
     adminActions.exportFeedback,
     adminActions.loadUsageReport,
     nexusActions.setAssistantGroups,
-    nexusActions.setDocumentGroups,
-    nexusActions.deleteDocument,
-    nexusActions.replaceDocument,
-    nexusActions.reprocessDocument,
-    nexusActions.startReindex,
+    documentsActions.setDocumentGroups,
+    documentsActions.deleteDocument,
+    documentsActions.replaceDocument,
+    documentsActions.reprocessDocument,
+    documentsActions.startReindex,
     adminActions.loadArchivedConversations,
     adminActions.openArchivedConversation,
     adminActions.deleteArchivedConversation,
@@ -53,7 +54,7 @@ export const uiReducer = createReducer(
     clearsError
   ),
   // A consulta periodica nao apaga um erro sendo exibido.
-  on(nexusActions.loadDocumentAccess, (state, { background }) => (background ? state : clearsError(state))),
+  on(documentsActions.loadDocumentAccess, (state, { background }) => (background ? state : clearsError(state))),
   on(adminActions.reviewFeedback, adminActions.saveUsageLimits, () => initialUiState),
   on(
     nexusActions.loadAssistantsFailure,
@@ -64,7 +65,7 @@ export const uiReducer = createReducer(
     nexusActions.loadAssistantConversationsFailure,
     nexusActions.deleteConversationFailure,
     nexusActions.loadConversationFailure,
-    nexusActions.uploadDocumentFailure,
+    documentsActions.uploadDocumentFailure,
     nexusActions.sendChatQuestionFailure,
     adminActions.loadCuratorFeedbackFailure,
     adminActions.reviewFeedbackFailure,
@@ -73,13 +74,13 @@ export const uiReducer = createReducer(
     adminActions.loadUsageLimitsFailure,
     adminActions.saveUsageLimitsFailure,
     nexusActions.setAssistantGroupsFailure,
-    nexusActions.loadDocumentAccessFailure,
-    nexusActions.setDocumentGroupsFailure,
-    nexusActions.deleteDocumentFailure,
-    nexusActions.replaceDocumentFailure,
-    nexusActions.reprocessDocumentFailure,
-    nexusActions.loadIndexStatusFailure,
-    nexusActions.startReindexFailure,
+    documentsActions.loadDocumentAccessFailure,
+    documentsActions.setDocumentGroupsFailure,
+    documentsActions.deleteDocumentFailure,
+    documentsActions.replaceDocumentFailure,
+    documentsActions.reprocessDocumentFailure,
+    documentsActions.loadIndexStatusFailure,
+    documentsActions.startReindexFailure,
     adminActions.loadArchivedConversationsFailure,
     adminActions.openArchivedConversationFailure,
     adminActions.deleteArchivedConversationFailure,
