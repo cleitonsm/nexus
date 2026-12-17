@@ -185,17 +185,7 @@ class ContextRetriever:
         reference = parse_legal_reference(query)
         if reference is None:
             return None
-        fetched = self._vector_store_gateway.fetch_article(
-            CollectionName.from_assistant_id(assistant_id),
-            reference.article,
-            ARTICLE_MAX_CHUNKS,
-            user_groups=user_groups,
-        )
-        if len(fetched) >= ARTICLE_MAX_CHUNKS:
-            logger.warning(
-                "retrieval.article.truncated",
-                extra={"article": reference.article, "limit": ARTICLE_MAX_CHUNKS},
-            )
+        fetched = self._fetch_article(assistant_id, reference, user_groups)
         runs = _article_runs([item for item in fetched if item.text.strip()])
         if not runs:
             return None
@@ -207,6 +197,26 @@ class ContextRetriever:
         else:
             results = [item for run in chosen for item in run]
         return StructuralContext(reference=reference, results=results)
+
+    def _fetch_article(
+        self,
+        assistant_id: AssistantId,
+        reference: LegalReference,
+        user_groups: frozenset[str] | None,
+    ) -> list[SearchResult]:
+        """Leitura de artigo; os filtros de acesso e de trecho ativo (RN-34) ficam no gateway (`_filter` de `qdrant_store.py`)."""
+        fetched = self._vector_store_gateway.fetch_article(
+            CollectionName.from_assistant_id(assistant_id),
+            reference.article,
+            ARTICLE_MAX_CHUNKS,
+            user_groups=user_groups,
+        )
+        if len(fetched) >= ARTICLE_MAX_CHUNKS:
+            logger.warning(
+                "retrieval.article.truncated",
+                extra={"article": reference.article, "limit": ARTICLE_MAX_CHUNKS},
+            )
+        return fetched
 
     def _part_of(
         self,
@@ -268,14 +278,25 @@ def _choose_runs(
     entram se a pergunta citar o ADCT, e os demais so se nao citar.
     """
     runs = _by_transitional_part(runs, query)
+    hinted = _first_found_by_search(runs, candidates)
+    if hinted is not None:
+        return [hinted]
+    return _runs_by_document_name(runs, query)
+
+
+def _first_found_by_search(
+    runs: list[list[SearchResult]], candidates: list[SearchResult]
+) -> list[SearchResult] | None:
     positions = {item.chunk_id: index for index, item in enumerate(candidates)}
     hinted = [
         (min(positions[item.chunk_id] for item in run if item.chunk_id in positions), run)
         for run in runs
         if any(item.chunk_id in positions for item in run)
     ]
-    if hinted:
-        return [min(hinted, key=lambda pair: pair[0])[1]]
+    return min(hinted, key=lambda pair: pair[0])[1] if hinted else None
+
+
+def _runs_by_document_name(runs: list[list[SearchResult]], query: str) -> list[list[SearchResult]]:
     first_by_document: dict[str, list[SearchResult]] = {}
     for run in runs:
         first_by_document.setdefault(run[0].document_id.value, run)

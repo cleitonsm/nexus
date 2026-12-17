@@ -503,8 +503,6 @@ def _to_result(point: models.ScoredPoint | models.Record) -> SearchResult | None
         or not isinstance(text, str)
     ):
         return None
-    page = payload.get("page")
-    chunk_index = payload.get("chunk_index")
     score = getattr(point, "score", None)
     return SearchResult(
         chunk_id=chunk_id,
@@ -513,9 +511,17 @@ def _to_result(point: models.ScoredPoint | models.Record) -> SearchResult | None
         text=text,
         source_name=str(payload.get("source_name") or ""),
         section_path=str(payload.get("section_path") or ""),
-        page=page if isinstance(page, int) and page >= 1 else None,
-        chunk_index=chunk_index if isinstance(chunk_index, int) else None,
+        page=_page(payload.get("page")),
+        chunk_index=_int_or_none(payload.get("chunk_index")),
     )
+
+
+def _page(value: object) -> int | None:
+    return value if isinstance(value, int) and value >= 1 else None
+
+
+def _int_or_none(value: object) -> int | None:
+    return value if isinstance(value, int) else None
 
 
 def _payload(chunk: VectorChunk) -> dict[str, object]:

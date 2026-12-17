@@ -165,6 +165,26 @@ class UpdateAssistantLLMUseCase(_AssistantConfiguration):
         assistant = self._get(data.assistant_id)
         credential_id = (data.credential_id or "").strip() or None
         model = (data.model or "").strip() or None
+        self._check_model_in_credential(credential_id, model)
+        saved = self._assistants.update_llm_choice(
+            assistant.id,
+            credential_id=LLMCredentialId(credential_id) if credential_id else None,
+            model=model,
+        )
+        if saved is None:
+            raise AssistantNotFoundError("assistant not found.")
+        self._access.audit(
+            data.user,
+            AuditAction.ASSISTANT_LLM_CHANGED,
+            resource_type=AuditResource.ASSISTANT,
+            resource_id=saved.id.value,
+            details=_llm_change_details(assistant, saved, credential_id, model),
+        )
+        return describe_assistant_llm(
+            saved, credentials=self._credentials, environment=self._environment
+        )
+
+    def _check_model_in_credential(self, credential_id: str | None, model: str | None) -> None:
         if credential_id is not None:
             credential = self._credentials.get(LLMCredentialId(credential_id))
             if credential is None:
@@ -179,33 +199,20 @@ class UpdateAssistantLLMUseCase(_AssistantConfiguration):
             # Escolhida: o modelo precisa estar nela. Seguindo a padrao: na
             # padrao vigente, ao gravar (D11); depois pode recuar.
             credential.model(model)
-        saved = self._assistants.update_llm_choice(
-            assistant.id,
-            credential_id=LLMCredentialId(credential_id) if credential_id else None,
-            model=model,
-        )
-        if saved is None:
-            raise AssistantNotFoundError("assistant not found.")
-        self._access.audit(
-            data.user,
-            AuditAction.ASSISTANT_LLM_CHANGED,
-            resource_type=AuditResource.ASSISTANT,
-            resource_id=saved.id.value,
-            details={
-                "assistant_id": saved.id.value,
-                "credential_id": credential_id,
-                "model": model,
-                "previous_credential_id": (
-                    assistant.llm_credential_id.value
-                    if assistant.llm_credential_id
-                    else None
-                ),
-                "previous_model": assistant.llm_model,
-            },
-        )
-        return describe_assistant_llm(
-            saved, credentials=self._credentials, environment=self._environment
-        )
+
+
+def _llm_change_details(
+    assistant: Assistant, saved: Assistant, credential_id: str | None, model: str | None
+) -> dict[str, object]:
+    return {
+        "assistant_id": saved.id.value,
+        "credential_id": credential_id,
+        "model": model,
+        "previous_credential_id": (
+            assistant.llm_credential_id.value if assistant.llm_credential_id else None
+        ),
+        "previous_model": assistant.llm_model,
+    }
 
 
 class GetAssistantRetrievalUseCase(_AssistantConfiguration):

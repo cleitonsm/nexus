@@ -1,0 +1,69 @@
+﻿
+Running 28 tests using 1 worker
+
+  ok  1 e2e\access.spec.ts:20:7 › E1: admin.nexus acessa so as rotas do seu papel e sai (3.4s)
+  ok  2 e2e\access.spec.ts:20:7 › E1: curadora.rh acessa so as rotas do seu papel e sai (2.8s)
+  ok  3 e2e\access.spec.ts:20:7 › E1: usuario.rh acessa so as rotas do seu papel e sai (2.8s)
+  ok  4 e2e\access.spec.ts:20:7 › E1: usuario.financeiro acessa so as rotas do seu papel e sai (2.8s)
+  ok  5 e2e\access.spec.ts:37:5 › E1: sem sessao, qualquer rota leva ao login (584ms)
+  ok  6 e2e\assistant-edit.spec.ts:61:7 › CT-137: edicao do assistente (SPEC-017) › administrador edita nome e prompt e ve o nome novo sem recarregar (RF-108, RF-110) (2.0s)
+  ok  7 e2e\assistant-edit.spec.ts:89:7 › CT-137: edicao do assistente (SPEC-017) › prompt vazio mostra o aviso e prompt acima do limite bloqueia (D3, D4) (1.5s)
+  ok  8 e2e\assistant-edit.spec.ts:104:7 › CT-137: edicao do assistente (SPEC-017) › curadora ve o card so no assistente que cura (D1) (1.5s)
+  ok  9 e2e\assistant-edit.spec.ts:111:7 › CT-137: edicao do assistente (SPEC-017) › curadora nao ve o card em assistente sem grupo dela (D1) (1.5s)
+  ok 10 e2e\assistant-edit.spec.ts:119:7 › CT-137: edicao do assistente (SPEC-017) › usuario comum nao chega a tela do card (1.4s)
+  ok 11 e2e\home-assistants.spec.ts:96:7 › CT-129: acesso rapido a assistentes (SPEC-016) › sem escolha: quatro primeiros e o primeiro marcado como padrao (D4, D5) (1.1s)
+  ok 12 e2e\home-assistants.spec.ts:112:7 › CT-129: acesso rapido a assistentes (SPEC-016) › personalizar, recarregar e ver o padrao marcado (RF-103 a RF-107) (2.1s)
+  ok 13 e2e\home-assistants.spec.ts:146:7 › CT-129: acesso rapido a assistentes (SPEC-016) › sem padrao entre os marcados o modal nao salva; Cancelar fecha sem gravar (1.5s)
+  ok 14 e2e\home-assistants.spec.ts:164:7 › CT-129: acesso rapido a assistentes (SPEC-016) › Nova conversa volta ao assistente padrao (RF-105) (1.2s)
+  ok 15 e2e\login-theme.spec.ts:16:7 › tema de login do Keycloak (SPEC-011) › CT-87: carrega o tema nexus com marca, selo e botao em pilula (742ms)
+  ok 16 e2e\login-theme.spec.ts:31:7 › tema de login do Keycloak (SPEC-011) › CT-88: senha errada mostra o erro dentro do cartao (974ms)
+  x  17 e2e\login-theme.spec.ts:44:7 › tema de login do Keycloak (SPEC-011) › CT-88: troca para ingles mantendo o layout (1.0m)
+  ok 18 e2e\login-theme.spec.ts:56:7 › tema de login do Keycloak (SPEC-011) › RNF-36: sem rolagem horizontal a 360 px (655ms)
+  ok 19 e2e\navigation.spec.ts:23:7 › CT-81: menu Administracao conforme o papel › admin ve os seis itens, na ordem da SPEC (1.1s)
+  ok 20 e2e\navigation.spec.ts:36:7 › CT-81: menu Administracao conforme o papel › curadora ve Documentos e permissoes e Avaliacoes (1.1s)
+  ok 21 e2e\navigation.spec.ts:41:7 › CT-81: menu Administracao conforme o papel › usuario comum nao ve o botao Administracao, mas ve Sair (889ms)
+  ok 22 e2e\navigation.spec.ts:48:7 › CT-81: menu Administracao conforme o papel › Chaves de LLM abre a tela de credenciais (SPEC-013) (1.1s)
+  ok 23 e2e\navigation.spec.ts:58:5 › CT-82: na Auditoria, selecionar um assistente leva ao chat em branco (2.0s)
+  ok 24 e2e\navigation.spec.ts:97:5 › CT-83: o menu funciona pelo teclado e fecha com clique fora (1.1s)
+  ok 25 e2e\navigation.spec.ts:116:5 › CT-84: a rota /admin foi removida e leva ao chat (1.1s)
+  ok 26 e2e\summarizer.spec.ts:131:7 › Resumidor de documentos (CT-151) › boas-vindas, envio, etapas e resumo postado (8.0s)
+  -  27 e2e\summarizer.spec.ts:163:7 › Resumidor na pilha real (RNF-37, RNF-40) › mede o envio ate o resumo e o Resumir
+  ok 28 e2e\xss.spec.ts:17:5 › markup malicioso na resposta nao executa nem vira link perigoso (1.8s)
+
+
+  1) e2e\login-theme.spec.ts:44:7 › tema de login do Keycloak (SPEC-011) › CT-88: troca para ingles mantendo o layout 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.getAttribute: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for locator('#login-select-toggle option[value*="kc_locale=en"]')
+
+
+      47 |     const english = await page
+      48 |       .locator('#login-select-toggle option[value*="kc_locale=en"]')
+    > 49 |       .getAttribute("value");
+         |        ^
+      50 |     await page.locator("#login-select-toggle").selectOption(english ?? "");
+      51 |     await expect(page.locator("#kc-login")).toHaveText("Sign in");
+      52 |     await expect(page.locator("#kc-page-title")).toHaveText("Sign in to Nexus");
+        at D:\Projects\nexus\frontend\e2e\login-theme.spec.ts:49:8
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\login-theme-tema-de-login--96cf7-ra-ingles-mantendo-o-layout\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\login-theme-tema-de-login--96cf7-ra-ingles-mantendo-o-layout\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\login-theme-tema-de-login--96cf7-ra-ingles-mantendo-o-layout\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\login-theme-tema-de-login--96cf7-ra-ingles-mantendo-o-layout\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    e2e\login-theme.spec.ts:44:7 › tema de login do Keycloak (SPEC-011) › CT-88: troca para ingles mantendo o layout 
+  1 skipped
+  26 passed (1.9m)

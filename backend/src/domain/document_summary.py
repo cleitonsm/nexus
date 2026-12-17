@@ -189,12 +189,22 @@ def summary_progress(
             failure_detail=document.failure_reason,
         )
     if document.status in (DocumentStatus.PENDING, DocumentStatus.PROCESSING):
-        if summary is not None and summary.stage in _BEFORE_INDEX:
-            return SummaryProgress(stage=summary.stage)
-        if document.status is DocumentStatus.PENDING and document.attempts == 0:
-            return SummaryProgress(stage=SummaryStage.UPLOADED)
-        return SummaryProgress(stage=SummaryStage.EXTRACTING)
-    # Indexado: perguntas liberadas; o resumo segue o registro gravado.
+        return _progress_before_index(document, summary)
+    return _progress_after_index(summary)
+
+
+def _progress_before_index(document: "Document", summary: "DocumentSummary | None") -> SummaryProgress:
+    from .entities import DocumentStatus
+
+    if summary is not None and summary.stage in _BEFORE_INDEX:
+        return SummaryProgress(stage=summary.stage)
+    if document.status is DocumentStatus.PENDING and document.attempts == 0:
+        return SummaryProgress(stage=SummaryStage.UPLOADED)
+    return SummaryProgress(stage=SummaryStage.EXTRACTING)
+
+
+def _progress_after_index(summary: "DocumentSummary | None") -> SummaryProgress:
+    """Indexado: perguntas liberadas; o resumo segue o registro gravado."""
     if summary is None or summary.stage in _BEFORE_INDEX:
         return SummaryProgress(stage=SummaryStage.SUMMARIZING, questions_available=True)
     if summary.stage is SummaryStage.FAILED:
@@ -327,11 +337,7 @@ def plan_summary_batches(sections: Sequence[SectionTokens]) -> tuple[SummaryBatc
     (a infraestrutura divide o paragrafo enorme por frases antes). Documento
     abaixo do minimo e um lote unico (D19).
     """
-    for section in sections:
-        if any(tokens > SUMMARY_BATCH_MAX_TOKENS for tokens in section.paragraph_tokens):
-            raise DomainValidationError(
-                "split paragraphs above the batch maximum before planning."
-            )
+    _require_split_paragraphs(sections)
     pieces = [
         piece
         for section in sections
@@ -341,6 +347,19 @@ def plan_summary_batches(sections: Sequence[SectionTokens]) -> tuple[SummaryBatc
     ]
     if not pieces:
         raise DomainValidationError("document has no text to summarize.")
+    batches = _join_short_last_batch(_fill_batches(pieces))
+    return tuple(SummaryBatch(pieces=tuple(batch)) for batch in batches)
+
+
+def _require_split_paragraphs(sections: Sequence[SectionTokens]) -> None:
+    for section in sections:
+        if any(tokens > SUMMARY_BATCH_MAX_TOKENS for tokens in section.paragraph_tokens):
+            raise DomainValidationError(
+                "split paragraphs above the batch maximum before planning."
+            )
+
+
+def _fill_batches(pieces: Sequence[BatchPiece]) -> list[list[BatchPiece]]:
     batches: list[list[BatchPiece]] = []
     current: list[BatchPiece] = []
     running = 0
@@ -351,16 +370,19 @@ def plan_summary_batches(sections: Sequence[SectionTokens]) -> tuple[SummaryBatc
         current.append(piece)
         running += piece.tokens
     batches.append(current)
-    if len(batches) > 1:
-        last, previous = batches[-1], batches[-2]
-        last_tokens = sum(piece.tokens for piece in last)
-        previous_tokens = sum(piece.tokens for piece in previous)
-        if (
-            last_tokens < SUMMARY_BATCH_MIN_TOKENS
-            and last_tokens + previous_tokens <= SUMMARY_BATCH_MAX_TOKENS
-        ):
-            batches[-2:] = [previous + last]
-    return tuple(SummaryBatch(pieces=tuple(batch)) for batch in batches)
+    return batches
+
+
+def _join_short_last_batch(batches: list[list[BatchPiece]]) -> list[list[BatchPiece]]:
+    """D19: o último lote abaixo do mínimo junta-se ao anterior se couber no máximo."""
+    if len(batches) < 2:
+        return batches
+    last, previous = batches[-1], batches[-2]
+    last_tokens = sum(piece.tokens for piece in last)
+    previous_tokens = sum(piece.tokens for piece in previous)
+    if last_tokens < SUMMARY_BATCH_MIN_TOKENS and last_tokens + previous_tokens <= SUMMARY_BATCH_MAX_TOKENS:
+        return [*batches[:-2], previous + last]
+    return batches
 
 
 def plan_consolidation_groups(mini_summary_tokens: Sequence[int]) -> tuple[tuple[int, ...], ...]:
@@ -574,38 +596,44 @@ def capabilities_markdown(
     return "\n".join(lines)
 
 
+_STAGE_MARKDOWN = {
+    SummaryStage.UPLOADED: "Recebi {name}. O processamento começa em instantes.",
+    SummaryStage.EXTRACTING: "Estou lendo {name}. Assim que terminar, você já pode fazer perguntas.",
+    SummaryStage.INDEXING: "Estou preparando {name} para as perguntas. Falta pouco.",
+    SummaryStage.READY: "O resumo de {name} está pronto. Peça \"resuma\" para vê-lo de novo.",
+}
+
+
 def progress_markdown(progress: SummaryProgress, source_name: str) -> str:
     """D34 e D36: resposta, sem LLM, enquanto o resumo nao esta disponivel."""
     name = f"**{source_name}**"
     stage = progress.stage
-    if stage is SummaryStage.UPLOADED:
-        return f"Recebi {name}. O processamento começa em instantes."
-    if stage is SummaryStage.EXTRACTING:
-        return f"Estou lendo {name}. Assim que terminar, você já pode fazer perguntas."
-    if stage is SummaryStage.INDEXING:
-        return f"Estou preparando {name} para as perguntas. Falta pouco."
     if stage is SummaryStage.SUMMARIZING:
-        step = (
-            f": parte {progress.done} de {progress.total}" if progress.total else ""
-        )
-        return (
-            f"Estou resumindo {name}{step}. O resumo aparece aqui sozinho quando "
-            "ficar pronto; enquanto isso, você já pode fazer perguntas sobre o documento."
-        )
-    if stage is SummaryStage.FAILED and progress.questions_available:
+        return _summarizing_markdown(progress, name)
+    if stage is SummaryStage.FAILED:
+        return _failed_markdown(progress, name)
+    return _STAGE_MARKDOWN.get(stage, "O documento {name} expirou e foi apagado.").format(name=name)
+
+
+def _summarizing_markdown(progress: SummaryProgress, name: str) -> str:
+    step = f": parte {progress.done} de {progress.total}" if progress.total else ""
+    return (
+        f"Estou resumindo {name}{step}. O resumo aparece aqui sozinho quando "
+        "ficar pronto; enquanto isso, você já pode fazer perguntas sobre o documento."
+    )
+
+
+def _failed_markdown(progress: SummaryProgress, name: str) -> str:
+    if progress.questions_available:
         return (
             f"Não consegui gerar o resumo de {name}. Use **Tentar resumir de novo**. "
             "As perguntas sobre o documento continuam disponíveis."
         )
-    if stage is SummaryStage.FAILED:
-        detail = (progress.failure_detail or "").strip()
-        if progress.failure_code == DOCUMENT_TOO_LONG and detail:
-            return f"{detail} Envie um documento menor em uma **Nova conversa**."
-        reason = f" {detail}" if detail else ""
-        return (
-            f"Não consegui processar {name}.{reason} Envie o arquivo de novo em uma "
-            "**Nova conversa**."
-        )
-    if stage is SummaryStage.READY:
-        return f"O resumo de {name} está pronto. Peça \"resuma\" para vê-lo de novo."
-    return f"O documento {name} expirou e foi apagado."
+    detail = (progress.failure_detail or "").strip()
+    if progress.failure_code == DOCUMENT_TOO_LONG and detail:
+        return f"{detail} Envie um documento menor em uma **Nova conversa**."
+    reason = f" {detail}" if detail else ""
+    return (
+        f"Não consegui processar {name}.{reason} Envie o arquivo de novo em uma "
+        "**Nova conversa**."
+    )

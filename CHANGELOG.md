@@ -20,6 +20,10 @@ realizadas; os milestones agrupam as issues por release. As horas seguem o méto
 
 ### Alterado
 
+- SPEC-023, hotspots do backend (#81): `domain/interfaces.py` dividido em `domain/ports/`
+  e `database/repositories.py` (MI 3,5) em `repositories/` por agregado, com os imports
+  antigos mantidos; as 28 funções acima de ciclomática 10 ou cognitiva 15 extraídas em
+  passos; duplicação da `api` 5,83% → 2,17%; `py_dup.py` deixa de contar as migrações.
 - SPEC-024, testes de fronteira e reforço da mutação (#78): mutação do domínio 78,8% →
   92,4% e da aplicação 74,3% → 88,3%, só com testes (fronteiras de nomes, uso, resumo,
   auditoria e job do resumidor, e a regra de registros imutáveis); `mutate.py --sempre`

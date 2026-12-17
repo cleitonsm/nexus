@@ -1,0 +1,171 @@
+﻿ Image nexus-worker Building 
+ Image nexus-backend Building 
+ Image nexus-keycloak Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.37kB 0.0s done
+#1 DONE 0.0s
+
+#2 [backend internal] load build definition from backend.Dockerfile
+#2 transferring dockerfile: 1.15kB 0.0s done
+#2 DONE 0.0s
+
+#3 [keycloak internal] load build definition from keycloak.Dockerfile
+#3 transferring dockerfile: 657B 0.0s done
+#3 DONE 0.0s
+
+#4 [keycloak internal] load metadata for quay.io/keycloak/keycloak:26.0
+#4 DONE 0.1s
+
+#5 [worker internal] load metadata for docker.io/library/python:3.12-slim
+#5 DONE 0.1s
+
+#6 [keycloak internal] load .dockerignore
+#6 transferring context: 181B done
+#6 DONE 0.0s
+
+#7 [keycloak internal] load build context
+#7 DONE 0.0s
+
+#8 [keycloak builder 1/3] FROM quay.io/keycloak/keycloak:26.0@sha256:09a381c715ab0b111835b70f2905955274843a219c6f27efb348e4d9f4086858
+#8 resolve quay.io/keycloak/keycloak:26.0@sha256:09a381c715ab0b111835b70f2905955274843a219c6f27efb348e4d9f4086858 0.1s done
+#8 DONE 0.1s
+
+#9 [backend internal] load build context
+#9 transferring context: 1.11MB 0.1s done
+#9 DONE 0.1s
+
+#10 [worker 1/9] FROM docker.io/library/python:3.12-slim@sha256:9d3abd9fc11d06998ccdbdd93b4dd49b5ad7d67fcbbc11c016eb0eb2c2194891
+#10 resolve docker.io/library/python:3.12-slim@sha256:9d3abd9fc11d06998ccdbdd93b4dd49b5ad7d67fcbbc11c016eb0eb2c2194891 0.1s done
+#10 DONE 0.1s
+
+#11 [backend 3/9] RUN apt-get update     && apt-get install -y --no-install-recommends         poppler-utils tesseract-ocr tesseract-ocr-por tesseract-ocr-eng     && rm -rf /var/lib/apt/lists/*
+#11 CACHED
+
+#12 [backend 5/9] RUN pip install --no-cache-dir torch==2.5.1     --index-url https://download.pytorch.org/whl/cpu
+#12 CACHED
+
+#13 [backend 4/9] RUN mkdir -p /app/cache /app/data/documents
+#13 CACHED
+
+#14 [backend 7/9] RUN pip install --no-cache-dir -r /app/requirements.txt
+#14 CACHED
+
+#15 [backend 8/9] COPY backend/alembic.ini /app/alembic.ini
+#15 CACHED
+
+#16 [backend 6/9] COPY backend/requirements.txt /app/requirements.txt
+#16 CACHED
+
+#17 [backend 2/9] WORKDIR /app
+#17 CACHED
+
+#18 [backend 9/9] COPY backend/src /app/src
+#18 CACHED
+
+#14 [worker 7/9] RUN pip install --no-cache-dir -r /app/requirements.txt
+#14 CACHED
+
+#15 [worker 8/9] COPY backend/alembic.ini /app/alembic.ini
+#15 CACHED
+
+#17 [worker 2/9] WORKDIR /app
+#17 CACHED
+
+#11 [worker 3/9] RUN apt-get update     && apt-get install -y --no-install-recommends         poppler-utils tesseract-ocr tesseract-ocr-por tesseract-ocr-eng     && rm -rf /var/lib/apt/lists/*
+#11 CACHED
+
+#12 [worker 5/9] RUN pip install --no-cache-dir torch==2.5.1     --index-url https://download.pytorch.org/whl/cpu
+#12 CACHED
+
+#16 [worker 6/9] COPY backend/requirements.txt /app/requirements.txt
+#16 CACHED
+
+#13 [worker 4/9] RUN mkdir -p /app/cache /app/data/documents
+#13 CACHED
+
+#19 [worker] exporting to image
+#19 exporting layers 0.0s done
+#19 exporting manifest sha256:db9e96bd1fd6caf743326e8f453e6fa06c34088f0a08194ba1e798c4ad96be7a done
+#19 exporting config sha256:66563de27fdeb9f184b237ffaa9cf448e4a193c4c63e2337f68432207ee11456 done
+#19 exporting attestation manifest sha256:8a3ff4075a381a9f2cf986863494f827fdecd4f5d2b9b79505823259dc2971b8
+#19 ...
+
+#7 [keycloak internal] load build context
+#7 transferring context: 23.60kB 0.2s done
+#7 DONE 0.2s
+
+#20 [keycloak builder 3/3] RUN /opt/keycloak/bin/kc.sh build
+#20 CACHED
+
+#21 [keycloak builder 2/3] COPY --chown=keycloak:keycloak infra/keycloak/themes/nexus /opt/keycloak/themes/nexus
+#21 CACHED
+
+#22 [keycloak stage-1 2/2] COPY --from=builder /opt/keycloak/ /opt/keycloak/
+#22 CACHED
+
+#23 [keycloak] exporting to image
+#23 exporting layers 0.0s done
+#23 exporting manifest sha256:ff47e5c3ef5d9f1829aa1d2e2771ac1bd9cf98dc70587b4b01c4793b80561c03 0.0s done
+#23 exporting config sha256:d50a4e8871d3544ae8e9e2d80c74573945a88adef684508655e1e8acf8407756 0.0s done
+#23 exporting attestation manifest sha256:376d1af41cd9ec94611d32be0efea909e30823430aa494e27c399df49a471384 0.1s done
+#23 exporting manifest list sha256:85e3611b6c0029bd8b6f32381e6de8b16f5fb6de3898d2d5836655863165560f
+#23 exporting manifest list sha256:85e3611b6c0029bd8b6f32381e6de8b16f5fb6de3898d2d5836655863165560f 0.1s done
+#23 naming to docker.io/library/nexus-keycloak:latest 0.0s done
+#23 unpacking to docker.io/library/nexus-keycloak:latest 0.0s done
+#23 DONE 0.3s
+
+#19 [worker] exporting to image
+#19 exporting attestation manifest sha256:8a3ff4075a381a9f2cf986863494f827fdecd4f5d2b9b79505823259dc2971b8 0.1s done
+#19 exporting manifest list sha256:1a44e3171f11b8166f1f5539b53d20354b9cfb20ee7c5e456e5922d7e9f05b8e 0.1s done
+#19 naming to docker.io/library/nexus-worker:latest 0.0s done
+#19 unpacking to docker.io/library/nexus-worker:latest 0.0s done
+#19 DONE 0.4s
+
+#24 [backend] exporting to image
+#24 exporting layers done
+#24 exporting manifest sha256:855204775af10c77b329de8de0007556e58d33f9512d7c7fd55b6dd867c40297 done
+#24 exporting config sha256:74818a08bed9f9321218801bf0314e79df4b0ad16df355ee2e043ed42fdbb91d done
+#24 exporting attestation manifest sha256:fe18c6cc7a49403613440d469d9bc2f79a7c486e29c25934946454a8f073b7dc 0.1s done
+#24 exporting manifest list sha256:ebef81a6ccd3d2bc887c860e5942c1c9d8553cfecec1553a598d1abd8d23aef3 0.1s done
+#24 naming to docker.io/library/nexus-backend:latest 0.0s done
+#24 unpacking to docker.io/library/nexus-backend:latest 0.0s done
+#24 DONE 0.5s
+
+#25 [worker] resolving provenance for metadata file
+#25 DONE 0.1s
+
+#26 [backend] resolving provenance for metadata file
+#26 DONE 0.1s
+
+#27 [keycloak] resolving provenance for metadata file
+#27 DONE 0.0s
+ Image nexus-keycloak Built 
+ Image nexus-backend Built 
+ Image nexus-worker Built 
+ Container nexus-qdrant-1 Running 
+ Container nexus-worker-1 Running 
+ Container nexus-keycloak-1 Running 
+ Container nexus-postgres-1 Running 
+ Container nexus-backend-1 Running 
+ Container nexus-postgres-1 Waiting 
+ Container nexus-qdrant-1 Waiting 
+ Container nexus-qdrant-1 Healthy 
+ Container nexus-postgres-1 Healthy 
+ Container nexus-keycloak-db-init-1 Starting 
+ Container nexus-keycloak-db-init-1 Started 
+ Container nexus-keycloak-db-init-1 Waiting 
+ Container nexus-keycloak-db-init-1 Exited 
+ Container nexus-backend-1 Waiting 
+ Container nexus-backend-1 Healthy 
+ Container nexus-worker-1 Waiting 
+ Container nexus-keycloak-1 Waiting 
+ Container nexus-postgres-1 Waiting 
+ Container nexus-backend-1 Waiting 
+ Container nexus-keycloak-db-init-1 Waiting 
+ Container nexus-qdrant-1 Waiting 
+ Container nexus-keycloak-db-init-1 Exited 
+ Container nexus-qdrant-1 Healthy 
+ Container nexus-postgres-1 Healthy 
+ Container nexus-worker-1 Healthy 
+ Container nexus-backend-1 Healthy 
+ Container nexus-keycloak-1 Healthy 

@@ -2,6 +2,8 @@
 
 Mesmos parametros padrao do jscpd (min-tokens 50, min-lines 5), tokens sem
 comentarios nem espacos; conta todas as ocorrencias (criterio do SonarQube).
+As migracoes Alembic ficam de fora (SPEC-023, D4): sao historico do esquema e nao
+podem ser editadas (ADR 0011).
 Uso: python3 py_dup.py <raiz-do-backend> <pasta-de-saida>
 """
 import io
@@ -15,6 +17,9 @@ SKIP = {tokenize.COMMENT, tokenize.NL, tokenize.NEWLINE, tokenize.INDENT, tokeni
         tokenize.ENCODING, tokenize.ENDMARKER}
 
 
+IGNORED = ("src/infrastructure/database/alembic/versions",)
+
+
 def tokens(text):
     out = []
     for t in tokenize.generate_tokens(io.StringIO(text).readline):
@@ -24,7 +29,10 @@ def tokens(text):
 
 
 def main(backend, outdir, min_tokens=50, min_lines=5):
-    files = sorted(p for p in (backend / "src").rglob("*.py") if "__pycache__" not in p.parts)
+    files = sorted(
+        p for p in (backend / "src").rglob("*.py")
+        if "__pycache__" not in p.parts and not p.relative_to(backend).as_posix().startswith(IGNORED)
+    )
     toks = {str(p.relative_to(backend)): tokens(p.read_text(encoding="utf-8")) for p in files}
     windows = defaultdict(list)
     for f, tk in toks.items():
@@ -50,6 +58,7 @@ def main(backend, outdir, min_tokens=50, min_lines=5):
     res = dict(duplicacao_linhas=total_dup, sloc_tokens=total, duplicacao_pct=round(100 * total_dup / total, 2),
                por_camada={k: dict(linhas=v[0], sloc=v[1], pct=round(100 * v[0] / v[1], 2) if v[1] else 0)
                            for k, v in sorted(by_layer.items())},
+               ignorados=list(IGNORED),
                por_arquivo=sorted(((f, len(s)) for f, s in dup.items()), key=lambda x: -x[1])[:15])
     (outdir / "backend-duplicacao.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     return res

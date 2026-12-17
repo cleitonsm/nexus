@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import StrEnum
-from urllib.parse import urlsplit
+from urllib.parse import SplitResult, urlsplit
 
 from .errors import DomainValidationError
 
@@ -100,31 +100,43 @@ def _validated_model(model: str) -> str:
 
 def _validated_url(raw: str, allow_insecure_http: bool) -> str:
     value = raw.strip()
-    if not value:
-        raise DomainValidationError("api_url is required for the custom provider.")
-    if len(value) > MAX_URL_LENGTH:
-        raise DomainValidationError(f"api_url must have at most {MAX_URL_LENGTH} characters.")
-    if any(char.isspace() or ord(char) < 32 for char in value):
-        raise DomainValidationError("api_url must not contain spaces or control characters.")
+    _check_url_text(value)
     try:
         parts = urlsplit(value)
         hostname = parts.hostname
         parts.port  # noqa: B018 - levanta ValueError se a porta for invalida
     except ValueError as exc:
         raise DomainValidationError("api_url is not a valid URL.") from exc
+    _check_scheme(parts.scheme, allow_insecure_http)
+    if not hostname:
+        raise DomainValidationError("api_url must have a host.")
+    _check_no_credentials_or_query(parts)
+    return value
+
+
+def _check_url_text(value: str) -> None:
+    if not value:
+        raise DomainValidationError("api_url is required for the custom provider.")
+    if len(value) > MAX_URL_LENGTH:
+        raise DomainValidationError(f"api_url must have at most {MAX_URL_LENGTH} characters.")
+    if any(char.isspace() or ord(char) < 32 for char in value):
+        raise DomainValidationError("api_url must not contain spaces or control characters.")
+
+
+def _check_scheme(scheme: str, allow_insecure_http: bool) -> None:
     allowed = {"https", "http"} if allow_insecure_http else {"https"}
-    if parts.scheme not in allowed:
+    if scheme not in allowed:
         raise DomainValidationError(
             "api_url must use https."
             if not allow_insecure_http
             else "api_url must use http or https."
         )
-    if not hostname:
-        raise DomainValidationError("api_url must have a host.")
+
+
+def _check_no_credentials_or_query(parts: SplitResult) -> None:
     if parts.username is not None or parts.password is not None or "@" in parts.netloc:
         raise DomainValidationError("api_url must not contain credentials.")
     if parts.query or parts.fragment:
         raise DomainValidationError(
             "api_url must not contain query parameters or a fragment."
         )
-    return value

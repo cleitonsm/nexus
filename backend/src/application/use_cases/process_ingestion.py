@@ -251,12 +251,7 @@ class ProcessNextIngestionJobUseCase:
         if job is None:
             return None
         document = self._documents.get_by_id(job.document_id)
-        if document is None:
-            # Excluido antes da reserva; o job saiu junto com o documento.
-            return None
-        if document.status is DocumentStatus.EXPIRED:
-            # SPEC-018: documento pessoal apagado antes da reserva (lapide).
-            self._queue.complete(job.complete(), document, None)
+        if _finished_before_start(self._queue, job, document):
             return None
         if job.kind is IngestionJobKind.SUMMARIZE:
             # SPEC-018 (D21): o documento ja esta indexado; so o resumo roda.
@@ -268,15 +263,7 @@ class ProcessNextIngestionJobUseCase:
         try:
             return self._index(job, document)
         except _DocumentGoneError:
-            self._vector_store.delete_by_document(
-                CollectionName.from_assistant_id(document.assistant_id),
-                document.id,
-            )
-            tombstone = self._documents.get_by_id(document.id)
-            if tombstone is not None:
-                # SPEC-018: a lapide fica; o job termina sem regravar o documento.
-                self._queue.complete(job.complete(), tombstone, None)
-            logger.info("ingestion.job.document_gone", extra=_log_extra(job, document))
+            _finish_gone(self._vector_store, self._documents, self._queue, job, document)
             return None
         except JobOwnershipLostError:
             # Outra tentativa e dona do job: nao grava nada nem limpa trechos.
@@ -288,9 +275,7 @@ class ProcessNextIngestionJobUseCase:
                 self._fail_summary(document, outcome, exc)
                 return outcome
             except JobOwnershipLostError:
-                logger.warning(
-                    "ingestion.job.ownership_lost", extra=_log_extra(job, document)
-                )
+                logger.warning("ingestion.job.ownership_lost", extra=_log_extra(job, document))
                 return None
 
     def _hold_reservation(self, job: IngestionJob) -> None:
@@ -616,3 +601,34 @@ class RequeueExpiredIngestionJobsUseCase:
         self._queue.fail(job.fail(detail), document)
         if self._summaries is not None:
             self._summaries.fail(document.id, SUMMARY_FAILED)
+
+
+def _finish_gone(
+    vector_store: VectorStoreGateway,
+    documents: DocumentRepository,
+    queue: IngestionJobQueue,
+    job: IngestionJob,
+    document: Document,
+) -> None:
+    """Documento apagado durante o processamento: tira os trechos e encerra o job."""
+    vector_store.delete_by_document(
+        CollectionName.from_assistant_id(document.assistant_id),
+        document.id,
+    )
+    tombstone = documents.get_by_id(document.id)
+    if tombstone is not None:
+        # SPEC-018: a lapide fica; o job termina sem regravar o documento.
+        queue.complete(job.complete(), tombstone, None)
+    logger.info("ingestion.job.document_gone", extra=_log_extra(job, document))
+
+
+def _finished_before_start(queue: IngestionJobQueue, job: IngestionJob, document: Document | None) -> bool:
+    """Documento excluido antes da reserva, ou lapide de documento pessoal expirado."""
+    if document is None:
+        # Excluido antes da reserva; o job saiu junto com o documento.
+        return True
+    if document.status is DocumentStatus.EXPIRED:
+        # SPEC-018: documento pessoal apagado antes da reserva (lapide).
+        queue.complete(job.complete(), document, None)
+        return True
+    return False

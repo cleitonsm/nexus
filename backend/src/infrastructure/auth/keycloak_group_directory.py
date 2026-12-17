@@ -139,19 +139,22 @@ class KeycloakGroupDirectory:
                 name = group.get("name")
                 if isinstance(name, str) and name.strip():
                     names.add(name.strip())
-                children = group.get("subGroups") or []
-                if children:
-                    pending.append(list(children))
-                elif int(group.get("subGroupCount") or 0) > 0:
-                    # Keycloak 23+ nao traz os subgrupos na lista: busca por grupo.
-                    pending.append(
-                        self._paged(
-                            f"{self._groups_url}/{group['id']}/children"
-                            "?briefRepresentation=true",
-                            token,
-                        )
-                    )
+                children = self._children(group, token)
+                if children is not None:
+                    pending.append(children)
         return sorted(names, key=str.casefold)
+
+    def _children(self, group: dict, token: str) -> list[object] | None:
+        children = group.get("subGroups") or []
+        if children:
+            return list(children)
+        if int(group.get("subGroupCount") or 0) > 0:
+            # Keycloak 23+ nao traz os subgrupos na lista: busca por grupo.
+            return self._paged(
+                f"{self._groups_url}/{group['id']}/children?briefRepresentation=true",
+                token,
+            )
+        return None
 
     def _paged(self, url: str, token: str) -> list[object]:
         items: list[object] = []

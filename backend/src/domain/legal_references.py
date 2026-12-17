@@ -133,13 +133,21 @@ def structural_heading(line: str) -> StructuralHeading | None:
         return None
     article = _ARTICLE_LINE.match(text)
     if article is not None:
-        number, ordinal, letter_o, spaced_o, suffix, remainder = article.groups()
-        title = f"Art. {number}{'º' if ordinal or letter_o or spaced_o else ''}"
-        if suffix:
-            title = f"{title}-{suffix}"
-        return StructuralHeading(ARTICLE_LEVEL, title, remainder.strip())
+        return _article_heading(article)
     if _TRANSITIONAL_TITLE.match(_plain(text)) is not None:
         return StructuralHeading(TRANSITIONAL_LEVEL, text)
+    return _structure_heading(text)
+
+
+def _article_heading(article: re.Match[str]) -> StructuralHeading:
+    number, ordinal, letter_o, spaced_o, suffix, remainder = article.groups()
+    title = f"Art. {number}{'º' if ordinal or letter_o or spaced_o else ''}"
+    if suffix:
+        title = f"{title}-{suffix}"
+    return StructuralHeading(ARTICLE_LEVEL, title, remainder.strip())
+
+
+def _structure_heading(text: str) -> StructuralHeading | None:
     structure = _STRUCTURE_LINE.match(text)
     if structure is None:
         return None

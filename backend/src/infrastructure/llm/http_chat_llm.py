@@ -263,6 +263,23 @@ class HttpChatCompletionsLLM(LLMGateway):
         context_chunks: int,
         stream: bool,
     ):
+        http_request = self._build_request(payload, context_chunks=context_chunks, stream=stream)
+        attempts = len(self._retry_delays) + 1
+        for attempt in range(1, attempts + 1):
+            try:
+                return request.urlopen(http_request, timeout=self._timeout_seconds)
+            except TimeoutError as exc:
+                # Conectou, mas os cabecalhos nao chegaram no prazo (D2: sem nova tentativa).
+                raise self._timed_out(exc) from exc
+            except error.HTTPError as exc:
+                self._after_rejection(exc, attempt, attempts)
+            except (error.URLError, ConnectionError, HTTPException) as exc:
+                # ``RemoteDisconnected`` e afins saem do urllib sem o embrulho
+                # de ``URLError``; para o cliente tambem e provedor inalcancavel.
+                self._after_unreachable(exc, attempt, attempts)
+        raise LLMProviderError("LLM provider is unreachable.")
+
+    def _build_request(self, payload: dict[str, Any], *, context_chunks: int, stream: bool) -> request.Request:
         body = json.dumps(payload).encode("utf-8")
         logger.info(
             "llm.request.started",
@@ -275,7 +292,7 @@ class HttpChatCompletionsLLM(LLMGateway):
                 "stream": stream,
             },
         )
-        http_request = request.Request(
+        return request.Request(
             url=self._api_url,
             data=body,
             headers={
@@ -285,45 +302,38 @@ class HttpChatCompletionsLLM(LLMGateway):
             },
             method="POST",
         )
-        attempts = len(self._retry_delays) + 1
-        for attempt in range(1, attempts + 1):
-            try:
-                return request.urlopen(http_request, timeout=self._timeout_seconds)
-            except TimeoutError as exc:
-                # Conectou, mas os cabecalhos nao chegaram no prazo (D2: sem nova tentativa).
-                raise self._timed_out(exc) from exc
-            except error.HTTPError as exc:
-                details = exc.read().decode("utf-8", errors="ignore")
-                logger.warning(
-                    "llm.request.rejected",
-                    extra={
-                        "status_code": exc.code,
-                        "llm_model": self._model,
-                        "attempt": attempt,
-                    },
-                )
-                if exc.code in RETRYABLE_STATUS_CODES and attempt < attempts:
-                    self._wait_before_retry(attempt, str(exc.code))
-                    continue
-                raise LLMProviderError(
-                    f"LLM provider rejected request: {exc.code} {details[:500]}"
-                ) from exc
-            except (error.URLError, ConnectionError, HTTPException) as exc:
-                # ``RemoteDisconnected`` e afins saem do urllib sem o embrulho
-                # de ``URLError``; para o cliente tambem e provedor inalcancavel.
-                logger.warning(
-                    "llm.request.unreachable",
-                    extra={
-                        "reason": str(getattr(exc, "reason", None) or type(exc).__name__),
-                        "llm_model": self._model,
-                        "attempt": attempt,
-                    },
-                )
-                if attempt < attempts:
-                    self._wait_before_retry(attempt, "unreachable")
-                    continue
-                raise LLMProviderError("LLM provider is unreachable.") from exc
-        raise LLMProviderError("LLM provider is unreachable.")
+
+    def _after_rejection(self, exc: error.HTTPError, attempt: int, attempts: int) -> None:
+        """Espera e volta ao laço se o código permite nova tentativa; senão, falha."""
+        details = exc.read().decode("utf-8", errors="ignore")
+        logger.warning(
+            "llm.request.rejected",
+            extra={
+                "status_code": exc.code,
+                "llm_model": self._model,
+                "attempt": attempt,
+            },
+        )
+        if exc.code in RETRYABLE_STATUS_CODES and attempt < attempts:
+            self._wait_before_retry(attempt, str(exc.code))
+            return
+        raise LLMProviderError(
+            f"LLM provider rejected request: {exc.code} {details[:500]}"
+        ) from exc
+
+    def _after_unreachable(self, exc: Exception, attempt: int, attempts: int) -> None:
+        logger.warning(
+            "llm.request.unreachable",
+            extra={
+                "reason": str(getattr(exc, "reason", None) or type(exc).__name__),
+                "llm_model": self._model,
+                "attempt": attempt,
+            },
+        )
+        if attempt < attempts:
+            self._wait_before_retry(attempt, "unreachable")
+            return
+        raise LLMProviderError("LLM provider is unreachable.") from exc
 
     def _wait_before_retry(self, attempt: int, reason: str) -> None:
         delay = self._retry_delays[attempt - 1]

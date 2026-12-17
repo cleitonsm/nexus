@@ -133,6 +133,16 @@ class Document:
     expires_at: datetime | None = None
 
     def __post_init__(self) -> None:
+        self._normalize_owner()
+        if not self.source_name.strip():
+            raise DomainValidationError("document source_name must not be empty.")
+        if not self.content_hash.strip():
+            raise DomainValidationError("document content_hash must not be empty.")
+        self._check_counts()
+        if self.replaces_document_id == self.id:
+            raise DomainValidationError("a document cannot replace itself.")
+
+    def _normalize_owner(self) -> None:
         if self.owner_user_id is not None:
             owner = self.owner_user_id.strip()
             if not owner:
@@ -142,10 +152,8 @@ class Document:
             raise DomainValidationError(
                 "a document bound to a conversation must have an owner."
             )
-        if not self.source_name.strip():
-            raise DomainValidationError("document source_name must not be empty.")
-        if not self.content_hash.strip():
-            raise DomainValidationError("document content_hash must not be empty.")
+
+    def _check_counts(self) -> None:
         if self.chunk_count < 0:
             raise DomainValidationError("document chunk_count must not be negative.")
         if self.attempts < 0:
@@ -154,8 +162,6 @@ class Document:
             raise DomainValidationError("document version must be at least 1.")
         if self.size_bytes is not None and self.size_bytes < 0:
             raise DomainValidationError("document size_bytes must not be negative.")
-        if self.replaces_document_id == self.id:
-            raise DomainValidationError("a document cannot replace itself.")
 
     @property
     def is_indexed(self) -> bool:
@@ -518,12 +524,18 @@ class DocumentSummary:
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "citations", tuple(self.citations))
+        self._check_counts()
+        self._check_stage()
+
+    def _check_counts(self) -> None:
         if self.batches_done < 0 or self.batches_total < 0:
             raise DomainValidationError("summary batches must not be negative.")
         if self.batches_done > self.batches_total:
             raise DomainValidationError("summary batches done must not pass total.")
         if self.document_tokens is not None and self.document_tokens < 0:
             raise DomainValidationError("summary document tokens must not be negative.")
+
+    def _check_stage(self) -> None:
         if self.stage is SummaryStage.READY and not (self.content or "").strip():
             raise DomainValidationError("a ready summary must have content.")
         if self.stage is SummaryStage.FAILED and not (self.failure_code or "").strip():

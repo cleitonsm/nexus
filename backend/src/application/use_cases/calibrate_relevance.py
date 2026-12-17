@@ -117,14 +117,8 @@ class CalibrateRelevanceUseCase:
 
 
 def _point(threshold: float, scores: tuple[ItemScores, ...]) -> ThresholdPoint:
-    inside = [s for s in scores if not s.out_of_scope]
-    outside = [s for s in scores if s.out_of_scope]
-    answered = _ratio(
-        [s.source_score is not None and s.source_score >= threshold for s in inside]
-    )
-    refused = _ratio(
-        [s.top_score is None or s.top_score < threshold for s in outside]
-    )
+    answered = _ratio([_answers(s, threshold) for s in scores if not s.out_of_scope])
+    refused = _ratio([_refuses(s, threshold) for s in scores if s.out_of_scope])
     parts = [value for value in (answered, refused) if value is not None]
     return ThresholdPoint(
         threshold=threshold,
@@ -132,6 +126,16 @@ def _point(threshold: float, scores: tuple[ItemScores, ...]) -> ThresholdPoint:
         refused_out_of_scope=refused,
         balanced=sum(parts) / len(parts) if parts else None,
     )
+
+
+def _answers(scores: ItemScores, threshold: float) -> bool:
+    """Dentro do escopo: a fonte esperada passou da nota."""
+    return scores.source_score is not None and scores.source_score >= threshold
+
+
+def _refuses(scores: ItemScores, threshold: float) -> bool:
+    """Fora do escopo: nenhum trecho passou da nota."""
+    return scores.top_score is None or scores.top_score < threshold
 
 
 def _best(points: tuple[ThresholdPoint, ...]) -> ThresholdPoint | None:

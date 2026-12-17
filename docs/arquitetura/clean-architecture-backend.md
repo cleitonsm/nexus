@@ -18,6 +18,8 @@ Contém entidades, value objects e interfaces estáveis:
 - contratos de repositório
 - contratos de embeddings, vector store e LLM
 
+As portas (`Protocol`) ficam em `src/domain/ports/`, um módulo por assunto: `persistence`, `retrieval`, `llm`, `ingestion` e `operations`. `src/domain/interfaces.py` e `src/domain` reexportam todas, para os imports antigos continuarem válidos (SPEC-023, D2).
+
 ### Application
 
 Contém casos de uso e serviços de aplicação:
@@ -32,7 +34,7 @@ Contém casos de uso e serviços de aplicação:
 
 Implementa detalhes externos:
 
-- persistência PostgreSQL
+- persistência PostgreSQL (repositórios em `infrastructure/database/repositories/`, um módulo por agregado: assistentes, conversas, documentos, ingestão e auditoria; SPEC-023, D1)
 - client Qdrant
 - geração local de embeddings
 - adapters de LLM

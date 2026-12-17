@@ -124,24 +124,7 @@ class CheckIndexConsistencyUseCase:
             if collection is not None
             else {}
         )
-        divergences: list[DocumentDivergence] = []
-        checked = 0
-        for document in documents:
-            expected = expected_points(document)
-            if expected is None:
-                continue
-            checked += 1
-            stored = found.get(document.id.value, 0)
-            if stored != expected:
-                divergences.append(
-                    DocumentDivergence(
-                        document_id=document.id.value,
-                        source_name=document.source_name,
-                        status=document.status.value,
-                        expected=expected,
-                        found=stored,
-                    )
-                )
+        checked, divergences = _compare_points(documents, found)
         known = {document.id.value for document in documents}
         orphans = tuple(
             sorted(
@@ -154,6 +137,29 @@ class CheckIndexConsistencyUseCase:
             assistant_id=assistant_id.value,
             collection_name=name,
             documents_checked=checked,
-            divergences=tuple(divergences),
+            divergences=divergences,
             orphan_documents=orphans,
         )
+
+
+def _compare_points(documents: list[Document], found: dict[str, int]) -> tuple[int, tuple[DocumentDivergence, ...]]:
+    """Documentos conferidos e os que têm no Qdrant outra quantidade de trechos."""
+    divergences: list[DocumentDivergence] = []
+    checked = 0
+    for document in documents:
+        expected = expected_points(document)
+        if expected is None:
+            continue
+        checked += 1
+        stored = found.get(document.id.value, 0)
+        if stored != expected:
+            divergences.append(
+                DocumentDivergence(
+                    document_id=document.id.value,
+                    source_name=document.source_name,
+                    status=document.status.value,
+                    expected=expected,
+                    found=stored,
+                )
+            )
+    return checked, tuple(divergences)

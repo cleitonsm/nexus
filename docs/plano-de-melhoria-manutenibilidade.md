@@ -54,7 +54,7 @@ os testes, e só então mexer nos hotspots.
 | 0 | — (este PR) | definição de pronto e práticas contra o retrabalho | — | já feito | — | — |
 | 1 | [SPEC-020](especificacao/specs/SPEC-020-medicao-continua-de-manutenibilidade.md) | medição a cada PR e bloqueio só de regressão objetiva | 7 | 4,4 | M | etapa 0 |
 | 2 | [SPEC-024](especificacao/specs/SPEC-024-testes-de-fronteira-e-reforco-de-mutacao.md) | testes de fronteira e mutação (domínio ≥ 85%, aplicação ≥ 80%) | 8 | 5,0 | M | 1 |
-| 3 | [SPEC-023](especificacao/specs/SPEC-023-hotspots-do-backend.md) | `repositories.py`, `interfaces.py`, funções acima dos limites e duplicação da `api` | 7 | 4,4 | M | 2 |
+| 3 | [SPEC-023](especificacao/specs/SPEC-023-hotspots-do-backend.md) | `repositories.py`, `interfaces.py`, funções acima dos limites e duplicação da `api` (✅ 2026-12-17) | 7 | 4,4 | M | 2 |
 | 4 | [SPEC-021](especificacao/specs/SPEC-021-langgraph-atras-de-porta-e-decomposicao-do-chat.md) | LangGraph atrás de uma porta (fecha o RNF-11, issue #60) e chat com WMC ≤ 50 | 10 | 7 a 10 | G | 2 e 3 |
 | 5 | [SPEC-022](especificacao/specs/SPEC-022-store-ngrx-por-fatia-e-fronteiras-do-frontend.md) | NgRx por fatia e zero violação no frontend | 9 | 5,7 | M | 1 |
 
