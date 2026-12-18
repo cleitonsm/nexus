@@ -1,22 +1,27 @@
 import "@angular/compiler";
 import { describe, expect, it } from "vitest";
 
-import { nexusActions } from "../nexus.actions";
+import { homeActions } from "../home/home.actions";
+import { conversationsActions } from "../conversations/conversations.actions";
 import { initialUiState, uiReducer } from "./ui.reducer";
+import { adminActions } from "../admin/admin.actions";
+import { documentsActions } from "../documents/documents.actions";
+import { assistantsActions } from "../assistants/assistants.actions";
+import { uiActions } from "./ui.actions";
 
 const shown = { error: "Erro anterior.", notice: "Aviso anterior." };
 
 describe("mensagens gerais (SPEC-022, fatia ui)", () => {
   it("clearError apaga o erro e o aviso", () => {
-    expect(uiReducer(shown, nexusActions.clearError())).toEqual(initialUiState);
+    expect(uiReducer(shown, uiActions.clearError())).toEqual(initialUiState);
   });
 
   it("o início de uma ação apaga o erro de qualquer tela e mantém o aviso", () => {
     const starts = [
-      nexusActions.loadAssistants(),
-      nexusActions.deleteConversation({ assistantId: "a1", conversationId: "c1" }),
-      nexusActions.loadAuditEvents({ filters: { userId: "", action: "", assistantId: "", from: "", to: "" } }),
-      nexusActions.startReindex({ assistantId: "a1" })
+      assistantsActions.loadAssistants(),
+      conversationsActions.deleteConversation({ assistantId: "a1", conversationId: "c1" }),
+      adminActions.loadAuditEvents({ filters: { userId: "", action: "", assistantId: "", from: "", to: "" } }),
+      documentsActions.startReindex({ assistantId: "a1" })
     ];
     for (const action of starts) {
       expect(uiReducer(shown, action)).toEqual({ error: null, notice: "Aviso anterior." });
@@ -25,29 +30,29 @@ describe("mensagens gerais (SPEC-022, fatia ui)", () => {
 
   it("revisar avaliação e gravar limites apagam também o aviso", () => {
     expect(
-      uiReducer(shown, nexusActions.saveUsageLimits({ limits: { per_minute: 1, per_day: 2 } }))
+      uiReducer(shown, adminActions.saveUsageLimits({ limits: { per_minute: 1, per_day: 2 } }))
     ).toEqual(initialUiState);
   });
 
   it("a consulta periódica de documentos não apaga o erro exibido", () => {
-    expect(uiReducer(shown, nexusActions.loadDocumentAccess({ assistantId: "a1", background: true }))).toBe(shown);
-    expect(uiReducer(shown, nexusActions.loadDocumentAccess({ assistantId: "a1" })).error).toBeNull();
+    expect(uiReducer(shown, documentsActions.loadDocumentAccess({ assistantId: "a1", background: true }))).toBe(shown);
+    expect(uiReducer(shown, documentsActions.loadDocumentAccess({ assistantId: "a1" })).error).toBeNull();
   });
 
   it("as falhas gerais mostram o erro; as locais não mexem nele", () => {
-    expect(uiReducer(initialUiState, nexusActions.loadConversationFailure({ error: "sumiu" })).error).toBe("sumiu");
-    expect(uiReducer(initialUiState, nexusActions.loadIndexStatusFailure({ error: "índice" })).error).toBe("índice");
-    expect(uiReducer(initialUiState, nexusActions.saveHomeAssistantsFailure({ error: "local" }))).toBe(initialUiState);
-    expect(uiReducer(initialUiState, nexusActions.inferAssistantAndSendFailure({ error: "local" }))).toBe(
+    expect(uiReducer(initialUiState, conversationsActions.loadConversationFailure({ error: "sumiu" })).error).toBe("sumiu");
+    expect(uiReducer(initialUiState, documentsActions.loadIndexStatusFailure({ error: "índice" })).error).toBe("índice");
+    expect(uiReducer(initialUiState, homeActions.saveHomeAssistantsFailure({ error: "local" }))).toBe(initialUiState);
+    expect(uiReducer(initialUiState, conversationsActions.inferAssistantAndSendFailure({ error: "local" }))).toBe(
       initialUiState
     );
-    expect(uiReducer(shown, nexusActions.loadUsageLimits())).toBe(shown);
+    expect(uiReducer(shown, adminActions.loadUsageLimits())).toBe(shown);
   });
 
   it("os sucessos administrativos mostram o aviso", () => {
     const limits = uiReducer(
       initialUiState,
-      nexusActions.saveUsageLimitsSuccess({ limits: { per_minute: 1, per_day: 2, source: "configurado" } })
+      adminActions.saveUsageLimitsSuccess({ limits: { per_minute: 1, per_day: 2, source: "configurado" } })
     );
     expect(limits.notice).toBe("Limites gravados; valem a partir da próxima pergunta.");
   });

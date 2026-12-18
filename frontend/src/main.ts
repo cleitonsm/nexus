@@ -16,22 +16,34 @@ import { llmConfigEffects } from "./app/store/llm-config.effects";
 import { llmConfigFeatureKey, llmConfigReducer } from "./app/store/llm-config.reducer";
 import { summarizerEffects } from "./app/store/summarizer.effects";
 import { summarizerFeatureKey, summarizerReducer } from "./app/store/summarizer.reducer";
-import { nexusEffects } from "./app/store/nexus.effects";
-import { nexusFeatureKey, nexusReducer } from "./app/store/nexus.reducer";
+import { conversationsEffects } from "./app/store/conversations/conversations.effects";
+import { conversationsFeatureKey, conversationsReducer } from "./app/store/conversations/conversations.reducer";
 import { uiFeatureKey, uiReducer } from "./app/store/ui/ui.reducer";
+import { homeFeatureKey, homeReducer } from "./app/store/home/home.reducer";
+import { homeEffects } from "./app/store/home/home.effects";
+import { adminFeatureKey, adminReducer } from "./app/store/admin/admin.reducer";
+import { adminEffects } from "./app/store/admin/admin.effects";
+import { documentsFeatureKey, documentsReducer } from "./app/store/documents/documents.reducer";
+import { documentsEffects } from "./app/store/documents/documents.effects";
+import { assistantsFeatureKey, assistantsReducer } from "./app/store/assistants/assistants.reducer";
+import { assistantsEffects } from "./app/store/assistants/assistants.effects";
 
 bootstrapApplication(AppComponent, {
   providers: [
     provideHttpClient(withInterceptors([authInterceptor])),
     provideRouter(appRoutes),
     provideStore({
-      [nexusFeatureKey]: nexusReducer,
+      [conversationsFeatureKey]: conversationsReducer,
       [uiFeatureKey]: uiReducer,
+      [homeFeatureKey]: homeReducer,
+      [adminFeatureKey]: adminReducer,
+      [documentsFeatureKey]: documentsReducer,
+      [assistantsFeatureKey]: assistantsReducer,
       [authFeatureKey]: authReducer,
       [llmConfigFeatureKey]: llmConfigReducer,
       [summarizerFeatureKey]: summarizerReducer
     }),
-    provideEffects(nexusEffects, authEffects, llmConfigEffects, summarizerEffects),
+    provideEffects(conversationsEffects, homeEffects, adminEffects, documentsEffects, assistantsEffects, authEffects, llmConfigEffects, summarizerEffects),
     provideStoreDevtools({
       maxAge: 25,
       logOnly: !isDevMode()

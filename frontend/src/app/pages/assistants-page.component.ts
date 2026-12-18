@@ -22,8 +22,10 @@ import { DocumentAccess, DocumentStatus } from "../shared/models/nexus.models";
 import { selectMenu } from "../store/auth.selectors";
 import { llmConfigActions } from "../store/llm-config.actions";
 import { selectLlmError, selectLlmNotice } from "../store/llm-config.selectors";
-import { nexusActions } from "../store/nexus.actions";
 import {
+  assistantsActions,
+  documentsActions,
+  uiActions,
   selectActiveAssistantId,
   selectActiveDocumentAccess,
   selectActiveIndexStatus,
@@ -31,7 +33,7 @@ import {
   selectAvailableGroups,
   selectError,
   selectLoadingState
-} from "../store/nexus.selectors";
+} from "../store";
 
 /**
  * Permissoes do assistente (administrador), documentos com seu estado e
@@ -102,18 +104,18 @@ export class AssistantsPageComponent {
   protected readonly canReprocess = canReprocess;
 
   constructor() {
-    this.store.dispatch(nexusActions.loadAvailableGroups());
+    this.store.dispatch(assistantsActions.loadAvailableGroups());
     effect(() => {
       const assistantId = this.activeAssistantId();
       // SPEC-018 (RN-55): o resumidor nao tem base (a API responderia 409).
       if (assistantId && !this.activeAssistant()?.is_system) {
-        this.store.dispatch(nexusActions.loadDocumentAccess({ assistantId }));
-        this.store.dispatch(nexusActions.loadIndexStatus({ assistantId }));
+        this.store.dispatch(documentsActions.loadDocumentAccess({ assistantId }));
+        this.store.dispatch(documentsActions.loadIndexStatus({ assistantId }));
       }
     });
     // A consulta periodica so existe com a tela aberta.
     inject(DestroyRef).onDestroy(() =>
-      this.store.dispatch(nexusActions.stopDocumentPolling())
+      this.store.dispatch(documentsActions.stopDocumentPolling())
     );
   }
 
@@ -149,7 +151,7 @@ export class AssistantsPageComponent {
   protected confirmDelete(document: DocumentAccess): void {
     this.confirmingDelete.set(null);
     this.store.dispatch(
-      nexusActions.deleteDocument({
+      documentsActions.deleteDocument({
         assistantId: document.assistant_id,
         documentId: document.id
       })
@@ -157,7 +159,7 @@ export class AssistantsPageComponent {
   }
 
   protected reprocess(document: DocumentAccess): void {
-    this.store.dispatch(nexusActions.reprocessDocument({ documentId: document.id }));
+    this.store.dispatch(documentsActions.reprocessDocument({ documentId: document.id }));
   }
 
   protected onReplacementSelected(document: DocumentAccess, event: Event): void {
@@ -165,7 +167,7 @@ export class AssistantsPageComponent {
     const file = target?.files?.[0];
     if (file) {
       this.store.dispatch(
-        nexusActions.replaceDocument({
+        documentsActions.replaceDocument({
           assistantId: document.assistant_id,
           documentId: document.id,
           file
@@ -191,7 +193,7 @@ export class AssistantsPageComponent {
       return;
     }
     const groups = parseGroups(this.draft(assistant.id, this.assistantGroups()));
-    this.store.dispatch(nexusActions.setAssistantGroups({ assistantId: assistant.id, groups }));
+    this.store.dispatch(assistantsActions.setAssistantGroups({ assistantId: assistant.id, groups }));
     this.clearDraft(assistant.id);
   }
 
@@ -200,7 +202,7 @@ export class AssistantsPageComponent {
       return;
     }
     const groups = parseGroups(this.draft(document.id, document.groups));
-    this.store.dispatch(nexusActions.setDocumentGroups({ documentId: document.id, groups }));
+    this.store.dispatch(documentsActions.setDocumentGroups({ documentId: document.id, groups }));
     this.clearDraft(document.id);
   }
 
@@ -213,7 +215,7 @@ export class AssistantsPageComponent {
     const groups = parseGroups(this.uploadGroups());
     for (const file of Array.from(target?.files ?? [])) {
       this.store.dispatch(
-        nexusActions.uploadDocument({ assistantId, file, metadata: {}, groups })
+        documentsActions.uploadDocument({ assistantId, file, metadata: {}, groups })
       );
     }
     if (target) {
@@ -230,7 +232,7 @@ export class AssistantsPageComponent {
     if (!assistantId || !this.canStartReindex() || this.loading().startReindex) {
       return;
     }
-    this.store.dispatch(nexusActions.startReindex({ assistantId }));
+    this.store.dispatch(documentsActions.startReindex({ assistantId }));
   }
 
   protected noticeClass(level: "warning" | "info" | "error"): string {
@@ -245,7 +247,7 @@ export class AssistantsPageComponent {
   }
 
   protected clearError(): void {
-    this.store.dispatch(nexusActions.clearError());
+    this.store.dispatch(uiActions.clearError());
   }
 
   protected clearLlmFeedback(): void {

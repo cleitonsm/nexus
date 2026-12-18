@@ -8,10 +8,11 @@ import { Store } from "@ngrx/store";
 import { Observable, Subject, of, throwError } from "rxjs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { ConversationsApiService } from "../core/services/conversations-api.service";
 import { NexusApiService } from "../core/services/nexus-api.service";
 import { SummaryDocument } from "../shared/models/nexus.models";
 import { SUMMARY_POLL_INTERVAL_MS } from "../shared/summarizer/summarizer";
-import { nexusActions } from "./nexus.actions";
+import { conversationsActions } from "./conversations/conversations.actions";
 import { summarizerActions } from "./summarizer.actions";
 import {
   loadSummaryDocumentEffect,
@@ -87,10 +88,16 @@ describe("summarizer effects (CT-150)", () => {
       uploadConversationDocument: vi.fn(() => of(doc({ conversation_id: "nova" })))
     } as unknown as NexusApiService;
     const actions = new Subject<unknown>();
-    const received = collect(uploadSummaryDocumentEffect(actions as unknown as Actions, api));
+    const received = collect(
+      uploadSummaryDocumentEffect(
+        actions as unknown as Actions,
+        api,
+        api as unknown as ConversationsApiService
+      )
+    );
     actions.next(summarizerActions.uploadDocument({ conversationId: null, assistantId: "sys", file: FILE }));
     expect(received.map((action) => (action as { type: string }).type)).toEqual([
-      nexusActions.createConversationSuccess.type,
+      conversationsActions.createConversationSuccess.type,
       summarizerActions.uploadDocumentSuccess.type
     ]);
     expect(api.uploadConversationDocument).toHaveBeenCalledWith("nova", FILE);
@@ -103,7 +110,13 @@ describe("summarizer effects (CT-150)", () => {
       )
     } as unknown as NexusApiService;
     const actions = new Subject<unknown>();
-    const received = collect(uploadSummaryDocumentEffect(actions as unknown as Actions, api));
+    const received = collect(
+      uploadSummaryDocumentEffect(
+        actions as unknown as Actions,
+        api,
+        api as unknown as ConversationsApiService
+      )
+    );
     actions.next(summarizerActions.uploadDocument({ conversationId: "c1", assistantId: "sys", file: FILE }));
     expect((received[0] as { error: string }).error).toContain("limite");
   });
@@ -150,6 +163,6 @@ describe("summarizer effects (CT-150)", () => {
     actions.next(ready("resumindo"));
     actions.next(ready("pronto"));
     actions.next(ready(null));
-    expect(received).toEqual([nexusActions.loadConversation({ conversationId: "c1" })]);
+    expect(received).toEqual([conversationsActions.loadConversation({ conversationId: "c1" })]);
   });
 });

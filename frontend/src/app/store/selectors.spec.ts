@@ -5,13 +5,14 @@ import { Roles } from "../core/auth/auth.models";
 import { ChatMessage, Citation, DocumentAccess } from "../shared/models/nexus.models";
 import { initialAuthState } from "./auth.reducer";
 import { selectMenu } from "./auth.selectors";
-import { initialNexusState } from "./nexus.reducer";
+import { initialDocumentsState } from "./documents/documents.reducer";
+import { initialConversationsState } from "./conversations/conversations.reducer";
 import {
   selectActiveDocumentAccess,
   selectCurrentChatStream,
   selectCurrentCitationsByMessage,
   selectCurrentMessages
-} from "./nexus.selectors";
+} from "./index";
 
 const citation = (number: number): Citation => ({
   number,
@@ -49,13 +50,13 @@ const documentAccess = (id: string, status: DocumentAccess["status"]): DocumentA
   has_original: true
 });
 
-const nexus = (patch: Partial<typeof initialNexusState>) => ({
-  nexus: { ...initialNexusState, ...patch }
+const withConversations = (patch: Partial<typeof initialConversationsState>) => ({
+  conversations: { ...initialConversationsState, ...patch }
 });
 
 describe("citacoes por mensagem (RF-38)", () => {
   it("agrupa por id, ordena por numero e ignora mensagens sem fontes", () => {
-    const state = nexus({
+    const state = withConversations({
       currentConversationId: "c1",
       messagesByConversation: {
         c1: [
@@ -72,7 +73,7 @@ describe("citacoes por mensagem (RF-38)", () => {
   });
 
   it("sem conversa atual nao ha mensagens nem fontes", () => {
-    const state = nexus({ currentConversationId: null });
+    const state = withConversations({ currentConversationId: null });
     expect(selectCurrentMessages(state)).toEqual([]);
     expect(selectCurrentCitationsByMessage(state)).toEqual({});
   });
@@ -80,13 +81,16 @@ describe("citacoes por mensagem (RF-38)", () => {
 
 describe("documentos do assistente ativo", () => {
   it("devolve a lista do assistente ativo com o estado de cada documento", () => {
-    const state = nexus({
-      activeAssistantId: "a1",
-      documentAccessByAssistant: {
-        a1: [documentAccess("d1", "indexado"), documentAccess("d2", "processando")],
-        a2: [documentAccess("d3", "falhou")]
+    const state = {
+      ...withConversations({ activeAssistantId: "a1" }),
+      documents: {
+        ...initialDocumentsState,
+        documentAccessByAssistant: {
+          a1: [documentAccess("d1", "indexado"), documentAccess("d2", "processando")],
+          a2: [documentAccess("d3", "falhou")]
+        }
       }
-    });
+    };
     expect(selectActiveDocumentAccess(state).map((item) => item.status)).toEqual([
       "indexado",
       "processando"
@@ -94,7 +98,9 @@ describe("documentos do assistente ativo", () => {
   });
 
   it("sem assistente ativo a lista e vazia", () => {
-    expect(selectActiveDocumentAccess(nexus({ activeAssistantId: null }))).toEqual([]);
+    expect(
+      selectActiveDocumentAccess({ ...withConversations({ activeAssistantId: null }), documents: initialDocumentsState })
+    ).toEqual([]);
   });
 });
 
@@ -102,14 +108,14 @@ describe("resposta em streaming", () => {
   it("so aparece na conversa a que pertence", () => {
     const stream = { conversationId: "c1", question: "?", text: "par" };
     expect(
-      selectCurrentChatStream(nexus({ currentConversationId: "c1", chatStream: stream }))
+      selectCurrentChatStream(withConversations({ currentConversationId: "c1", chatStream: stream }))
     ).toEqual(stream);
     expect(
-      selectCurrentChatStream(nexus({ currentConversationId: "c2", chatStream: stream }))
+      selectCurrentChatStream(withConversations({ currentConversationId: "c2", chatStream: stream }))
     ).toBeNull();
     const fresh = { conversationId: null, question: "?", text: "" };
     expect(
-      selectCurrentChatStream(nexus({ currentConversationId: "c2", chatStream: fresh }))
+      selectCurrentChatStream(withConversations({ currentConversationId: "c2", chatStream: fresh }))
     ).toEqual(fresh);
   });
 });

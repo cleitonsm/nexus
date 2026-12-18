@@ -24,8 +24,10 @@ import { SidebarSection, itemTooltipDisabled, sidebarToggleLabel } from "./sideb
 
 import { authActions } from "../store/auth.actions";
 import { selectMenu, selectSessionUser } from "../store/auth.selectors";
-import { nexusActions } from "../store/nexus.actions";
 import {
+  assistantsActions,
+  conversationsActions,
+  uiActions,
   selectActiveAssistantConversations,
   selectActiveAssistantId,
   selectAssistants,
@@ -35,7 +37,7 @@ import {
   selectHomeCards,
   selectLoadingState,
   selectNotice
-} from "../store/nexus.selectors";
+} from "../store";
 
 @Component({
   selector: "app-shell",
@@ -166,7 +168,7 @@ export class ShellComponent {
   );
 
   constructor() {
-    this.store.dispatch(nexusActions.loadAssistants());
+    this.store.dispatch(assistantsActions.loadAssistants());
     // RF-99: fecha o modal quando a exclusao termina sem erro.
     effect(() => {
       const outcome = deletionOutcome(
@@ -228,11 +230,11 @@ export class ShellComponent {
     if (!this.menu().manageAssistants) {
       return;
     }
-    this.store.dispatch(nexusActions.openCreateAssistantModal());
+    this.store.dispatch(assistantsActions.openCreateAssistantModal());
   }
 
   protected closeCreateAssistantModal(): void {
-    this.store.dispatch(nexusActions.closeCreateAssistantModal());
+    this.store.dispatch(assistantsActions.closeCreateAssistantModal());
     this.assistantForm.reset({
       name: "",
       description: "",
@@ -243,7 +245,7 @@ export class ShellComponent {
   }
 
   protected selectAssistant(assistantId: string): void {
-    this.store.dispatch(nexusActions.selectAssistant({ assistantId }));
+    this.store.dispatch(conversationsActions.selectAssistant({ assistantId }));
   }
 
   protected createAssistant(): void {
@@ -260,7 +262,7 @@ export class ShellComponent {
         documentMetadata = JSON.parse(metadataRaw) as Record<string, string>;
       } catch {
         this.store.dispatch(
-          nexusActions.createAssistantFailure({
+          assistantsActions.createAssistantFailure({
             error: "Metadata deve estar em JSON válido, por exemplo {\"origem\":\"manual\"}."
           })
         );
@@ -269,7 +271,7 @@ export class ShellComponent {
     }
 
     this.store.dispatch(
-      nexusActions.createAssistant({
+      assistantsActions.createAssistant({
         name: value.name.trim(),
         description: value.description.trim() ? value.description.trim() : null,
         initialPrompt: value.initialPrompt.trim() ? value.initialPrompt.trim() : null,
@@ -292,13 +294,13 @@ export class ShellComponent {
       return;
     }
     if (assistantId !== this.activeAssistantId()) {
-      this.store.dispatch(nexusActions.applyDefaultAssistant({ assistantId }));
+      this.store.dispatch(conversationsActions.applyDefaultAssistant({ assistantId }));
     }
-    this.store.dispatch(nexusActions.createConversation({ assistantId }));
+    this.store.dispatch(conversationsActions.createConversation({ assistantId }));
   }
 
   protected selectConversation(conversationId: string): void {
-    this.store.dispatch(nexusActions.selectConversation({ conversationId }));
+    this.store.dispatch(conversationsActions.selectConversation({ conversationId }));
   }
 
   /** RF-96: so o administrador ve a acao; a API repete a verificacao. */
@@ -333,10 +335,10 @@ export class ShellComponent {
     }
     this.deletionSubmitted.set(true);
     if (pending.kind === "assistant") {
-      this.store.dispatch(nexusActions.deleteAssistant({ assistantId: pending.assistantId }));
+      this.store.dispatch(assistantsActions.deleteAssistant({ assistantId: pending.assistantId }));
     } else {
       this.store.dispatch(
-        nexusActions.deleteConversation({
+        conversationsActions.deleteConversation({
           assistantId: pending.assistantId,
           conversationId: pending.conversationId
         })
@@ -350,7 +352,7 @@ export class ShellComponent {
     }
     // O erro ja foi lido no modal; nao fica repetido na tela de chat.
     if (this.deletionError()) {
-      this.store.dispatch(nexusActions.clearError());
+      this.store.dispatch(uiActions.clearError());
     }
     this.resetDeletion();
   }
@@ -361,6 +363,6 @@ export class ShellComponent {
   }
 
   protected clearError(): void {
-    this.store.dispatch(nexusActions.clearError());
+    this.store.dispatch(uiActions.clearError());
   }
 }

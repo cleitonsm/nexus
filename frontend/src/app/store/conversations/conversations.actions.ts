@@ -1,0 +1,89 @@
+import { createActionGroup, emptyProps, props } from "@ngrx/store";
+
+import {
+  Assistant,
+  ChatMessage,
+  Conversation,
+  FeedbackRating,
+  MessageFeedback
+} from "../../shared/models/nexus.models";
+
+export const conversationsActions = createActionGroup({
+  source: "Conversations",
+  events: {
+
+    /** SPEC-017: nome, descricao e prompt. */
+
+    "Select Assistant": props<{ assistantId: string }>(),
+    /**
+     * SPEC-016 (D5): torna o padrao o assistente ativo sem levar ao chat; vale no
+     * carregamento, numa tela administrativa inclusive.
+     */
+    "Apply Default Assistant": props<{ assistantId: string }>(),
+
+
+    "Create Conversation": props<{ assistantId: string }>(),
+    "Create Conversation Success": props<{ assistantId: string; conversation: Conversation }>(),
+    "Create Conversation Failure": props<{ error: string }>(),
+    "Load Assistant Conversations": props<{ assistantId: string }>(),
+    "Load Assistant Conversations Success": props<{
+      assistantId: string;
+      conversations: Conversation[];
+    }>(),
+    "Load Assistant Conversations Failure": props<{ error: string }>(),
+    "Select Conversation": props<{ conversationId: string }>(),
+    "Delete Conversation": props<{ assistantId: string; conversationId: string }>(),
+    "Delete Conversation Success": props<{ assistantId: string; conversationId: string }>(),
+    "Delete Conversation Failure": props<{ error: string }>(),
+
+    "Load Conversation": props<{ conversationId: string }>(),
+    "Load Conversation Success": props<{
+      conversationId: string;
+      messages: ChatMessage[];
+    }>(),
+    "Load Conversation Failure": props<{ error: string }>(),
+
+
+    "Send Chat Question": props<{
+      assistantId: string;
+      conversationId: string | null;
+      question: string;
+      topK: number;
+    }>(),
+    "Infer Assistant And Send": props<{ question: string; topK: number }>(),
+    "Infer Assistant And Send Success": props<{
+      assistantId: string;
+      question: string;
+      topK: number;
+    }>(),
+    "Infer Assistant And Send Failure": props<{ error: string }>(),
+    "Clear Infer Assistant Error": emptyProps(),
+    "Send Chat Question Success": props<{
+      conversationId: string;
+      userMessage: ChatMessage;
+      assistantMessage: ChatMessage;
+    }>(),
+    "Send Chat Question Failure": props<{ error: string }>(),
+    /** RF-58: a pergunta aparece na hora e a resposta, em partes. */
+    "Chat Stream Started": props<{ conversationId: string | null; question: string }>(),
+    "Chat Stream Delta": props<{ text: string }>(),
+    /** Texto final diferente do transmitido (fallback): substitui o exibido. */
+    "Chat Stream Replace": props<{ text: string }>(),
+    /** D13: o usuario parou a resposta ou saiu do chat. */
+    "Cancel Chat Stream": emptyProps(),
+    "Chat Stream Cancelled": emptyProps(),
+
+    "Submit Feedback": props<{
+      messageId: string;
+      rating: FeedbackRating;
+      comment: string | null;
+    }>(),
+    "Submit Feedback Success": props<{ feedback: MessageFeedback }>(),
+    "Submit Feedback Failure": props<{ messageId: string; error: string }>(),
+
+
+    /** ``background``: consulta periodica (D4), sem o aviso de carregamento. */
+    /** ``background``: consulta durante a reindexacao, sem aviso de carregamento. */
+    /** Sem a lista, a tela usa o campo de texto; nao e mostrado como erro. */
+  }
+});

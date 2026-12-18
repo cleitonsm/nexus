@@ -1,6 +1,10 @@
 import { createReducer, on } from "@ngrx/store";
 
-import { nexusActions } from "../nexus.actions";
+import { conversationsActions } from "../conversations/conversations.actions";
+import { adminActions } from "../admin/admin.actions";
+import { documentsActions } from "../documents/documents.actions";
+import { assistantsActions } from "../assistants/assistants.actions";
+import { uiActions } from "./ui.actions";
 
 /**
  * Mensagens gerais das telas (SPEC-022): o erro e o aviso que todas as telas
@@ -24,75 +28,75 @@ const showsError = (state: UiState, { error }: { error: string }): UiState => ({
 
 export const uiReducer = createReducer(
   initialUiState,
-  on(nexusActions.clearError, () => initialUiState),
+  on(uiActions.clearError, () => initialUiState),
   on(
-    nexusActions.loadAssistants,
-    nexusActions.createAssistant,
-    nexusActions.updateAssistant,
-    nexusActions.deleteAssistant,
-    nexusActions.createConversation,
-    nexusActions.loadAssistantConversations,
-    nexusActions.deleteConversation,
-    nexusActions.uploadDocument,
-    nexusActions.sendChatQuestion,
-    nexusActions.inferAssistantAndSend,
-    nexusActions.loadCuratorFeedback,
-    nexusActions.exportFeedback,
-    nexusActions.loadUsageReport,
-    nexusActions.setAssistantGroups,
-    nexusActions.setDocumentGroups,
-    nexusActions.deleteDocument,
-    nexusActions.replaceDocument,
-    nexusActions.reprocessDocument,
-    nexusActions.startReindex,
-    nexusActions.loadArchivedConversations,
-    nexusActions.openArchivedConversation,
-    nexusActions.deleteArchivedConversation,
-    nexusActions.loadAuditEvents,
+    assistantsActions.loadAssistants,
+    assistantsActions.createAssistant,
+    assistantsActions.updateAssistant,
+    assistantsActions.deleteAssistant,
+    conversationsActions.createConversation,
+    conversationsActions.loadAssistantConversations,
+    conversationsActions.deleteConversation,
+    documentsActions.uploadDocument,
+    conversationsActions.sendChatQuestion,
+    conversationsActions.inferAssistantAndSend,
+    adminActions.loadCuratorFeedback,
+    adminActions.exportFeedback,
+    adminActions.loadUsageReport,
+    assistantsActions.setAssistantGroups,
+    documentsActions.setDocumentGroups,
+    documentsActions.deleteDocument,
+    documentsActions.replaceDocument,
+    documentsActions.reprocessDocument,
+    documentsActions.startReindex,
+    adminActions.loadArchivedConversations,
+    adminActions.openArchivedConversation,
+    adminActions.deleteArchivedConversation,
+    adminActions.loadAuditEvents,
     clearsError
   ),
   // A consulta periodica nao apaga um erro sendo exibido.
-  on(nexusActions.loadDocumentAccess, (state, { background }) => (background ? state : clearsError(state))),
-  on(nexusActions.reviewFeedback, nexusActions.saveUsageLimits, () => initialUiState),
+  on(documentsActions.loadDocumentAccess, (state, { background }) => (background ? state : clearsError(state))),
+  on(adminActions.reviewFeedback, adminActions.saveUsageLimits, () => initialUiState),
   on(
-    nexusActions.loadAssistantsFailure,
-    nexusActions.createAssistantFailure,
-    nexusActions.updateAssistantFailure,
-    nexusActions.deleteAssistantFailure,
-    nexusActions.createConversationFailure,
-    nexusActions.loadAssistantConversationsFailure,
-    nexusActions.deleteConversationFailure,
-    nexusActions.loadConversationFailure,
-    nexusActions.uploadDocumentFailure,
-    nexusActions.sendChatQuestionFailure,
-    nexusActions.loadCuratorFeedbackFailure,
-    nexusActions.reviewFeedbackFailure,
-    nexusActions.exportFeedbackFailure,
-    nexusActions.loadUsageReportFailure,
-    nexusActions.loadUsageLimitsFailure,
-    nexusActions.saveUsageLimitsFailure,
-    nexusActions.setAssistantGroupsFailure,
-    nexusActions.loadDocumentAccessFailure,
-    nexusActions.setDocumentGroupsFailure,
-    nexusActions.deleteDocumentFailure,
-    nexusActions.replaceDocumentFailure,
-    nexusActions.reprocessDocumentFailure,
-    nexusActions.loadIndexStatusFailure,
-    nexusActions.startReindexFailure,
-    nexusActions.loadArchivedConversationsFailure,
-    nexusActions.openArchivedConversationFailure,
-    nexusActions.deleteArchivedConversationFailure,
-    nexusActions.loadAuditEventsFailure,
+    assistantsActions.loadAssistantsFailure,
+    assistantsActions.createAssistantFailure,
+    assistantsActions.updateAssistantFailure,
+    assistantsActions.deleteAssistantFailure,
+    conversationsActions.createConversationFailure,
+    conversationsActions.loadAssistantConversationsFailure,
+    conversationsActions.deleteConversationFailure,
+    conversationsActions.loadConversationFailure,
+    documentsActions.uploadDocumentFailure,
+    conversationsActions.sendChatQuestionFailure,
+    adminActions.loadCuratorFeedbackFailure,
+    adminActions.reviewFeedbackFailure,
+    adminActions.exportFeedbackFailure,
+    adminActions.loadUsageReportFailure,
+    adminActions.loadUsageLimitsFailure,
+    adminActions.saveUsageLimitsFailure,
+    assistantsActions.setAssistantGroupsFailure,
+    documentsActions.loadDocumentAccessFailure,
+    documentsActions.setDocumentGroupsFailure,
+    documentsActions.deleteDocumentFailure,
+    documentsActions.replaceDocumentFailure,
+    documentsActions.reprocessDocumentFailure,
+    documentsActions.loadIndexStatusFailure,
+    documentsActions.startReindexFailure,
+    adminActions.loadArchivedConversationsFailure,
+    adminActions.openArchivedConversationFailure,
+    adminActions.deleteArchivedConversationFailure,
+    adminActions.loadAuditEventsFailure,
     showsError
   ),
-  on(nexusActions.reviewFeedbackSuccess, (state, { feedback }) => ({
+  on(adminActions.reviewFeedbackSuccess, (state, { feedback }) => ({
     ...state,
     notice:
       feedback.status === "validado"
         ? "Avaliação validada: entra no conjunto de referência na próxima exportação."
         : "Avaliação descartada."
   })),
-  on(nexusActions.saveUsageLimitsSuccess, (state) => ({
+  on(adminActions.saveUsageLimitsSuccess, (state) => ({
     ...state,
     notice: "Limites gravados; valem a partir da próxima pergunta."
   }))

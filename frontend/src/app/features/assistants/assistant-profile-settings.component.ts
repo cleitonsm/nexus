@@ -13,8 +13,12 @@ import {
   profileFieldLength,
   profileInputFrom
 } from "../../shared/assistants/assistant-profile";
-import { nexusActions } from "../../store/nexus.actions";
-import { selectAssistants, selectLoadingState } from "../../store/nexus.selectors";
+import {
+  assistantsActions,
+  conversationsActions,
+  selectAssistants,
+  selectLoadingState
+} from "../../store";
 
 const EMPTY_DRAFT: AssistantProfileDraft = { name: "", description: "", initialPrompt: "" };
 
@@ -195,7 +199,7 @@ export class AssistantProfileSettingsComponent {
       return;
     }
     this.store.dispatch(
-      nexusActions.updateAssistant({
+      assistantsActions.updateAssistant({
         assistantId: this.assistantId(),
         input: profileInputFrom(this.draft())
       })
