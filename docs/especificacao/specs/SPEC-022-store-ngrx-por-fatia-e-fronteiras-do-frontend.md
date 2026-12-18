@@ -1,7 +1,7 @@
 # SPEC-022 — Store NgRx por fatia e fronteiras do frontend
 
 **ID**: SPEC-20261215-022
-**Status**: **Aprovada** em 2026-12-17 por Cleiton Medeiros — D1 a D3 escolhidas pelo autor (as recomendações). Contexto conferido em 2026-12-17 sobre a `main` em `45e7d34`, depois das SPECs 021, 023 e 024 (que não tocaram o frontend).
+**Status**: **Implementada e validada** em 2026-12-18 ([validação do PR 6](../../qa/relatorios/2026-12-17-spec-022-pr6/LEIAME.md)): `nexus.*` dividido em 6 fatias, 0 violações de pasta, nenhuma função acima dos limites, maior arquivo da store com 322 linhas. Aprovada em 2026-12-17 por Cleiton Medeiros — D1 a D3 escolhidas pelo autor (as recomendações). Contexto conferido em 2026-12-17 sobre a `main` em `45e7d34`, depois das SPECs 021, 023 e 024 (que não tocaram o frontend).
 **Origem**: medição de manutenibilidade de 2026-12-15 ([resumo](../../qa/relatorios/manutenibilidade/2026-12-15-7af9e11/resumo.md)); [plano de melhoria](../../plano-de-melhoria-manutenibilidade.md), etapa 5.
 **Elaborado com apoio de IA generativa, pendente de revisão do autor**
 
@@ -80,6 +80,15 @@ Papéis: a matriz administrador / curador / usuário × assistente comum / de si
 | CT-182 | build de produção com `strictTemplates` | build |
 | CT-183 | suíte E2E completa | E2E |
 | CT-184 | conferência visual das telas principais | manual |
+
+## Resultado
+
+- `nexus.*` (100 eventos, reducer de 869 linhas, effects de 906) virou as fatias `ui`, `home`, `admin`, `documents`, `assistants` e `conversations`, cada uma em `store/<assunto>/` e com o serviço HTTP próprio em `core/services/<assunto>-api.service.ts` (D2). O `NexusApiService` ficou só com sessão, resumidor e LLM.
+- `store/index.ts` reexporta as ações e os seletores públicos, com os nomes de antes; as telas importam dele. `clearError` passou para a fatia `ui`.
+- Frontend: 0 violações de pasta (CT-179), ciclomática máxima 10, nenhuma função com cognitiva acima de 15; maior arquivo da store, `conversations.reducer.ts`, com 322 linhas (CT-180).
+- Vitest: 267 testes; build de produção OK; Playwright com 26 casos aprovados e 1 pulado em cada um dos 6 PRs. O CT-88 passou na rodada 2, depois que o inglês foi ativado no realm local (issue #53 fechada). O CT-151 oscilou em 2 rodadas por causa do mock do próprio teste (issue #91).
+- Conferência visual (CT-184) aprovada pelo autor em 2026-12-17.
+- Entrega em 6 PRs empilhados (#85 a #90). Os PRs #86 a #90 foram mesclados nas branches de base, e o código chegou a `main` pelo #92, sem mudança.
 
 ## Riscos
 
