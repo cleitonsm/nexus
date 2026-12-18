@@ -20,6 +20,11 @@ realizadas; os milestones agrupam as issues por release. As horas seguem o méto
 
 ### Alterado
 
+- SPEC-022, store NgRx por fatia e fronteiras do frontend (#84): `nexus.*` (reducer de 869
+  linhas e effects de 906) dividido nas fatias `ui`, `home`, `admin`, `documents`,
+  `assistants` e `conversations`, cada uma com o serviço HTTP próprio; `store/index.ts` com os
+  nomes públicos de antes; 0 violações de pasta e nenhuma função acima de ciclomática 10 ou
+  cognitiva 15 no frontend; nenhuma tela, texto ou chamada HTTP mudou.
 - SPEC-023, hotspots do backend (#81): `domain/interfaces.py` dividido em `domain/ports/`
   e `database/repositories.py` (MI 3,5) em `repositories/` por agregado, com os imports
   antigos mantidos; as 28 funções acima de ciclomática 10 ou cognitiva 15 extraídas em

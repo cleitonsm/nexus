@@ -210,6 +210,15 @@ infraestrutura e poucos roteiros ponta a ponta.
 | CT-173 | Métrica | `chat_with_assistant.py` com WMC ≤ 50, MI ≥ 20 e nenhuma função acima de 10 de ciclomática ou 15 de cognitiva | SPEC-021 |
 | CT-174 | Avaliação | `nexus-docs`, `nexus-docs-ampliado` e `normativo-ficticio` sem regressão acima da tolerância | SPEC-021 |
 | CT-175 | E2E manual | Chat ponta a ponta na pilha real (resposta citada em streaming, fallback, resumidor); Playwright como regressão | SPEC-021 |
+| CT-176 | Unitário | Reducers das fatias `ui`, `home`, `admin`, `documents`, `assistants` e `conversations` com os mesmos estados de antes da divisão | SPEC-022 |
+| CT-177 | Unitário | Effects das fatias novas com as mesmas chamadas HTTP, cada uma pelo serviço da fatia | SPEC-022 |
+| CT-178 | Unitário | Seletores públicos de `store/index.ts` com o mesmo nome e o mesmo resultado | SPEC-022 |
+| CT-179 | Métrica | Zero violação de pasta no frontend (`ts_static.cjs`): `core` só importa `shared/models` | SPEC-022 |
+| CT-180 | Métrica | Nenhum arquivo de fatia acima de 400 linhas; ciclomática ≤ 10 e cognitiva ≤ 15 em toda função do frontend | SPEC-022 |
+| CT-181 | Unitário | Matriz de visibilidade por papel e tipo de assistente sem mudança | SPEC-022 |
+| CT-182 | Build | Build de produção com `strictTemplates` | SPEC-022 |
+| CT-183 | E2E | Suíte Playwright completa sem regressão | SPEC-022 |
+| CT-184 | Manual | Conferência visual das telas principais (início, chat, resumidor, assistentes, documentos e administração) | SPEC-022 |
 | CT-185 | Unitário | Suíte inteira sem mudança de teste além de imports, depois da divisão de portas e repositórios e das 28 extrações | SPEC-023 |
 | CT-186 | Integração | Repositórios e rotas no PostgreSQL 16 real (`*_storage`, `*_api`, `api_routes`, `migrations`, `consistency_check`, `chat_citations`) | SPEC-023 |
 | CT-187 | Unitário | Imports antigos de `src.domain`, `src.domain.interfaces` e `infrastructure.database.repositories` continuam válidos | SPEC-023 |

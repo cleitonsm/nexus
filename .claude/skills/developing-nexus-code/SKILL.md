@@ -23,7 +23,7 @@ Implementação é a fase F5 do processo; a skill `conducting-nexus-specs` cuida
 2. Regra de negócio no domínio ou no caso de uso; a rota só traduz HTTP (schema Pydantic → caso de uso → DTO; erro como `{detail, code}` de `api/error_codes.py`).
 3. Caso de uso: `Input` em dataclass frozen, método `execute`, retorno em DTO. Domínio: `dataclass(frozen=True, slots=True)`, `Protocol` para portas e `DomainValidationError` para invariantes.
 4. Reutilize as portas existentes (`AssistantRepository`, `DocumentRepository`, `ConversationRepository`, `EmbeddingGateway`, `VectorStoreGateway`, `LLMGateway`, `IngestionJobQueue`, `AuditLogRepository`, `Tracer`) e os dublês (`chat_doubles.py`, `access_doubles.py`, `ingestion_doubles.py`, `operations_doubles.py`); adaptador novo implementa o `Protocol` existente.
-5. Frontend: componente só apresenta e despacha action; HTTP fica em `core/services/nexus-api.service.ts` (ou no serviço da fatia) e nos effects; funcionalidade nova ganha fatia NgRx própria (padrão de `llm-config.*` e `summarizer.*`).
+5. Frontend: componente só apresenta e despacha action; HTTP fica no serviço da fatia (`core/services/<fatia>-api.service.ts`) e nos effects; funcionalidade nova ganha fatia própria em `store/<fatia>/`, com os nomes públicos reexportados por `store/index.ts` (SPEC-022); seletor que lê outra fatia usa `createFeatureSelector` local, sem importar `store/index.ts`.
 6. Variável de ambiente nova vai para `.env.example` e `docs/infraestrutura/variaveis-ambiente.md`.
 7. Type hints, funções pequenas, sem `print`. Testes com `unittest` (backend) e Vitest (frontend), sem framework novo.
 8. Rode os testes do pacote até ficarem verdes e faça um commit `feat(spec-0NN): ...` por pacote.

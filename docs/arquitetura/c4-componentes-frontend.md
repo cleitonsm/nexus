@@ -68,7 +68,7 @@ flowchart LR
   pelo usuário, padrão primeiro e com o selo "Padrão". O modal "Personalizar acesso rápido"
   (`features/home/home-assistants-dialog.component.ts`) só apresenta e emite a escolha; as regras
   (limite, padrão automático, contador, cartões efetivos) ficam em `shared/home`. A fatia
-  `nexus` guarda `homeAssistants` e o estado do modal; a action `applyDefaultAssistant` torna o
+  `home` guarda `homeAssistants` e o estado do modal (SPEC-022); a action `applyDefaultAssistant` torna o
   padrão ativo ao carregar e em "Nova conversa", sem passar pela navegação para o chat.
 - **Resumidor de documentos (SPEC-018)**: fatia própria `summarizer` (actions, reducer, effects e
   selectors) com a finalidade, o documento por conversa e o envio; o efeito cria a conversa antes
@@ -82,5 +82,11 @@ flowchart LR
   assistentes, para o administrador e o curador do assistente; ele só apresenta e despacha
   `updateAssistant`. As regras (limites 80/500/4000, campo vazio vira `null`, aviso de nome
   repetido, visibilidade do card, mensagens por `code`) ficam em `shared/assistants`. O
-  `NexusApiService.updateAssistant` chama `PUT /assistants/{id}`; o modal de criação usa os mesmos
+  `AssistantsApiService.updateAssistant` (SPEC-022) chama `PUT /assistants/{id}`; o modal de criação usa os mesmos
   limites e mensagens.
+- **Store por fatia (SPEC-022)**: o antigo `nexus.*` foi dividido nas fatias `ui`, `home`,
+  `admin`, `documents`, `assistants` e `conversations`, cada uma em `store/<fatia>/` e com o
+  serviço HTTP próprio em `core/services/` (`HomeApiService`, `AdminApiService`,
+  `DocumentsApiService`, `AssistantsApiService`, `ConversationsApiService`). O
+  `NexusApiService` ficou com sessão, resumidor e LLM. As páginas importam ações e seletores
+  de `store/index.ts`, com os nomes de antes da divisão.

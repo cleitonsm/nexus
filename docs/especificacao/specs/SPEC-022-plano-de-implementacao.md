@@ -1,7 +1,7 @@
 # Plano de Implementação — SPEC-022 Store NgRx por fatia e fronteiras do frontend
 
 **Spec**: [SPEC-20261215-022](SPEC-022-store-ngrx-por-fatia-e-fronteiras-do-frontend.md) (Aprovada em 2026-12-17)
-**Status do plano**: Em andamento
+**Status do plano**: Concluído em 2026-12-18 (PRs #85 a #90, levados a `main` pelo #92)
 **Branch**: `feat/spec-022-store-por-fatia` (uma branch por PR, `feat/spec-022-<fatia>`) · **Issue**: #84
 **Elaborado com apoio de IA generativa, pendente de revisão do autor**
 
@@ -10,14 +10,14 @@
 | Pacote | PR | Situação | Verificado por |
 |---|---|---|---|
 | P0 Decisões | — | Entregue: D1 por assunto e uma fatia por PR, D2 serviço dividido, D3 `shared/models` (2026-12-17) | `verificar_spec.py --fase aprovada` OK |
-| P1 Fronteiras, funções e mensagens | 1 | Entregue na branch: 0 violações, 0 funções acima dos limites, fatia `ui`; CI verde | CT-179, CT-180, CT-176 |
-| P2 Fatia `home` | 2 | Pendente | CT-176 a CT-178 |
-| P3 Fatia `admin` (auditoria, uso, arquivadas, feedback do curador) | 3 | Pendente | CT-176 a CT-178 |
-| P4 Fatia `documents` | 4 | Pendente | CT-176 a CT-178 |
-| P5 Fatia `assistants` | 5 | Pendente | CT-176 a CT-178, CT-181 |
-| P6 Fatia `conversations` (conversas, mensagens, streaming, feedback da mensagem) e fim de `nexus.*` | 6 | Pendente | CT-176 a CT-178, CT-180 |
-| P7 Validação | cada PR | Pendente | CT-182, CT-183, CT-184 |
-| P8 Documentação | 6 | Pendente | `verificar_spec.py --fase implementada` |
+| P1 Fronteiras, funções e mensagens | #85 | Entregue: 0 violações, 0 funções acima dos limites, fatia `ui` (mesclado 2026-12-17) | CT-179, CT-180, CT-176 |
+| P2 Fatia `home` | #86 | Entregue: `HomeApiService` e 8 eventos | CT-176 a CT-178 |
+| P3 Fatia `admin` (auditoria, uso, arquivadas, feedback do curador) | #87 | Entregue: `AdminApiService`, 31 eventos e 10 efeitos | CT-176 a CT-178 |
+| P4 Fatia `documents` | #88 | Entregue: `DocumentsApiService`, 25 eventos e 12 efeitos | CT-176 a CT-178 |
+| P5 Fatia `assistants` | #89 | Entregue: `AssistantsApiService`, 20 eventos; o efeito de exclusão calcula o assistente que assume | CT-176 a CT-178, CT-181 |
+| P6 Fatia `conversations` (conversas, mensagens, streaming, feedback da mensagem) e fim de `nexus.*` | #90 | Entregue: `ConversationsApiService`, `store/index.ts`, `clearError` na fatia `ui`; maior arquivo da store com 322 linhas | CT-176 a CT-178, CT-180 |
+| P7 Validação | cada PR | Entregue: 6 rodadas na pilha e rodada 2 do PR 6 (`docs/qa/relatorios/2026-12-17-spec-022-pr*`); CT-184 aprovado pelo autor | CT-182, CT-183, CT-184 |
+| P8 Documentação | docs | Entregue: SPEC, CTs, RNF-45, arquitetura, C4, skill e CHANGELOG (2026-12-18) | `verificar_spec.py --fase implementada` |
 
 ## 1. Como cada PR é verificado
 

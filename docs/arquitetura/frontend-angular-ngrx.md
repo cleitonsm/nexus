@@ -25,7 +25,17 @@ A arquitetura inicial deve ser previsível sem criar camadas excessivas para o M
   diferenca, nome repetido, quem ve o card e erro por `code`) (SPEC-017).
 - `shared/summarizer` e `store/summarizer.*`: regras e estado do resumidor de documentos
   (SPEC-018).
-- `store`: estado global NgRx por dominio (chat, assistants, admin e carregamentos/erro).
+- `store`: estado global NgRx, uma pasta por fatia (SPEC-022): `ui` (erro e aviso gerais),
+  `home` (acesso rapido), `admin` (auditoria, uso, conversas arquivadas e avaliacoes do curador),
+  `documents` (documentos, acesso por grupo e indice), `assistants` (lista, edicao, exclusao e
+  grupos) e `conversations` (conversas, mensagens, streaming, avaliacao e inferencia), alem de
+  `auth`, `llm-config` e `summarizer`. Cada fatia tem `actions`, `reducer`, `effects`,
+  `selectors` e spec; o HTTP dela fica em `core/services/<fatia>-api.service.ts`. As telas
+  importam acoes e seletores de `store/index.ts`, e `selectLoadingState` junta o carregamento
+  de todas as fatias. Seletor que le outra fatia usa um `createFeatureSelector` local, para
+  nao importar `store/index.ts` e criar ciclo.
+- `core` so importa `shared/models` de `shared`; `shared` nao importa `features`, `pages` nem
+  `shell` (RNF-45, verificado por `scripts/metrics/ts_static.cjs`).
 
 ## Estado Global (Evolução MVP)
 

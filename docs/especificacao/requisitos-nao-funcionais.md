@@ -141,6 +141,12 @@ Os RNF-37 a RNF-41 estão na SPEC-018.
 | RNF-43 | `src/application` não importa `langgraph`; o chat e a inferência montam seus fluxos pela porta `WorkflowEngine`, e trocar o orquestrador muda só `infrastructure` e `composition.py` (fecha a ressalva do RNF-11). |
 | RNF-44 | `chat_with_assistant.py` tem WMC ≤ 50 e MI ≥ 20, e nenhuma função do arquivo passa de complexidade ciclomática 10 ou cognitiva 15. |
 
+## Store e fronteiras do frontend (SPEC-022)
+
+| ID     | Descrição |
+|--------|-----------|
+| RNF-45 | Nenhum arquivo de fatia do NgRx passa de 400 linhas; `core` não importa `shared`, exceto `shared/models`; nenhuma função do frontend passa de complexidade ciclomática 10 ou cognitiva 15, medido por `scripts/metrics/ts_static.cjs`; nenhuma mudança visível (rotas, telas, textos e chamadas HTTP). |
+
 ## Hotspots do backend (SPEC-023)
 
 | ID     | Descrição |
